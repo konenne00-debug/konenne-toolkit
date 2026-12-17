@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="코넨네 툴킷">
+  <rect width="64" height="64" fill="#16161a"/>
+  <path d="M18 16h7v14.2L38.6 16H47L33.4 30.6 47.8 48h-8.6L25 32.9V48h-7z" fill="#fbfaf7"/>
+  <rect x="18" y="52" width="28" height="2" fill="#a8402a"/>
+</svg>

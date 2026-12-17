@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프리랜서·부업 실수령액 계산기 — 크몽 수수료·원천징수 3.3%·부가세 | 코넨네 툴킷</title>
+<meta name="description" content="판매 금액에서 크몽 수수료(구간별 16.4·9.4·4.4% + 결제망 3.3% + 부가세)와 원천징수 3.3%를 빼 실제 입금액을 계산합니다. 목표 실수령에서 견적가를 역산하고 부가세 포함·별도도 변환하는 무료 계산기.">
+<link rel="canonical" href="https://konenne00-debug.github.io/konenne-toolkit/freelance-calc.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="코넨네스튜디오">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="코넨네 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="프리랜서·부업 실수령액 계산기 — 수수료와 세금 빼고 얼마 남을까">
+<meta property="og:description" content="크몽 수수료와 원천징수 3.3%를 반영한 실수령액, 목표 수익 역산 견적가, 부가세 포함·별도 변환까지 한 번에.">
+<meta property="og:url" content="https://konenne00-debug.github.io/konenne-toolkit/freelance-calc.html">
+<meta property="og:image" content="https://konenne00-debug.github.io/konenne-toolkit/assets/og-freelance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="프리랜서·부업 실수령액 계산기">
+<meta name="twitter:description" content="크몽 수수료와 원천징수 3.3%를 반영한 실수령액과 목표 수익 역산 견적가.">
+<meta name="twitter:image" content="https://konenne00-debug.github.io/konenne-toolkit/assets/og-freelance.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "프리랜서·부업 실수령액 계산기",
+      "url": "https://konenne00-debug.github.io/konenne-toolkit/freelance-calc.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "코넨네스튜디오" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "코넨네 툴킷", "item": "https://konenne00-debug.github.io/konenne-toolkit/" },
+        { "@type": "ListItem", "position": 2, "name": "프리랜서 실수령액 계산기", "item": "https://konenne00-debug.github.io/konenne-toolkit/freelance-calc.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "크몽 수수료는 몇 퍼센트인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 기준 서비스 이용료가 70만 원까지 16.4%, 200만 원까지 9.4%, 그 이상 4.4%로 구간 누진 적용되고, 결제망 이용료 3.3%와 두 항목 합계의 부가세 10%가 더해집니다. 70만 원 이하 판매라면 판매 금액의 21.67%가 빠집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "원천징수 3.3%는 다시 돌려받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "원천징수는 세금을 미리 낸 것입니다. 다음 해 5월 종합소득세 신고에서 실제 세금과 정산되며, 경비가 많거나 소득이 적으면 환급될 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세는 판매자가 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "일반과세 사업자는 판매 금액에 포함된 부가세를 신고·납부합니다. 견적을 부가세 별도로 제시했다면 10%를 더 받아야 하고, 포함으로 제시했다면 그 안에서 부가세를 떼어 내야 합니다. 간이과세자는 업종별 부가율로 계산합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap inner">
+    <a class="brand" href="index.html">
+      <strong>코넨네 툴킷</strong><span>Konenne Toolkit</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="travel-pass.html">여행 패스</a>
+      <a href="freelance-calc.html" class="is-active">실수령 계산</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <nav class="crumbs" aria-label="현재 위치">
+      <a href="index.html">코넨네 툴킷</a><span>/</span>프리랜서 실수령 계산기
+    </nav>
+    <p class="eyebrow">TOOL 02 — 프리랜서·부업 정산</p>
+    <h1 class="display">3.3% 떼고 수수료 떼고,<br>남는 돈은 얼마일까</h1>
+    <p class="lead">판매 금액을 넣으면 플랫폼 수수료와 원천징수를 차례로 빼 실제 입금액을 보여 줍니다. 반대로 “이만큼 받고 싶다”에서 견적가를 역산할 수도 있습니다.</p>
+    <p class="meta-line"><span>크몽 판매 수수료 정책·원천징수 3.3% 기준</span><span>2026년 12월 확인</span><span>참고용 계산</span></p>
+  </div>
+
+  <section class="wrap" aria-labelledby="calc-a">
+    <h2 id="calc-a" style="position:absolute;left:-9999px;">실수령액 계산</h2>
+    <div class="calc-pair">
+      <div class="calc-sheet">
+        <p class="panel-label"><span>01 · 판매 금액</span><span>주문 1건 기준</span></p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="gross">판매 금액 (구매자 결제액)</label>
+            <div class="money-input">
+              <input id="gross" type="text" value="500,000" inputmode="numeric" autocomplete="off" aria-describedby="gross-help">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" id="gross-chips">
+              <button type="button" class="chip" data-v="50000">5만</button>
+              <button type="button" class="chip" data-v="100000">10만</button>
+              <button type="button" class="chip" data-v="300000">30만</button>
+              <button type="button" class="chip is-on" data-v="500000">50만</button>
+              <button type="button" class="chip" data-v="1000000">100만</button>
+              <button type="button" class="chip" data-v="3000000">300만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="platform">플랫폼</label>
+            <div class="select-wrap">
+              <select id="platform">
+                <option value="kmong" selected>크몽 (마켓 판매)</option>
+                <option value="none">직접 계약 (플랫폼 수수료 없음)</option>
+                <option value="custom">기타 플랫폼 (수수료 직접 입력)</option>
+              </select>
+            </div>
+            <div class="field" id="custom-wrap" hidden style="margin-top:12px;">
+              <label for="custom-rate">플랫폼 수수료율 (%, 부가세 포함 기준)</label>
+              <div class="money-input">
+                <input id="custom-rate" type="number" value="10" min="0" max="50" step="0.5" inputmode="decimal">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="pill-toggle"><input id="withholding" type="checkbox" checked><span>원천징수 3.3% 적용 <span style="color:var(--muted);font-size:12px;">(개인·사업자 미등록)</span></span></label>
+          <label class="pill-toggle"><input id="vat-in" type="checkbox"><span>판매 금액에 부가세 10%가 포함 <span style="color:var(--muted);font-size:12px;">(공급가액 표시)</span></span></label>
+        </div>
+        <p id="gross-help" style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:14px;">크몽 수수료는 주문 1건 기준으로 계산합니다. 카테고리에 따라 적용 비율이 달라질 수 있고, 쿠폰·엔터프라이즈 거래는 별도 조건이 붙습니다.</p>
+      </div>
+
+      <aside class="calc-result">
+        <div class="result result--light" id="resultA" aria-live="polite">
+          <p class="r-label">실제로 들어오는 돈</p>
+          <p class="money-big" id="net">₩0</p>
+          <p class="r-krw" id="net-note">공제 후 실수령액</p>
+
+          <div class="r-rows">
+            <div class="r-row"><span>판매 금액</span><b id="a-gross">₩0</b></div>
+            <div class="r-row is-minus"><span id="a-fee-label">플랫폼 수수료</span><b id="a-fee">−₩0</b></div>
+            <div class="r-row is-minus"><span>원천징수 3.3%</span><b id="a-tax">−₩0</b></div>
+            <div class="r-row"><span id="a-vat-label" hidden>공급가액 (부가세 제외)</span><b id="a-vat" hidden>₩0</b></div>
+            <div class="r-row is-final"><span>실수령액</span><b id="a-net">₩0</b></div>
+          </div>
+
+          <div class="stack-wrap">
+            <div class="stack" aria-hidden="true">
+              <i class="s-fee" id="st-fee"></i><i class="s-tax" id="st-tax"></i><i class="s-net" id="st-net"></i>
+            </div>
+            <p class="stack-legend" id="stack-legend">수수료 0% · 세금 0% · 실수령 0%</p>
+          </div>
+
+          <p class="fineprint" id="eff-note">실효 공제율 0%</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="calc-b">
+    <div class="section-head">
+      <h2 id="calc-b" class="h2">목표 실수령에서 견적가 역산</h2>
+      <p class="note">위에서 고른 플랫폼·원천징수 설정을 그대로 씁니다</p>
+    </div>
+    <div class="calc-pair">
+      <div class="calc-sheet">
+        <p class="panel-label"><span>02 · 받고 싶은 금액</span><span>세후 기준</span></p>
+        <div class="field-grid">
+          <div class="field">
+            <label for="target">목표 실수령액</label>
+            <div class="money-input">
+              <input id="target" type="text" value="2,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" id="target-chips">
+              <button type="button" class="chip" data-v="500000">50만</button>
+              <button type="button" class="chip" data-v="1000000">100만</button>
+              <button type="button" class="chip" data-v="1500000">150만</button>
+              <button type="button" class="chip" data-v="2000000">200만</button>
+              <button type="button" class="chip" data-v="3000000">300만</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>참고</label>
+            <p style="font-size:13px;color:var(--muted);line-height:1.75;">수수료와 세금을 모두 빼고 목표 금액이 남으려면, 구매자에게 이 가격을 제시해야 합니다. 권장가는 만 원 단위로 올림한 값입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="calc-result">
+        <div class="result result--light" id="resultB" aria-live="polite">
+          <p class="r-label">필요한 견적가</p>
+          <p class="money-big" id="quote-min">₩0</p>
+          <p class="r-krw" id="quote-min-note">최소 견적가</p>
+
+          <div class="r-rows">
+            <div class="r-row"><span>권장 견적가 (만 원 올림)</span><b id="quote-round">₩0</b></div>
+            <div class="r-row"><span>권장가의 실수령액</span><b id="quote-round-net">₩0</b></div>
+            <div class="r-row"><span>부가세 별도로 표시하면 (공급가액)</span><b id="quote-vat">₩0</b></div>
+          </div>
+
+          <p class="fineprint" id="quote-note">플랫폼과 원천징수 설정은 위 계산기와 같습니다.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="calc-c">
+    <div class="section-head">
+      <h2 id="calc-c" class="h2">부가세 포함·별도 변환</h2>
+      <p class="note">일반과세 사업자 기준 · 세율 10%</p>
+    </div>
+    <div class="calc-sheet">
+      <div class="field-grid">
+        <div class="field">
+          <label for="vat-input">금액</label>
+          <div class="money-input">
+            <input id="vat-input" type="text" value="1,000,000" inputmode="numeric" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="vat-dir">이 금액은</label>
+          <div class="select-wrap">
+            <select id="vat-dir">
+              <option value="excl" selected>공급가액입니다 (부가세 별도)</option>
+              <option value="incl">부가세 포함 금액입니다</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="kv" style="margin-top:22px;max-width:520px;">
+        <div class="kv-row"><span>공급가액</span><b id="v-supply">₩0</b></div>
+        <div class="kv-row"><span>부가세 (10%)</span><b id="v-tax">₩0</b></div>
+        <div class="kv-row is-total"><span>부가세 포함 합계</span><b id="v-total">₩0</b></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:16px;max-width:46em;">간이과세자는 판매 금액에 업종별 부가율(보통 10~30%)을 곱해 납부액을 계산하고, 세금계산서 발급에도 제한이 있습니다. 업종과 연 매출에 따라 다르니 홈택스나 세무사 확인이 필요합니다.</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="split">
+      <div class="side">
+        <p class="eyebrow" style="margin-bottom:14px;">수수료 구조</p>
+        <h2 class="h2">크몽 수수료는<br>20%가 아닙니다</h2>
+      </div>
+      <div class="body prose">
+        <p>“크몽은 20% 떼간다”는 말이 도는데, 실제 구조는 세 항목의 합입니다. 서비스 이용료가 판매 금액 구간별로 누진 적용되고, 결제망 이용료 3.3%가 붙고, 이 둘의 합계에 부가세 10%가 다시 붙습니다. 70만 원 이하 주문이라면 결과적으로 <strong>21.67%</strong>가 빠집니다.</p>
+        <p>구간은 판매 금액이 커질수록 요율이 내려갑니다. 70만 원까지는 16.4%지만, 200만 원을 넘는 부분은 4.4%만 적용됩니다. 그래서 350만 원짜리 프로젝트는 21.67%가 아니라 13.15%가 빠집니다. 크몽이 공개한 예시로 350만 원 판매 시 수익금은 3,039,650원입니다.</p>
+        <p>계산할 때 조심할 점은 수수료가 <strong>월 합계가 아니라 주문 1건 단위</strong>로 계산된다는 것입니다. 같은 월 100만 원 매출이라도 10만 원 주문 10건이면 783,300원, 100만 원 주문 1건이면 806,400원이 남습니다. 고단가 서비스가 유리한 이유가 여기에 있습니다.</p>
+      </div>
+    </div>
+    <div style="margin-top:36px;">
+      <table class="data">
+        <caption>크몽 판매 수수료(일반 마켓, 2026년 12월 기준) — 구간 누진 적용</caption>
+        <thead>
+          <tr><th>항목</th><th>적용</th><th class="n">판매 금액별 예시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>서비스 이용료 1구간</td><td data-label="적용">70만 원까지 16.4%</td><td class="n num" data-label="예시">50만 원 → 82,000원</td></tr>
+          <tr><td>서비스 이용료 2구간</td><td data-label="적용">70만 원 초과 ~ 200만 원 9.4%</td><td class="n num" data-label="예시">100만 원 → 143,000원</td></tr>
+          <tr><td>서비스 이용료 3구간</td><td data-label="적용">200만 원 초과 4.4%</td><td class="n num" data-label="예시">350만 원 → 303,000원</td></tr>
+          <tr><td>결제망 이용료</td><td data-label="적용">판매 금액의 3.3%</td><td class="n num" data-label="예시">350만 원 → 115,500원</td></tr>
+          <tr><td>부가세</td><td data-label="적용">이용료 합계의 10%</td><td class="n num" data-label="예시">350만 원 → 41,850원</td></tr>
+          <tr><td><strong>최종 수익금</strong></td><td data-label="적용">판매 금액 − 위 세 항목</td><td class="n num" data-label="예시"><strong>350만 원 → 3,039,650원</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2 class="h2">3.3%는 세금이 아니라 선납입니다</h2>
+      <p class="note">사업소득 3% + 지방소득세 0.3%</p>
+    </div>
+    <div class="why-grid">
+      <div>
+        <span class="no">01</span>
+        <h3>미리 내는 세금</h3>
+        <p>플랫폼이 지급할 때 3.3%를 떼고 주는 것은 세금을 대신 내 주는 게 아니라 미리 걷는 것입니다. 다음 해 5월 종합소득세 신고에서 실제 세금과 정산되고, 경비가 많으면 환급됩니다.</p>
+      </div>
+      <div>
+        <span class="no">02</span>
+        <h3>사업자면 떼지 않습니다</h3>
+        <p>사업자등록 후 세금계산서를 발행하는 거래는 원천징수 대신 부가세 신고와 종합소득세로 정산됩니다. 위 계산기의 ‘원천징수 적용’을 꺼서 비교해 보세요.</p>
+      </div>
+      <div>
+        <span class="no">03</span>
+        <h3>견적은 세후로 잡기</h3>
+        <p>“이 정도면 남겠지”로 견적을 잡으면 수수료 21.67%와 원천징수 3.3%에서 무너집니다. 목표 실수령을 먼저 정하고 역산하면 협상 기준이 생깁니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2 class="h2">자주 묻는 질문</h2>
+    </div>
+    <div class="faq prose">
+      <details>
+        <summary>크몽 수수료는 몇 퍼센트인가요?</summary>
+        <p class="a">서비스 이용료가 70만 원까지 16.4%, 200만 원까지 9.4%, 그 이상 4.4%로 구간 누진 적용되고, 결제망 이용료 3.3%와 두 항목 합계의 부가세 10%가 더해집니다. 70만 원 이하 판매라면 판매 금액의 21.67%가 빠집니다. 카테고리에 따라 비율이 달라질 수 있어, 정확한 금액은 크몽의 수익금 계산기로 확인하는 것이 가장 정확합니다.</p>
+      </details>
+      <details>
+        <summary>원천징수 3.3%는 다시 돌려받나요?</summary>
+        <p class="a">원천징수는 세금을 미리 낸 것입니다. 다음 해 5월 종합소득세 신고에서 실제 세금과 정산되며, 경비가 많거나 소득이 적으면 환급될 수 있습니다. 반대로 소득이 크면 추가로 낼 수도 있습니다. 계산기의 실수령액은 ‘일단 손에 쥐는 돈’이고, 최종 세금은 연말에 정해집니다.</p>
+      </details>
+      <details>
+        <summary>부가세는 판매자가 내나요?</summary>
+        <p class="a">일반과세 사업자는 판매 금액에 포함된 부가세를 신고·납부합니다. 견적을 부가세 별도로 제시했다면 10%를 더 받아야 하고, 포함으로 제시했다면 그 안에서 부가세를 떼어 내야 합니다. 그래서 견적서에는 ‘부가세 별도’인지 ‘포함’인지 반드시 적어야 합니다.</p>
+      </details>
+      <details>
+        <summary>전자책이나 템플릿처럼 단가가 낮은 상품도 같나요?</summary>
+        <p class="a">네. 주문 1건 기준이라 70만 원 이하 상품은 계속 21.67%를 냅니다. 1만 원짜리 전자책이면 2,167원이 빠지고 7,833원이 남습니다. 여러 건이 팔려도 건별로 계산되기 때문에, 저단가 상품은 판매가를 조금 더 높게 잡거나 묶음 상품으로 구성하는 편이 낫습니다.</p>
+      </details>
+      <details>
+        <summary>이 계산기를 세금 신고에 그대로 써도 되나요?</summary>
+        <p class="a">참고용입니다. 신고는 업종, 과세 유형, 경비 처리에 따라 달라집니다. 계산 결과는 견적을 잡고 협상할 때 쓰고, 신고 금액은 홈택스나 세무사 확인을 거치세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="note-box prose">
+      <p class="h3">출처와 계산 가정</p>
+      <p>크몽 판매 수수료는 크몽 전문가센터의 판매 수수료 정책(서비스 이용료 16.4·9.4·4.4% 구간 누진, 결제망 이용료 3.3%, 부가세 10%)을 2026년 12월 17일 확인해 반영했습니다. 원천징수는 사업소득(인적용역) 3%와 지방소득세 0.3%를 합한 3.3%를, 플랫폼 수수료를 뺀 정산액에 적용하는 것으로 가정했습니다. 실제 정산 순서와 공제 항목은 플랫폼 정책과 계약 형태에 따라 달라질 수 있습니다. 이 페이지는 세무 조언이 아닙니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="f-brand">
+        <a class="brand" href="index.html"><strong>코넨네 툴킷</strong><span>Konenne Toolkit</span></a>
+        <p>여행과 수입, 두 가지 판단을 숫자로 돕는 무료 계산기를 운영합니다. 운영: 코넨네스튜디오. 요금·수수료는 공식 자료를 확인해 반영하며, 계산 결과는 참고용입니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <ul>
+          <li><a href="travel-pass.html">오사카 주유패스 본전 계산기</a></li>
+          <li><a href="freelance-calc.html">프리랜서 실수령 계산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="about.html#policy">광고·제휴 고지</a></li>
+          <li><a href="about.html#privacy">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 코넨네스튜디오. 계산 결과는 참고용이며 실제 결제·정산 금액과 다를 수 있습니다.</span>
+      <span>최근 확인 2026.12.17</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/freelance.js" defer></script>
+</body>
+</html>

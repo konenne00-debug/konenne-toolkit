@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 광고 크롤러
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://konenne00-debug.github.io/konenne-toolkit/sitemap.xml

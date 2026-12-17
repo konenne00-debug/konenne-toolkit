@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오사카 주유패스 본전 계산기 — 명소 체크로 이득·손해 바로 계산 | 코넨네 툴킷</title>
+<meta name="description" content="방문할 오사카 명소를 체크하면 단품 요금 합계와 주유패스 가격(1일 3,500엔·2일 5,000엔)을 비교해 이득·손해와 차액을 바로 보여 줍니다. 지하철·버스 요금과 클룩 원화 가격까지 함께 계산하는 무료 계산기.">
+<link rel="canonical" href="https://konenne00-debug.github.io/konenne-toolkit/travel-pass.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="코넨네스튜디오">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="코넨네 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오사카 주유패스 본전 계산기 — 사도 본전 뽑을까?">
+<meta property="og:description" content="갈 곳을 체크하면 단품 합계와 패스 가격을 비교해 이득·손해를 계산합니다. 2026년 12월 공식 요금 기준.">
+<meta property="og:url" content="https://konenne00-debug.github.io/konenne-toolkit/travel-pass.html">
+<meta property="og:image" content="https://konenne00-debug.github.io/konenne-toolkit/assets/og-travel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오사카 주유패스 본전 계산기">
+<meta name="twitter:description" content="갈 곳을 체크하면 단품 합계와 패스 가격을 비교해 이득·손해를 계산합니다.">
+<meta name="twitter:image" content="https://konenne00-debug.github.io/konenne-toolkit/assets/og-travel.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "오사카 주유패스 본전 계산기",
+      "url": "https://konenne00-debug.github.io/konenne-toolkit/travel-pass.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "코넨네스튜디오" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "코넨네 툴킷", "item": "https://konenne00-debug.github.io/konenne-toolkit/" },
+        { "@type": "ListItem", "position": 2, "name": "오사카 주유패스 본전 계산기", "item": "https://konenne00-debug.github.io/konenne-toolkit/travel-pass.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "오사카 주유패스 1일권은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 기준 공식 판매가 3,500엔입니다. 2일권은 5,000엔이며, 어린이 요금은 없고 성인 가격만 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "몇 곳을 가야 본전인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "단품 요금 합계가 3,500엔을 넘으면 본전입니다. 우메다 공중정원(2,000엔)과 오사카성 천수각(1,200엔) 두 곳이면 3,200엔으로 조금 모자라고, 여기에 지하철 2회(약 400엔)를 더하면 본전을 넘습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "패스 사용일은 언제부터 시작되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "자정이 아니라 오전 3시부터 다음 날 오전 2시 59분까지를 하루로 봅니다. 0시에서 3시 사이에 사용을 시작하면 그날 하루를 그대로 쓴 것이 되니, 오전 3시 이후에 시작하세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap inner">
+    <a class="brand" href="index.html">
+      <strong>코넨네 툴킷</strong><span>Konenne Toolkit</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="travel-pass.html" class="is-active">여행 패스</a>
+      <a href="freelance-calc.html">실수령 계산</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <nav class="crumbs" aria-label="현재 위치">
+      <a href="index.html">코넨네 툴킷</a><span>/</span>여행 패스 계산기
+    </nav>
+    <p class="eyebrow">TOOL 01 — 오사카 주유패스</p>
+    <h1 class="display">그 패스, 사도<br>본전 뽑을까?</h1>
+    <p class="lead">이번 여행에 갈 곳만 체크해 보세요. 단품으로 따로 사는 값과 패스 가격을 나란히 놓고, 차액이 얼마인지 바로 계산합니다.</p>
+    <p class="meta-line"><span>요금 확인 2026년 12월 17일</span><span>오사카 주유패스 공식 사이트·클룩 판매가 기준</span><span>성인 1인</span></p>
+  </div>
+
+  <section class="wrap" aria-labelledby="calc-title">
+    <h2 id="calc-title" class="visually-hidden" style="position:absolute;left:-9999px;">본전 계산기</h2>
+    <div class="calc">
+
+      <div class="calc-pass">
+        <p class="panel-label"><span>01 · 패스 종류</span><span>성인 1인</span></p>
+        <div class="segmented" role="radiogroup" aria-label="패스 종류 선택">
+          <label>
+            <input type="radio" name="pass" value="1" checked>
+            <span class="s-title">1일권</span>
+            <span class="s-sub">¥3,500 · 하루</span>
+          </label>
+          <label>
+            <input type="radio" name="pass" value="2">
+            <span class="s-title">2일권</span>
+            <span class="s-sub">¥5,000 · 연속 이틀</span>
+          </label>
+        </div>
+        <div class="fx-row">
+          <label for="fx">참고 환율</label>
+          <span class="fx-in"><span>¥100 =</span><input id="fx" type="number" value="810" min="500" max="1200" step="5" aria-label="100엔당 원화 환율"><span>원</span></span>
+          <span class="fx-hint">실제 카드 청구액은 결제일 환율을 따릅니다</span>
+        </div>
+      </div>
+
+      <aside class="calc-result" aria-live="polite">
+        <div class="result" id="result">
+          <p class="r-label">단품으로 따로 사면</p>
+          <p class="r-sum" id="sum-jpy">¥0</p>
+          <p class="r-krw" id="sum-krw">약 ₩0</p>
+
+          <div class="r-rows">
+            <div class="r-row"><span>명소 단품 요금</span><b id="row-attractions">¥0</b></div>
+            <div class="r-row"><span>지하철·버스 <span id="row-rides-label">0회</span></span><b id="row-transit">¥0</b></div>
+            <div class="r-row"><span>패스 <span id="row-pass-label">1일권</span></span><b id="row-pass">¥3,500</b></div>
+          </div>
+
+          <div class="diff">
+            <p class="d-label" id="diff-label">패스가 이만큼 남습니다</p>
+            <p class="d-value" id="diff-value">+¥0</p>
+            <p class="d-note" id="diff-note"></p>
+          </div>
+
+          <div class="meter" aria-hidden="true">
+            <div class="m-head"><span>패스 가격 대비</span><span id="meter-pct">0%</span></div>
+            <div class="m-track"><div class="m-fill" id="meter-fill"></div></div>
+          </div>
+
+          <div class="buy">
+            <p class="b-title">구매처 비교</p>
+            <div class="b-row"><span>공식 사이트 (엔화 결제)</span><b id="buy-official">¥3,500</b></div>
+            <div class="b-row"><span>클룩 (원화 결제)</span><b id="buy-klook">₩28,200</b></div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn" id="cta-klook" href="https://affiliate.klook.com/redirect?aid=148776&aff_adid=1677424&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F82312-amazing-pass-osaka%2F" target="_blank" rel="sponsored nofollow noopener">클룩에서 1일권 보기 <span style="font-size:11px;opacity:.7;">제휴</span></a>
+            <a class="btn btn--ghost" href="https://myrealt.rip/1GsGb9c" target="_blank" rel="sponsored nofollow noopener">오사카 투어도 함께 보기 <span style="font-size:11px;opacity:.7;">제휴</span></a>
+          </div>
+          <p class="fineprint">QR 디지털 패스로 실물 교환은 없습니다. 구매 후 90일 안에 사용하고, 사용 전에는 무료로 취소할 수 있습니다. 가격은 판매처 사정에 따라 달라질 수 있습니다.</p>
+        </div>
+      </aside>
+
+      <div class="calc-list">
+        <p class="panel-label"><span>02 · 갈 곳 체크</span><span id="checked-count">0곳 선택</span></p>
+
+        <div class="area-head">우메다·기타 <span>북부</span></div>
+        <label class="check-row"><input type="checkbox" data-price="2000" data-name="우메다 스카이빌딩 공중정원"><span class="name">우메다 스카이빌딩 공중정원<span class="sub">15시까지 입장 · 이후에는 10% 할인만</span></span><span class="price">¥2,000</span></label>
+        <label class="check-row"><input type="checkbox" data-price="1300" data-name="기누타니 고지 천공 미술관"><span class="name">기누타니 고지 천공 미술관<span class="sub">화요일 휴관 · 마지막 입장 30분 전</span></span><span class="price">¥1,300</span></label>
+        <label class="check-row"><input type="checkbox" data-price="1000" data-name="HEP FIVE 관람차"><span class="name">HEP FIVE 관람차<span class="sub">11시~23시 · 우메다역에서 바로</span></span><span class="price">¥1,000</span></label>
+
+        <div class="area-head">난바·도톤보리 <span>중부</span></div>
+        <label class="check-row"><input type="checkbox" data-price="2000" data-name="돈보리 리버크루즈"><span class="name">돈보리 리버크루즈<span class="sub">현장에서 시간 지정권 교환 · 야간편 조기 매진</span></span><span class="price">¥2,000</span></label>
+        <label class="check-row"><input type="checkbox" data-price="2000" data-name="WONDER CRUISE"><span class="name">WONDER CRUISE<span class="sub">16시 이후 운항 · 사전 예약 권장</span></span><span class="price">¥2,000</span></label>
+        <label class="check-row"><input type="checkbox" data-price="700" data-name="가미가타 우키요에관"><span class="name">가미가타 우키요에관<span class="sub">월요일 휴관 · 판본 체험은 별도 요금</span></span><span class="price">¥700</span></label>
+
+        <div class="area-head">신세카이·덴노지 <span>남부</span></div>
+        <label class="check-row"><input type="checkbox" data-price="1500" data-name="츠텐카쿠 전망대"><span class="name">츠텐카쿠 전망대<span class="sub">현장에서 시간 지정권 교환 · 야경 추천</span></span><span class="price">¥1,500</span></label>
+        <label class="check-row"><input type="checkbox" data-price="800" data-name="오사카 덴노지 동물원"><span class="name">오사카 덴노지 동물원<span class="sub">월요일 휴관 · 성인 기준</span></span><span class="price">¥800</span></label>
+        <label class="check-row"><input type="checkbox" data-price="800" data-name="시텐노지"><span class="name">시텐노지<span class="sub">중심가람·정원 포함</span></span><span class="price">¥800</span></label>
+
+        <div class="area-head">오사카성 주변 <span>동부</span></div>
+        <label class="check-row"><input type="checkbox" data-price="1200" data-name="오사카성 천수각"><span class="name">오사카성 천수각<span class="sub">입관 17시 30분 마감</span></span><span class="price">¥1,200</span></label>
+        <label class="check-row"><input type="checkbox" data-price="300" data-name="오사카성 니시노마루 정원"><span class="name">오사카성 니시노마루 정원<span class="sub">벚꽃철에는 ¥350</span></span><span class="price">¥300</span></label>
+        <label class="check-row"><input type="checkbox" data-price="600" data-name="오사카 역사박물관"><span class="name">오사카 역사박물관<span class="sub">상설전 기준 · 화요일 휴관</span></span><span class="price">¥600</span></label>
+        <label class="check-row"><input type="checkbox" data-price="2000" data-name="오사카 수상버스 아쿠아라이너"><span class="name">오사카 수상버스 아쿠아라이너<span class="sub">벚꽃철(3/25~4/10)은 이용 불가</span></span><span class="price">¥2,000</span></label>
+
+        <div class="area-head">덴포잔·베이 <span>서부</span></div>
+        <label class="check-row"><input type="checkbox" data-price="1000" data-name="덴포잔 대관람차"><span class="name">덴포잔 대관람차<span class="sub">최종 승차 15분 전까지</span></span><span class="price">¥1,000</span></label>
+        <label class="check-row"><input type="checkbox" data-price="2000" data-name="산타마리아 크루즈"><span class="name">산타마리아 크루즈<span class="sub">12월 31일·1월 12일~2월 5일 휴항</span></span><span class="price">¥2,000</span></label>
+        <label class="check-row"><input type="checkbox" data-price="3300" data-name="LEGOLAND Discovery Center Osaka"><span class="name">LEGOLAND Discovery Center Osaka<span class="sub">일자 제한 · 공식 사이트 사전 예약 필수</span></span><span class="price">¥3,300</span></label>
+        <label class="check-row"><input type="checkbox" data-price="1200" data-name="사키시마 코스모타워 전망대"><span class="name">사키시마 코스모타워 전망대<span class="sub">오사카항 쪽 · 전망대</span></span><span class="price">¥1,200</span></label>
+
+        <div class="area-head">그 밖 <span>시내</span></div>
+        <label class="check-row"><input type="checkbox" data-price="500" data-name="오사카시립미술관"><span class="name">오사카시립미술관<span class="sub">상설전 기준 · 덴노지 공원 안</span></span><span class="price">¥500</span></label>
+        <label class="check-row"><input type="checkbox" data-price="300" data-name="나가이 식물원"><span class="name">나가이 식물원<span class="sub">11~2월은 16시 30분까지</span></span><span class="price">¥300</span></label>
+        <label class="check-row"><input type="checkbox" data-price="300" data-name="오사카 시립 자연사 박물관"><span class="name">오사카 시립 자연사 박물관<span class="sub">상설전 기준 · 나가이 공원 안</span></span><span class="price">¥300</span></label>
+
+        <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-top:14px;">패스로 들어갈 수 있는 시설은 약 40곳입니다. 그중 단품 요금이 공식 사이트에 공개된 20곳을 넣었고, 임시 휴관 중인 오사카 쿠라시노 곤자쿠칸은 목록에서 뺐습니다. 국립국제미술관은 2026년 11월 4일부터 2027년 3월 31일까지 패스로 입장할 수 없습니다.</p>
+      </div>
+
+      <div class="calc-transit">
+        <p class="panel-label"><span>03 · 교통</span><span>1회 200엔 가정</span></p>
+        <div class="transit-box">
+          <div class="row">
+            <div>
+              <p class="t-label">지하철·버스 이용 횟수</p>
+              <p class="t-sub">오사카 메트로 최저 운임은 190엔입니다. 짧은 구간 위주로 1회 200엔으로 계산합니다.</p>
+            </div>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="횟수 줄이기">−</button>
+              <input id="rides" type="number" value="5" min="0" max="20" step="1" inputmode="numeric" aria-label="지하철·버스 이용 횟수">
+              <button type="button" data-step="1" aria-label="횟수 늘리기">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <p class="t-label">교통비를 합계에 포함</p>
+              <p class="t-sub">끄면 명소 입장료만으로 비교합니다.</p>
+            </div>
+            <label class="pill-toggle"><input id="use-transit" type="checkbox" checked><span>포함</span></label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2 class="h2">계산기 쓰기 전에 알아 둘 네 가지</h2>
+      <p class="note">2026년 12월 공식 안내 기준</p>
+    </div>
+    <div class="why-grid">
+      <div>
+        <span class="no">01</span>
+        <h3>하루는 새벽 3시에 시작합니다</h3>
+        <p>패스의 1일은 자정이 아니라 오전 3시부터 다음 날 오전 2시 59분까지입니다. 0시에서 3시 사이에 사용을 시작하면 그날 하루를 그대로 쓴 셈이 됩니다.</p>
+      </div>
+      <div>
+        <span class="no">02</span>
+        <h3>우메다 공중정원은 15시까지</h3>
+        <p>패스로 입장할 수 있는 시간이 오후 3시까지입니다. 그 이후에는 입장료 10% 할인만 적용되니, 우메다는 점심 직후 일정으로 잡으세요.</p>
+      </div>
+      <div>
+        <span class="no">03</span>
+        <h3>2일권은 시설마다 1회</h3>
+        <p>2일권과 28시간권은 이용 기간 안에 시설마다 한 번씩만 들어갈 수 있습니다. 같은 전망대를 낮과 밤 두 번 오르려면 1일권이 맞습니다.</p>
+      </div>
+      <div>
+        <span class="no">04</span>
+        <h3>환불은 사실상 없습니다</h3>
+        <p>시설이 임시 휴관하거나 비가 와도 패스는 환불되지 않습니다. 시즌별 제외 시설이 바뀌니, 출발 전에 공식 사이트의 시설 목록을 한 번 더 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2 class="h2">예시로 보는 본전</h2>
+      <p class="note">명소 단품 요금 + 교통 1회 200엔 기준</p>
+    </div>
+    <table class="data">
+      <caption>같은 오사카라도 동선에 따라 결과가 이렇게 갈립니다.</caption>
+      <thead>
+        <tr><th>일정</th><th>단품 합계</th><th class="n">패스</th><th class="n">차액</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="일정">전망대 두 곳만 (우메다 공중정원 + 츠텐카쿠)</td>
+          <td class="num" data-label="단품 합계">¥3,500</td>
+          <td class="n num" data-label="패스">¥3,500</td>
+          <td class="n num" data-label="차액">±0</td>
+        </tr>
+        <tr>
+          <td data-label="일정">대표 네 곳 + 지하철 5회 (우메다·오사카성·츠텐카쿠·리버크루즈)</td>
+          <td class="num" data-label="단품 합계">¥7,700</td>
+          <td class="n num" data-label="패스">¥3,500</td>
+          <td class="n num" data-label="차액" style="color:var(--positive);font-weight:500;">+¥4,200</td>
+        </tr>
+        <tr>
+          <td data-label="일정">2일권으로 여섯 곳 + 지하철 8회</td>
+          <td class="num" data-label="단품 합계">¥10,400</td>
+          <td class="n num" data-label="패스">¥5,000</td>
+          <td class="n num" data-label="차액" style="color:var(--positive);font-weight:500;">+¥5,400</td>
+        </tr>
+        <tr>
+          <td data-label="일정">오사카성만 보고 나머지는 카페·쇼핑</td>
+          <td class="num" data-label="단품 합계">¥1,200</td>
+          <td class="n num" data-label="패스">¥3,500</td>
+          <td class="n num" data-label="차액" style="color:var(--negative);font-weight:500;">−¥2,300</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="prose" style="margin-top:18px;font-size:13.5px;line-height:1.8;color:var(--muted);">세 곳 이상 돌고 지하철을 세 번 이상 타는 날이라면 대체로 패스가 남습니다. 반대로 한 곳만 보고 오래 머무는 일정이면 교통카드로 다니는 편이 낫습니다.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2 class="h2">출발 전 준비물 체크리스트</h2>
+      <p class="note">체크 상태는 이 브라우저에만 저장됩니다</p>
+    </div>
+    <div class="cl-bar">
+      <div class="cl-progress" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cl-progress"><i></i></div>
+      <span class="cl-count" id="cl-count">0 / 0</span>
+      <button type="button" class="cl-reset" id="cl-reset">전체 해제</button>
+    </div>
+    <div class="checklist">
+      <div class="cl-group">
+        <h3>예약·결제</h3>
+        <label class="cl-item"><input type="checkbox" data-cl="pass"><span class="cl-text">주유패스 QR (구매 메일·앱 화면 저장)<small>사용 시작 전까지 무료 취소 가능</small></span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="klook"><span class="cl-text">클룩 바우처 오프라인 저장<small>지하에서 데이터가 끊길 때 대비</small></span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="icoca"><span class="cl-text">교통카드 (ICOCA·스이카)<small>패스 구간 밖 이동용</small></span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="vjw"><span class="cl-text">Visit Japan Web 입국 QR<small>입국·세관 신고</small></span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="yen"><span class="cl-text">엔화 현금 1~2만 엔<small>시장·소규모 식당은 카드 불가인 곳이 있습니다</small></span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="esim"><span class="cl-text">이심(eSIM) 또는 포켓와이파이</span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="insurance"><span class="cl-text">여행자 보험 가입 확인</span></label>
+      </div>
+      <div class="cl-group">
+        <h3>현장 장비</h3>
+        <label class="cl-item"><input type="checkbox" data-cl="charge"><span class="cl-text">보조배터리 + 충전 케이블<small>QR 티켓과 지도로 배터리가 빨리 닳습니다</small></span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="shoes"><span class="cl-text">편한 신발<small>하루 1만 보 이상 걷는 코스가 많습니다</small></span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="umbrella"><span class="cl-text">접이식 우산</span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="towel"><span class="cl-text">손수건·물티슈<small>공중 화장실에 휴지가 없는 곳이 있습니다</small></span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="bag"><span class="cl-text">쓰레기 담을 비닐봉지</span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="meds"><span class="cl-text">상비약 (소화제·밴드)</span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="passport"><span class="cl-text">여권<small>면세·숙소 체크인 필수</small></span></label>
+        <label class="cl-item"><input type="checkbox" data-cl="offline-map"><span class="cl-text">오프라인 지도 저장<small>구글 지도에 오사카 지역 다운로드</small></span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="split">
+      <div class="side">
+        <p class="eyebrow" style="margin-bottom:14px;">판단 기준</p>
+        <h2 class="h2">패스를 사지 않는 게<br>나은 경우</h2>
+      </div>
+      <div class="body prose">
+        <p>하루에 한 곳만 보고 그 주변을 천천히 걷는 일정이라면 패스는 필요 없습니다. 전망대 하나에 3,500엔을 내는 셈이 되니까요. 오사카는 주요 명소가 지하철로 10~20분 거리에 모여 있어서, 두 곳 이하라면 그냥 교통카드로 다니고 입장료를 따로 내는 편이 쌉니다.</p>
+        <p>아이와 함께라면 계산이 조금 달라집니다. 패스에는 어린이 요금이 없어서 성인 가격을 그대로 내야 하지만, 덴노지 동물원(초·중학생 200엔)이나 오사카성 천수각(중학생 이하 무료)처럼 아이 요금이 싼 시설이 많습니다. 아이 동반이라면 어른만 패스를 사고 아이는 단품으로 끊는 조합이 유리한 경우가 흔합니다.</p>
+        <p>마지막으로, 패스는 <strong>이동이 많은 날</strong>에 쓰세요. 첫날처럼 공항에서 시내로 오는 날, 마지막 날처럼 짐을 두고 시내를 도는 날보다는, 온종일 명소를 도는 가운데 날에 쓰는 것이 가장 남습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2 class="h2">자주 묻는 질문</h2>
+    </div>
+    <div class="faq prose">
+      <details>
+        <summary>오사카 주유패스 1일권은 얼마인가요?</summary>
+        <p class="a">2026년 12월 기준 공식 판매가 3,500엔입니다. 2일권은 5,000엔이고, 이타미공항판은 1일 3,800엔·2일 5,400엔, 간사이공항판 28시간권은 5,300엔입니다. 어린이 요금은 따로 없습니다. 클룩에서는 1일권 28,200원, 2일권 40,300원에 원화로 결제할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>몇 곳을 가야 본전인가요?</summary>
+        <p class="a">단품 요금 합계가 3,500엔을 넘으면 본전입니다. 우메다 공중정원(2,000엔)과 오사카성 천수각(1,200엔) 두 곳이면 3,200엔으로 조금 모자라고, 여기에 지하철 2회(약 400엔)를 더하면 넘습니다. 세 곳 이상 + 지하철 세 번 이상이면 대체로 남습니다.</p>
+      </details>
+      <details>
+        <summary>2일권과 1일권 중 뭘 사야 하나요?</summary>
+        <p class="a">이틀 중 하루만 명소를 집중해서 돌고 다른 하루는 쇼핑이나 근교로 나간다면 1일권이 낫습니다. 이틀 모두 시내 명소를 돈다면 2일권이 1,500엔 저렴하지만, 시설마다 1회씩만 입장할 수 있다는 점을 감안해야 합니다. 위 계산기에서 2일권을 선택하면 같은 목록으로 바로 비교됩니다.</p>
+      </details>
+      <details>
+        <summary>클룩에서 사는 것과 공식 사이트에서 사는 것, 뭐가 다른가요?</summary>
+        <p class="a">쓰는 방법은 같습니다. 둘 다 스마트폰 QR 패스이고, 클룩은 원화로 결제하며 구매 후 90일 안에 사용하면 됩니다. 환율과 프로모션에 따라 몇백 원~몇천 원 차이가 나니, 결제 직전 두 곳의 금액을 비교해 보세요. 계산기의 구매처 비교 줄이 그 기준을 보여 줍니다.</p>
+      </details>
+      <details>
+        <summary>패스로 간사이공항 전철도 탈 수 있나요?</summary>
+        <p class="a">일반 1일·2일권으로는 안 됩니다. 공항 이동까지 패스로 해결하려면 간사이공항판 28시간권(5,300엔)을 봐야 하는데, 간사이공항에서 난바 방향 편도 1회만 포함이고 반대 방향은 포함되지 않습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="note-box prose">
+      <p class="h3">제휴 링크 고지</p>
+      <p>이 페이지의 ‘클룩에서 보기’, ‘오사카 투어도 함께 보기’ 버튼은 제휴 링크입니다. 이 링크를 통해 예약이 이루어지면 운영자에게 소액의 수수료가 지급되며, 구매자에게 추가되는 금액은 없습니다. 계산 결과와 표의 숫자는 제휴 여부와 관계없이 공식 사이트의 요금으로만 계산했습니다. 요금과 운영 시간은 2026년 12월 17일 확인 기준이며, 시즌별 제외 시설과 운영 시간은 <a href="https://osaka-amazing-pass.com/kr/service_free.html" target="_blank" rel="noopener nofollow">오사카 주유패스 공식 시설 목록</a>에서 다시 확인하세요.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="f-brand">
+        <a class="brand" href="index.html"><strong>코넨네 툴킷</strong><span>Konenne Toolkit</span></a>
+        <p>여행과 수입, 두 가지 판단을 숫자로 돕는 무료 계산기를 운영합니다. 운영: 코넨네스튜디오. 요금·수수료는 공식 자료를 확인해 반영하며, 계산 결과는 참고용입니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <ul>
+          <li><a href="travel-pass.html">오사카 주유패스 본전 계산기</a></li>
+          <li><a href="freelance-calc.html">프리랜서 실수령 계산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="about.html#policy">광고·제휴 고지</a></li>
+          <li><a href="about.html#privacy">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 코넨네스튜디오. 계산 결과는 참고용이며 실제 결제·정산 금액과 다를 수 있습니다.</span>
+      <span>최근 확인 2026.12.17</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/travel.js" defer></script>
+</body>
+</html>
