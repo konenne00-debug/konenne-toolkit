@@ -10,7 +10,7 @@
 
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 허브. 두 도구 소개, 자료 출처, 광고·제휴 고지, FAQ |
+| `index.html` | 허브. 코넨네 바로가기(라인 스티커·여행·외주 링크), 두 도구 소개, 자료 출처, 광고·제휴 고지, FAQ |
 | `travel-pass.html` | **오사카 주유패스 본전 계산기** + 준비물 체크리스트 + 예시 표 + FAQ |
 | `freelance-calc.html` | **프리랜서·부업 실수령액 계산기** + 목표 수익 역산 + 부가세 변환 + 수수료 구조 표 + FAQ |
 | `about.html` | 사이트 소개, 자료 출처, 광고·제휴 고지, 개인정보처리방침(애드센스 대응), 문의, 업데이트 기록 |
@@ -19,6 +19,26 @@
 | `assets/travel.js` / `assets/freelance.js` | 계산 로직. 외부 라이브러리 없음 |
 | `assets/og-*.png` | OG 미리보기 이미지 3종(1200×630) |
 | `assets/favicon.svg` | 파비콘 |
+
+## 링크 허브 (`index.html` 상단)
+
+인스타그램 프로필에는 이 사이트 주소(`https://konenne00-debug.github.io/konenne-toolkit/`) 하나만 걸고, 방문자는 상단 ‘코넨네 바로가기’에서 원하는 곳으로 바로 이동합니다. 외부 링크는 새 탭으로 열립니다.
+
+| 묶음 | 버튼 | 연결 |
+|---|---|---|
+| 💚 코넨네 라인 스티커 | 작가 전체 보기 | `https://line.me/S/shop/sticker/author/6908374` |
+| | 1탄 한옥 파스텔 도트 해치 | `https://line.me/S/sticker/38831640` |
+| | 2탄 한옥 민화 까치호랑이 도트 | `https://line.me/S/sticker/38831950` |
+| | 3탄 한옥 도트 꼬마 저승사자 | `https://line.me/S/sticker/38841939` |
+| ✈️ 고단가 해외여행 투어·패스 & 계산기 | 여행 패스 비교 계산기 | `./travel-pass.html` (같은 탭) |
+| | 오늘의 여행·꿀템 전체 모음 | `https://realistrue.tistory.com/` |
+| | 최신 여행 글 3개 | `/49` 나트랑 선셋 디너 크루즈 · `/50` 클룩 발리 패스 · `/51` USJ 스튜디오 패스 |
+| 💼 코넨네스튜디오 외주 의뢰 | 크몽 전문가 페이지 | `https://kmong.com/@코넨네스튜디오` |
+| | Fiverr 번역 | `https://www.fiverr.com/s/emdAAKE` |
+
+- 티스토리에 새 여행 글이 올라오면 `index.html`의 ‘최신 글’ 버튼 3개(제목·지역 라벨·주소)를 가장 최신 번호로 바꿉니다.
+- 라인 스티커가 새로 승인되면 같은 형식(`.linkbtn` + `.lb-tag`)으로 버튼을 추가합니다.
+- 스타일은 `assets/style.css`의 `link hub` 블록(`.linkhub`, `.linkgroup`, `.linkbtn`)에 있습니다. 980px 이하에서는 1열로 쌓입니다.
 
 ## 디자인 기준
 
