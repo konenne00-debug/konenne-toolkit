@@ -1494,6 +1494,76 @@ section[id], [id].page-head { scroll-margin-top: 84px; }
 .hubline a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .hubline span { color: var(--line-strong); }
 
+/* ---------------------------------------------------------------- ebooks */
+.ebooks { padding: 40px 0 0; }
+.ebooks-title em { font-style: normal; color: var(--accent); }
+.ebook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+.ebook-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.ebook-card:hover { background: var(--paper-2); border-color: var(--ink); }
+.ec-thumb {
+  flex: none;
+  width: 72px;
+  height: 94px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.ec-copy { display: grid; gap: 2px; min-width: 0; }
+.ec-tag {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.ec-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.016em;
+  overflow-wrap: anywhere;
+}
+.ec-sub { font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.ec-go {
+  flex: none;
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+}
+.ebook-card:hover .ec-go { color: var(--accent); border-bottom-color: var(--accent); }
+.ebook-note {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.ebook-note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.ebook-note a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
 /* --------------------------------------------------------------- responsive */
 @media (max-width: 980px) {
   .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1583,6 +1653,9 @@ section[id], [id].page-head { scroll-margin-top: 84px; }
   .nav a { padding: 4px 0; }
   .hero { padding-top: 40px; }
   .linkhub { padding-top: 30px; }
+  .ebooks { padding-top: 30px; }
+  .ebook-grid { grid-template-columns: 1fr; gap: 8px; }
+  .ec-go { display: none; }
   .linkhub-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 16px; }
   .linkhub-note { text-align: left; }
   .linkgroup,
