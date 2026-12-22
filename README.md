@@ -1,5 +1,66 @@
-> 🏆 **GenRank 개발 트랙 출품작 — [D-day 결정표](./dday-decision/README.md)**: 이사·입주·강아지 첫 주 날짜를 넣으면 GenRank.com 한국어 지수(AI 추천 1~3위)와 “지금 정해도 되는지” 판정을 D-day 일정표로 채워 주는 서비스입니다.
-> 배포: https://konenne00-debug.github.io/konenne-toolkit/dday-decision/ · GenRank.com API v2 호출 코드 `dday-decision/scripts/fetch_genrank.py` · 주간 자동 갱신 `.github/workflows/update-dday-genrank.yml`
+# 🏆 GenRank 개발 트랙 출품작 — D-day 결정표 (먼저 읽어 주세요)
+
+**D-day 결정표**는 이사·입주 날짜(또는 강아지를 데려오는 날)를 넣으면, 그날까지 정해야 할 살림 항목마다 **GenRank.com 한국어 지수(AI 6곳 추천 1~3위)**와 **“지금 정해도 되는지” 판정(확정·비교·보류)**, 그리고 이 서비스만 계산하는 **세 가지 신호(6개 AI 합의율 · 10주 변동성 · 출처 집중도)**를 D-day 일정표로 채워 주는 **결정 시점 판정기**입니다.
+여는 순간: **이사 3주 전 일요일 밤**, 입주 청소·인터넷 설치처럼 예약이 먼저 마감되는 항목 앞에서 “지금 1위를 골라도 되는지” 확인할 때 / 강아지를 데려오기로 한 **금요일 저녁**, 첫 사료·배변패드부터 살 때.
+
+- **배포 주소(로그인 없음):** https://konenne00-debug.github.io/konenne-toolkit/dday-decision/
+- **작품 폴더:** [`dday-decision/`](./dday-decision/) — 상세 문서 [dday-decision/README.md](./dday-decision/README.md) · 시연 영상 https://youtu.be/7c0PvTaczeo
+- **데이터:** 출처: GenRank.com 한국어 지수 **2026년 52주차** (2026-12-20 측정 · 방법론 v7.2) · 실행 상태 `completed`(2026-12-20 01:32 KST) · 스냅샷 갱신 2026-12-22 13:51 KST · 사용 API 9개 엔드포인트 · 180회 호출
+
+![데스크톱 홈](./dday-decision/screenshots/desktop-home.png)
+
+| 모바일 홈 (390px) | 데스크톱 품목 근거 페이지 | 모바일 품목 페이지 (390px) |
+|---|---|---|
+| ![모바일 홈](./dday-decision/screenshots/mobile-home.png) | ![데스크톱 품목 페이지](./dday-decision/screenshots/desktop-item.png) | ![모바일 품목 페이지](./dday-decision/screenshots/mobile-item.png) |
+
+## 실행 방법
+
+```bash
+# 1) 정적으로 바로 열기 (빌드·서버·API 키 불필요)
+cd dday-decision && python3 -m http.server 8080      # → http://localhost:8080/
+#    배포본: https://konenne00-debug.github.io/konenne-toolkit/dday-decision/
+
+# 2) 데이터 새로 받기 — 실제 GenRank.com API v2 호출 코드 (키는 환경변수로만, 저장소·화면에 0건)
+pip install -r dday-decision/requirements.txt
+GENRANK_API_KEY="발급받은_키" python3 dday-decision/scripts/fetch_genrank.py --fresh   # → dday-decision/data/snapshot.json
+python3 dday-decision/scripts/build_site.py --out dday-decision                        # 정적 31쪽 다시 생성
+python3 dday-decision/scripts/check_site.py --out dday-decision                        # 키 패턴 0건·메타·og·sitemap 점검
+
+# 3) 주간 자동 갱신: dday-decision/.github/workflows/update-dday-genrank.yml — 매주 월요일 07:00 KST
+#    (저장소 루트 .github/workflows/ 로 두면 활성화 · Secrets: GENRANK_API_KEY)
+```
+
+## 사용한 GenRank.com API v2 경로 (빌드 타임 GET · language=ko · Bearer $GENRANK_API_KEY)
+
+| 엔드포인트 | 호출 | 어디에 썼나 |
+|---|---|---|
+| `GET /runs` | 1 | 최신 **완료된** 한국어 에디션 주차·실행 상태(`completed`)·완료 시각 확인 |
+| `GET /models` | 1 | 패널 6개 AI 서비스·가중치 |
+| `GET /categories` | 1 | 카테고리 이름·질문/브랜드 수 |
+| `GET /categories/{key}/rankings` | 26 | 공식 카테고리 순위·점수·지난주 순위 (결정표 1~3위, 근거 페이지 Top 10) |
+| `GET /categories/{key}/history` | 26 | 주별 순위 기록 → 1위 연속 주수, **10주 변동성·급상승/하락** |
+| `GET /categories/{key}/matrix` | 26 | 6개 AI 서비스 4주 언급 횟수 → **6개 AI 합의율·이견 경고** |
+| `GET /categories/{key}/citations` | 26 | 인용 도메인·출처 유형 → **출처 집중도** |
+| `GET /categories/{key}/questions` | 26 | 카테고리 질문 목록 |
+| `GET /questions/{slug}/results` | 47 | 이번 주 AI별 실제 답변·최근 4주 언급·인용 URL |
+
+- **호출 코드:** `dday-decision/scripts/fetch_genrank.py` + `genrank_client.py` (2.05초 간격, 429/503 `Retry-After` 재시도 4회, 디스크 캐시, 호출 수 기록). API 키는 환경변수로만 읽고 코드·화면·스냅샷 어디에도 없습니다.
+- **스냅샷:** `dday-decision/data/snapshot.json`(934KB) — `meta`에 실행 주차(`week_code` 2026-52)·`run_status`·완료/갱신 시각·**엔드포인트 ledger(9개, 호출 수)** 기록. 화면 상단 배지에 표시되고 펼치면 표가 나옵니다.
+- **화면 연결:** 모든 항목 행과 근거 26쪽에 측정 주(2026년 52주차)와 그 데이터가 나온 GenRank.com 카테고리(`/ko-kr/c/{key}`)·브랜드(`/ko-kr/e/{slug}`)·질문(`/ko-kr/q/{slug}`)·에디션(`/ko-kr/w/{code}/c/{key}`) 직링크.
+
+## 이 서비스만 아는 세 가지 신호 (API 원본 응답에서 직접 계산)
+
+1. **6개 AI 합의율·이견 경고** — `matrix`에서 6개 AI가 각각 가장 많이 언급한 브랜드가 공식 1위와 같은지 세어 합의율 계산. 3곳 이하면 ‘이견 경고’. (52주차: 평균 47% · 1개 만장일치 · 18개 경고 · 가장 갈린 곳 ‘조명’ 0/6)
+2. **최근 10주 변동성·급상승/하락** — `history`의 1위 교체 횟수·3위권 새 진입·4주 순위 변화로 안정/보통/흔들림 판정. (52주차: 1위 교체 0회 3/26 · 이번 주 1위 교체 3개 · 최대 급상승 ‘닥터바이 아이즈 5.0’ 11위→2위)
+3. **출처 집중도** — `citations`의 1위·상위 3개 도메인 인용 비중. (52주차: 상위 3개 평균 39% · 최다 ‘인터넷 및 IPTV’ 61%)
+
+## 안정성·검색·폴백
+
+- **오류 안내(화면):** 날짜 오류·빈 결과 문구, 데이터 파일 실패 시 폴백 패널([다시 불러오기]), 새 주차 미반영 시 상단 안내 띠, 갱신 스크립트의 429/503 재시도·실패 시 빌드 중단. 홈 하단 “데이터가 비었거나 늦게 올 때” 안내 블록에 전부 적어 두었습니다.
+- **검색 노출:** 31쪽 개별 `title`·`meta description`·`canonical`·페이지별 `og:image`(1200×630)·JSON-LD(`WebApplication`/`WebPage`/`Dataset`)·`sitemap.xml`·`robots.txt`. 첫 HTML에 결정표·표·차트 포함(SSG).
+- **판정 기준·신호 계산법·API 표:** https://konenne00-debug.github.io/konenne-toolkit/dday-decision/criteria/
+
+---
 
 # 코넨네 툴킷 (Konenne Toolkit) — 니치 웹툴·정보 사이트 1호
 

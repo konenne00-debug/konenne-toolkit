@@ -275,12 +275,12 @@ def compute_consensus(matrix: dict, leader_id: str, n_surfaces: int | None = Non
                 if c["model_id"] == mid:
                     m = c.get("mentions") or 0
                     if best is None or m > best[1]:
-                        best = (r["id"], m, r["name"])
+                        best = (r["id"], m, r["name"], r.get("slug") or "")
         if best and best[1] > 0:
-            picks.append({"model": s["name"], "entity_id": best[0], "entity": best[2], "mentions": best[1]})
+            picks.append({"model": s["name"], "entity_id": best[0], "entity": best[2], "slug": best[3], "mentions": best[1]})
     agree = [p for p in picks if p["entity_id"] == leader_id]
     dissent = sorted(
-        [{"model": p["model"], "entity": p["entity"], "mentions": p["mentions"]} for p in picks if p["entity_id"] != leader_id],
+        [{"model": p["model"], "entity": p["entity"], "slug": p.get("slug", ""), "mentions": p["mentions"]} for p in picks if p["entity_id"] != leader_id],
         key=lambda x: (-x["mentions"], x["model"]),
     )
     n_agree = len(agree)
@@ -337,6 +337,7 @@ def compute_volatility(history: dict, rankings: list[dict], changed_this_week: b
             {
                 "id": eid,
                 "name": r["name"],
+                "slug": r.get("slug", ""),
                 "rank_before": r4,
                 "rank_now": rnow,
                 "delta": r4_eff - rnow,  # positive = climbed
@@ -542,7 +543,8 @@ def summarize_signals(cat_computed: dict, cat_names: dict, cat_item: dict | None
             for d in dis:
                 counts[d["entity"]] = counts.get(d["entity"], 0) + 1
             alt_name, alt_n = sorted(counts.items(), key=lambda kv: -kv[1])[0]
-            alt = {"name": alt_name, "models": alt_n}
+            alt_slug = next((d.get("slug", "") for d in dis if d["entity"] == alt_name), "")
+            alt = {"name": alt_name, "models": alt_n, "slug": alt_slug}
         most_split = {
             "key": k,
             "name": cat_names.get(k, k),
@@ -550,6 +552,7 @@ def summarize_signals(cat_computed: dict, cat_names: dict, cat_item: dict | None
             "agree": cc["consensus"]["agree"],
             "total": cc["consensus"]["total"],
             "leader": cc["leader"]["name"],
+            "leader_slug": cc["leader"].get("slug", ""),
             "alt": alt,
         }
 
@@ -570,7 +573,7 @@ def summarize_signals(cat_computed: dict, cat_names: dict, cat_item: dict | None
     top_surge = None
     if surges:
         dlt, k, s = surges[0]
-        top_surge = {"key": k, "cat": cat_names.get(k, k), "item_id": item_of(k), "name": s["name"], "delta": dlt, "before": s["rank_before"], "now": s["rank_now"]}
+        top_surge = {"key": k, "cat": cat_names.get(k, k), "item_id": item_of(k), "name": s["name"], "slug": s.get("slug", ""), "delta": dlt, "before": s["rank_before"], "now": s["rank_now"]}
     top_drop = None
     if drops:
         dlt, k, s = drops[0]

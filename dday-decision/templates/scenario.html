@@ -13,6 +13,7 @@
       <p class="kicker">{{ scenario.nav }} <span class="dot">·</span> GenRank.com {{ meta.week_label }} · 출처: GenRank.com</p>
       <h1>{{ scenario.title }}</h1>
       <p class="lead">{{ scenario.lead|replace('D-day', '<span class="nw">D-day</span>')|safe }}</p>
+      {% if scenario.moment %}<p class="moment-line"><span class="ml-tag">여는 순간</span> {{ scenario.moment }}</p>{% endif %}
       <ul class="hero-points">
         <li>담은 항목 <b>{{ scenario['items']|length }}개</b> — {{ scenario['items']|map(attribute='name')|join(' · ') }}</li>
         <li>모든 숫자에 <b>{{ meta.week_label }}</b> 측정 주와 GenRank.com 원문 링크</li>

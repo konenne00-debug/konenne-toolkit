@@ -168,7 +168,8 @@
       "</div>" +
       '<div class="row-main">' +
         '<div class="row-title"><h3><a href="' + esc(root) + "/items/" + esc(it.id) + '/index.html">' + esc(it.name) + "</a></h3>" +
-        '<span class="kind">' + esc(it.kind) + "</span></div>" +
+        '<span class="kind">' + esc(it.kind) + "</span>" +
+        '<a class="gr-link" href="' + esc(it.cat_url) + '" target="_blank" rel="noopener">GenRank ' + esc(it.cat_name) + ' 순위 ↗</a></div>' +
         '<p class="qline"><span class="qtag">AI에게 묻는 말</span> “' + esc(itemQuestionText(it)) + "”</p>" +
         '<ol class="picks" aria-label="GenRank.com ' + esc(DATA.meta.week_label) + ' AI 추천 1~3위">' + top3 + "</ol>" +
         valueLine + cites + sigs +
