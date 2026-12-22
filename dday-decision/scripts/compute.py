@@ -81,6 +81,44 @@ def url_methodology() -> str:
 
 
 # ------------------------------------------------------------------- compute cat
+def matrix_picks(matrix: dict, leader_row: dict | None = None) -> list[dict]:
+    """For each AI surface (in matrix.surfaces order) return the brand it mentioned most.
+
+    Reads only `matrix.rows[].cells[].mentions` from the GenRank.com API v2 response.
+    Ties keep the matrix rank order (rows are already ranked), same rule as
+    compute_consensus(). `leader_mentions` is how often the official #1 appeared on
+    that same surface, so the two numbers can be shown side by side.
+    """
+    surfaces = matrix.get("surfaces", [])
+    rows = matrix.get("rows", [])
+    leader_cells = {}
+    if leader_row:
+        for c in leader_row.get("cells", []):
+            leader_cells[c.get("model_id")] = c.get("mentions") or 0
+    out: list[dict] = []
+    for s in surfaces:
+        mid = s["model_id"]
+        best = None
+        for r in rows:
+            for c in r.get("cells", []):
+                if c.get("model_id") == mid:
+                    m = c.get("mentions") or 0
+                    if best is None or m > best["mentions"]:
+                        best = {
+                            "model_id": mid,
+                            "model": s["name"],
+                            "entity_id": r["id"],
+                            "entity": r["name"],
+                            "slug": r.get("slug") or "",
+                            "mentions": m,
+                        }
+        if best is None:
+            best = {"model_id": mid, "model": s["name"], "entity_id": None, "entity": None, "slug": "", "mentions": 0}
+        best["leader_mentions"] = leader_cells.get(mid, 0)
+        out.append(best)
+    return out
+
+
 def compute_category(cat: dict, week_start: str, prev_week: str | None) -> dict:
     rk = cat.get("rankings", {}).get("rankings", [])
     hist = cat.get("history", {})
@@ -204,6 +242,18 @@ def compute_category(cat: dict, week_start: str, prev_week: str | None) -> dict:
             }
         )
 
+    # per-surface picks (who each AI mentioned most) + how the leader ranks by total mentions
+    picks = matrix_picks(matrix, leader_row)
+    leader_id_for_picks = leader["id"]
+    for p in picks:
+        p["is_leader"] = p.get("entity_id") == leader_id_for_picks
+    mention_totals = sorted(
+        [{"id": r["id"], "name": r["name"], "mentions": (r.get("total") or {}).get("mentions") or 0} for r in matrix.get("rows", [])],
+        key=lambda x: -x["mentions"],
+    )
+    leader_mentions = (leader_row.get("total") or {}).get("mentions") if leader_row else None
+    mention_rank = next((i + 1 for i, m in enumerate(mention_totals) if m["id"] == leader_id_for_picks), None)
+
     # citation types (folded to shares)
     types = citations.get("types", [])
     total_types = sum(t["responses"] for t in types) or 0
@@ -215,6 +265,15 @@ def compute_category(cat: dict, week_start: str, prev_week: str | None) -> dict:
             "share": (t["responses"] / total_types) if total_types else 0,
         }
         for t in types[:4]
+    ]
+    type_rows_all = [
+        {
+            "type": t["type"],
+            "label": SOURCE_TYPES.get(t["type"], t["type"]),
+            "responses": t["responses"],
+            "share": (t["responses"] / total_types) if total_types else 0,
+        }
+        for t in types
     ]
 
     return {
@@ -242,8 +301,16 @@ def compute_category(cat: dict, week_start: str, prev_week: str | None) -> dict:
         "matrix_window": matrix.get("window"),
         "citation_domains": citations.get("domains", [])[:6],
         "citation_types": type_rows,
+        "citation_types_all": type_rows_all,
+        "picks": picks,
+        "leader_mentions": leader_mentions,
+        "mention_rank": mention_rank,
+        "mention_totals": mention_totals,
+        "leader_id": leader_id_for_picks,
+        "matrix_window_text": matrix.get("window"),
         "citation_week": citations.get("week_start"),
         "history_weeks": len(weeks),
+        "leader_sequence": history_leader_sequence(hist),
         "rankings_total": cat.get("rankings_total"),
         "consensus": compute_consensus(matrix, leader["id"], n_surfaces),
         "volatility": compute_volatility(hist, rk, changed_this_week),
@@ -640,4 +707,383 @@ def summarize_signals(cat_computed: dict, cat_names: dict, cat_item: dict | None
             "most_concentrated": most_concentrated,
             "avg_top3_pct": avg_top3,
         },
+    }
+
+
+# =========================================================== v5: NEWS FINDINGS
+# Five fact-checked "news" findings computed ONLY from the GenRank.com API v2
+# responses already stored in snapshot.json (rankings, history, matrix, citations).
+# Every number in a headline is derived here at build time, so a new weekly
+# edition produces new findings without editing copy by hand.
+
+def history_leader_sequence(history: dict) -> list[dict]:
+    """Who was #1 in each of the weekly editions kept in `history` (oldest first)."""
+    weeks = history.get("weeks", [])
+    ents = history.get("entities", [])
+    pts = history.get("points", {})
+    by_week: dict[str, str] = {}
+    for e in ents:
+        for pt in pts.get(e.get("id"), []):
+            if pt.get("rank") == 1:
+                by_week[pt["week_start"]] = e.get("name") or ""
+    return [{"week_start": w, "week": w[5:].replace("-", "."), "leader": by_week.get(w)} for w in weeks]
+
+
+def _pct(x: float | None, digits: int = 1) -> str:
+    if x is None:
+        return "—"
+    return f"{x * 100:.{digits}f}%"
+
+
+def _alts_from_picks(picks: list[dict]) -> list[dict]:
+    counts: dict[str, dict] = {}
+    for p in picks:
+        if p.get("is_leader") or not p.get("entity"):
+            continue
+        a = counts.setdefault(p["entity"], {"name": p["entity"], "slug": p.get("slug") or "", "models": 0, "mentions": 0})
+        a["models"] += 1
+        a["mentions"] += p.get("mentions") or 0
+    return sorted(counts.values(), key=lambda x: (-x["models"], -x["mentions"], x["name"]))
+
+
+def _entity_hist_trail(cat: dict, entity_id: str | None, last_n: int = 6) -> list[dict]:
+    """Rank trail of one brand across the weekly history points (oldest → newest)."""
+    hist = cat.get("history", {})
+    weeks = hist.get("weeks", [])
+    pts = {p["week_start"]: p.get("rank") for p in hist.get("points", {}).get(entity_id or "", [])}
+    trail = []
+    for w in weeks[-last_n:]:
+        trail.append({"week": w[5:].replace("-", "."), "week_start": w, "rank": pts.get(w)})
+    return trail
+
+
+def compute_findings(cat_computed: dict, cats: dict, cat_item: dict, meta: dict) -> dict:
+    ok = [(k, cc) for k, cc in cat_computed.items() if cc.get("ok")]
+    names = {k: (cats[k].get("name_ko") or k) for k in cats}
+    item_of = lambda k: cat_item.get(k)  # noqa: E731
+    findings: list[dict] = []
+
+    # ---------------------------------------------------------------- 01 split
+    k_split, cc_split = min(ok, key=lambda kv: (kv[1]["consensus"]["agree"], kv[1]["consensus"]["pct"] or 0))
+    con = cc_split["consensus"]
+    leader = cc_split["leader"]
+    picks = cc_split.get("picks", [])
+    alts = _alts_from_picks(picks)
+    agree, total = con["agree"], con["total"]
+    alt = alts[0] if alts else None
+    if agree == 0:
+        head = f"AI {total}곳 중 0곳이 '{leader['name']}'를 1위로 꼽았다"
+        tag = "완전 분열 0/" + str(total)
+    elif con["warning"]:
+        head = f"AI {total}곳 중 {agree}곳만 '{leader['name']}'를 1위로 꼽았다"
+        tag = f"이견 경고 {agree}/{total}"
+    else:
+        head = f"AI {total}곳 중 {agree}곳이 '{leader['name']}'를 1위로 꼽았다"
+        tag = f"합의 {agree}/{total}"
+    deck_bits = [f"'{names[k_split]}' 카테고리 GenRank 공식 1위는 '{leader['name']}'({leader['score']:.1f}점)."]
+    if agree == 0:
+        deck_bits.append(f"그런데 최근 4주 응답에서 {total}개 AI 서비스 모두 다른 브랜드를 더 많이 불렀다.")
+    else:
+        deck_bits.append(f"최근 4주 응답에서 {total}개 AI 서비스 중 {agree}곳만 '{leader['name']}'를 가장 많이 불렀다.")
+    if alt:
+        deck_bits.append(f"가장 많이 꼽힌 대안은 '{alt['name']}'({alt['models']}곳).")
+    facts1 = []
+    if cc_split.get("second"):
+        facts1.append(f"공식 순위: 1위 '{leader['name']}' {leader['score']:.1f}점 · 2위 '{cc_split['second']['name']}' {cc_split['second']['score']:.1f}점 — 차 {_pct(cc_split.get('gap'))}")
+    facts1.append(f"6개 AI 최다 언급 일치: {agree}/{total}" + (" — 단 한 곳도 같은 브랜드를 1위로 꼽지 않았다" if agree == 0 else ""))
+    if cc_split.get("mention_rank") is not None and cc_split.get("leader_mentions") is not None:
+        mr = cc_split["mention_rank"]
+        facts1.append(
+            f"최근 4주 언급 합계: '{leader['name']}' {cc_split['leader_mentions']}회 — 매트릭스 {len(cc_split.get('mention_totals', []))}개 브랜드 중 {mr}위"
+            + (" (공식 1위인데 언급 총량은 상위 3개보다 적음)" if mr >= 2 else "")
+        )
+    if alts:
+        facts1.append("대안 분포: " + " · ".join(f"{a['name']} {a['models']}곳" for a in alts[:4]))
+    table1 = {
+        "caption": f"누가 누구를 1위로 꼽았나 — 6개 AI 서비스 × 최다 언급 브랜드 (matrix, 최근 4주 창 {cc_split.get('matrix_window', {}).get('from_week', '')}~{cc_split.get('matrix_window', {}).get('to_week', '')})",
+        "head": ["AI 서비스", "최다 언급 브랜드", "언급", f"'{leader['name']}' 언급"],
+        "rows": [
+            {
+                "model": p["model"],
+                "pick": p.get("entity") or "—",
+                "pick_slug": p.get("slug") or "",
+                "pick_url": url_entity(p.get("slug") or "") if p.get("entity") else "",
+                "pick_mentions": p.get("mentions") or 0,
+                "leader_mentions": p.get("leader_mentions") or 0,
+                "same": bool(p.get("is_leader")),
+            }
+            for p in picks
+        ],
+    }
+    findings.append(
+        {
+            "id": "split",
+            "no": "01",
+            "tag": tag,
+            "tag_kind": "split" if agree == 0 else "warn",
+            "metric_big": f"{agree}/{total}",
+            "metric_label": "6개 AI 합의",
+            "kicker": f"{names[k_split]} · 공식 1위 '{leader['name']}'",
+            "headline": head,
+            "deck": " ".join(deck_bits),
+            "facts": facts1,
+            "table": table1,
+            "trail": None,
+            "item_id": item_of(k_split),
+            "cat_key": k_split,
+            "cat_name": names[k_split],
+            "cat_url": url_category(k_split),
+            "entity_url": url_entity(leader.get("slug", "")),
+            "entity_name": leader["name"],
+            "alt_links": [{"name": a["name"], "url": url_entity(a["slug"])} for a in alts[:3]],
+            "question_url": None,
+            "source_note": "근거 필드: rankings.rankings[] · matrix.rows[].cells[].mentions · matrix.rows[].total.mentions",
+        }
+    )
+
+    # ---------------------------------------------------------------- 02 surge
+    surges = [(cc["volatility"]["surge"]["delta"], k, cc) for k, cc in ok if cc["volatility"].get("surge")]
+    if surges:
+        delta, k_surge, cc_s = max(surges, key=lambda x: x[0])
+        s = cc_s["volatility"]["surge"]
+        con_s = cc_s["consensus"]
+        lead_s = cc_s["leader"]
+        sec_s = cc_s["second"]
+        alts_s = _alts_from_picks(cc_s.get("picks", []))
+        gap_pts = (lead_s["score"] - sec_s["score"]) if sec_s else None
+        gap_pct = _pct(cc_s.get("gap"))
+        before_txt = f"{s['rank_before']}위" if (s.get("rank_before") and s["rank_before"] <= 20) else "10위권 밖"
+        head2 = f"'{s['name']}' 4주 만에 {before_txt} → {s['rank_now']}위 (+{delta}계단)"
+        if sec_s and lead_s and s["rank_now"] <= 2:
+            head2 += f" — 1위와 {gap_pts:.2f}점 차, AI 합의는 {con_s['agree']}/{con_s['total']}"
+        facts2 = []
+        trail_s = _entity_hist_trail(cats[k_surge], s.get("id"), 6)
+        trail_txt = " → ".join(f"{t['week']} " + (f"{t['rank']}위" if t["rank"] else "10위권 밖") for t in trail_s if t.get("week_start"))
+        if trail_txt:
+            facts2.append("주별 순위: " + trail_txt)
+        if sec_s and lead_s:
+            facts2.append(f"1위 '{lead_s['name']}' {lead_s['score']:.1f}점 vs {s['rank_now']}위 '{s['name']}' {sec_s['score']:.1f}점 — {gap_pts:.2f}점({gap_pct}) 차")
+        facts2.append(f"1위 '{lead_s['name']}'를 최다 언급한 AI: {con_s['agree']}/{con_s['total']}" + (" — " + " · ".join(f"{a['name']} {a['models']}곳" for a in alts_s[:3]) if alts_s else ""))
+        facts2.append(f"'{lead_s['name']}' 1위 연속 {cc_s['streak']}주 · 10주간 1위 교체 {cc_s['volatility']['leader_changes']}회")
+        findings.append(
+            {
+                "id": "surge",
+                "no": "02",
+                "tag": f"4주 역전 +{delta}계단",
+                "tag_kind": "surge",
+                "metric_big": f"+{delta}",
+                "metric_label": "4주 순위 상승",
+                "kicker": f"{names[k_surge]} · {before_txt} → {s['rank_now']}위",
+                "headline": head2,
+                "deck": f"'{names[k_surge]}' 카테고리에서 '{s['name']}'가 4주 전 {before_txt}에서 이번 주 {s['rank_now']}위까지 올라왔다. 그런데 1위와 점수 차는 {gap_pts:.2f}점({gap_pct})뿐이고, 6개 AI 중 1위 '{lead_s['name']}'를 최다 언급한 곳은 {con_s['agree']}곳이다.",
+                "facts": facts2,
+                "table": None,
+                "trail": trail_s,
+                "item_id": item_of(k_surge),
+                "cat_key": k_surge,
+                "cat_name": names[k_surge],
+                "cat_url": url_category(k_surge),
+                "entity_url": url_entity(s.get("slug", "")),
+                "entity_name": s["name"],
+                "leader_url": url_entity(lead_s.get("slug", "")),
+                "leader_name": lead_s["name"],
+                "alt_links": [{"name": a["name"], "url": url_entity(a["slug"])} for a in alts_s[:3]],
+                "source_note": "근거 필드: history.points[].rank · rankings.rankings[].score · matrix.rows[].cells[].mentions",
+            }
+        )
+
+    # ------------------------------------------------------------ 03 flips now
+    changed = [(k, cc) for k, cc in ok if cc.get("changed_this_week")]
+    if changed:
+        rows3 = []
+        for k, cc in changed:
+            lead = cc["leader"]
+            seq = cc.get("leader_sequence", [])
+            prev = None
+            for i, w in enumerate(seq):
+                if w["week_start"] == meta.get("previous_week") and i >= 0:
+                    prev = w.get("leader")
+            # this week's runner-up (= the brand that lost #1) score — same-edition comparison
+            second = cc.get("second")
+            prev_score = second["score"] if second else 0.0
+            rows3.append(
+                {
+                    "key": k,
+                    "name": names[k],
+                    "item_id": item_of(k),
+                    "cat_url": url_category(k),
+                    "new_leader": lead["name"],
+                    "new_slug": lead.get("slug", ""),
+                    "new_score": lead["score"],
+                    "prev_leader": prev or cc.get("prev_leader_name") or "지난주 1위",
+                    "prev_slug": next((e.get("slug", "") for e in cats[k].get("history", {}).get("entities", []) if e.get("name") == prev), ""),
+                    "prev_score": prev_score,
+                    "gap_pct": cc.get("gap") or 0,
+                    "agree": cc["consensus"]["agree"],
+                    "total": cc["consensus"]["total"],
+                    "leader_changes": cc["volatility"]["leader_changes"],
+                    "same_brand": bool(prev and (prev.startswith(lead["name"]) or lead["name"].startswith(prev))),
+                }
+            )
+        names_new = "·".join(d["new_leader"] for d in rows3[:3])
+        facts3 = []
+        for d in rows3:
+            t = f"'{d['name']}': '{d['prev_leader']}'({d['prev_score']:.1f}) → '{d['new_leader']}'({d['new_score']:.1f}) — 점수 차 {_pct(d['gap_pct'])} · AI 합의 {d['agree']}/{d['total']}"
+            if d["same_brand"]:
+                t += " · 1·2위가 같은 회사 제품"
+            facts3.append(t)
+        findings.append(
+            {
+                "id": "flips",
+                "no": "03",
+                "tag": f"1위 교체 {len(rows3)}건",
+                "tag_kind": "flip",
+                "metric_big": f"{len(rows3)}건",
+                "metric_label": "이번 주 1위 교체",
+                "kicker": "이번 주 새 1위 — 지난주 1위를 꺾은 브랜드",
+                "headline": f"이번 주 1위 교체 {len(rows3)}건 — {names_new}가 자리를 빼앗았다",
+                "deck": "지난주 1위와 이번 주 1위가 바뀐 카테고리입니다. 새 1위가 지난주 1위를 몇 점 차로 꺾었는지, 6개 AI는 어느 쪽을 더 많이 불렀는지 나란히 봅니다.",
+                "facts": facts3,
+                "table": {
+                    "caption": "지난주 1위 → 이번 주 1위 (rankings.previous_rank · history). 점수는 이번 주 에디션의 1위 vs 2위 차이",
+                    "head": ["카테고리", "새 1위 (이번 주)", "꺾인 지난주 1위 (이번 주 2위)", "점수 차", "AI 합의"],
+                    "rows": [
+                        {
+                            "cat": d["name"],
+                            "item_id": d["item_id"],
+                            "new_leader": d["new_leader"],
+                            "new_slug": d["new_slug"],
+                            "new_url": url_entity(d["new_slug"]),
+                            "new_score": d["new_score"],
+                            "prev_leader": d["prev_leader"],
+                            "prev_url": url_entity(d["prev_slug"]) if d["prev_slug"] else "",
+                            "prev_score": d["prev_score"],
+                            "gap_pct": d["gap_pct"],
+                            "agree": d["agree"],
+                            "total": d["total"],
+                        }
+                        for d in rows3
+                    ],
+                },
+                "trail": None,
+                "item_id": rows3[0]["item_id"],
+                "cat_key": rows3[0]["key"],
+                "cat_name": names[rows3[0]["key"]],
+                "cat_url": url_category(rows3[0]["key"]),
+                "entity_url": url_entity(rows3[0]["new_slug"]),
+                "entity_name": rows3[0]["new_leader"],
+                "alt_links": [],
+                "source_note": "근거 필드: rankings.rankings[].previous_rank · history.points[].rank/score",
+            }
+        )
+
+    # ----------------------------------------------------------------- 04 bias
+    k_src, cc_src = max(ok, key=lambda kv: (kv[1]["sources"].get("top3_share") or 0))
+    src = cc_src["sources"]
+    doms = cc_src["citation_domains"][:3]
+    total_resp = src.get("total_responses") or 0
+    top3_resp = sum(d.get("responses") or 0 for d in doms)
+    top3_share = (top3_resp / total_resp) if total_resp else (src.get("top3_share") or 0)
+    shares3 = [cc["sources"]["top3_share"] for _, cc in ok if cc["sources"].get("top3_share") is not None]
+    avg_top3 = (sum(shares3) / len(shares3)) if shares3 else 0
+    dom_txt = "·".join(d["domain"] for d in doms)
+    types_all = sorted(cc_src.get("citation_types_all") or [], key=lambda t: -t["responses"])
+    type_txt = " · ".join(f"{t['label']} {t['responses']}건({_pct(t['share'])})" for t in types_all[:4] if t["responses"])
+    facts4 = [
+        f"상위 3개 도메인: " + " · ".join(f"{d['domain']} {d['responses']}건({_pct(d['responses']/total_resp if total_resp else 0)})" for d in doms),
+        f"인용 응답 {total_resp}건 중 {top3_resp}건({_pct(top3_share)})이 {dom_txt} 3곳에서 나옴",
+        f"26개 카테고리 평균 상위 3개 집중도 {_pct(avg_top3, 0)} — '{names[k_src]}'는 {(top3_share / avg_top3 if avg_top3 else 0):.1f}배",
+        "출처 유형: " + (type_txt or "—"),
+    ]
+    findings.append(
+        {
+            "id": "bias",
+            "no": "04",
+            "tag": f"출처 쏠림 {_pct(top3_share, 0)}",
+            "tag_kind": "bias",
+            "metric_big": _pct(top3_share, 0),
+            "metric_label": "상위 3개 도메인 인용 비중",
+            "kicker": f"{names[k_src]} · 인용 {total_resp}건 중 {top3_resp}건",
+            "headline": f"'{names[k_src]}' 추천 근거의 {top3_share * 100:.0f}%가 딱 3개 사이트에서 나왔다",
+            "deck": f"'{names[k_src]}' 카테고리 답변이 인용한 출처 {total_resp}건 중 {top3_resp}건({_pct(top3_share)})이 {dom_txt} 세 도메인에 집중됐다. 26개 카테고리 평균({_pct(avg_top3, 0)})의 {'%.1f' % (top3_share / avg_top3 if avg_top3 else 0)}배다.",
+            "facts": facts4,
+            "table": {
+                "caption": "인용 상위 3개 도메인 (citations.domains[])",
+                "head": ["도메인", "유형", "인용 응답", "비중"],
+                "rows": [
+                    {
+                        "domain": d["domain"],
+                        "type_label": SOURCE_TYPES.get(d.get("type"), d.get("type") or ""),
+                        "responses": d["responses"],
+                        "share": (d["responses"] / total_resp) if total_resp else 0,
+                    }
+                    for d in doms
+                ],
+            },
+            "trail": None,
+            "item_id": item_of(k_src),
+            "cat_key": k_src,
+            "cat_name": names[k_src],
+            "cat_url": url_category(k_src),
+            "entity_url": url_entity(cc_src["leader"].get("slug", "")),
+            "entity_name": cc_src["leader"]["name"],
+            "alt_links": [],
+            "source_note": "근거 필드: citations.domains[].responses · citations.types[].responses",
+        }
+    )
+
+    # ------------------------------------------------------- 05 photo finish
+    cands = [(cc["gap"], k, cc) for k, cc in ok if cc.get("gap") is not None and cc.get("second")]
+    if cands:
+        gap_pf, k_pf, cc_pf = min(cands, key=lambda x: x[0])
+        lead_pf, sec_pf = cc_pf["leader"], cc_pf["second"]
+        con_pf = cc_pf["consensus"]
+        alts_pf = _alts_from_picks(cc_pf.get("picks", []))
+        gap_pts_pf = lead_pf["score"] - sec_pf["score"]
+        vol_pf = cc_pf["volatility"]
+        surge_pf = vol_pf.get("surge")
+        facts5 = [
+            f"1위 '{lead_pf['name']}' {lead_pf['score']:.1f}점 vs 2위 '{sec_pf['name']}' {sec_pf['score']:.1f}점 — {gap_pts_pf:.2f}점({_pct(gap_pf)}) 차",
+            f"AI 합의: {con_pf['agree']}/{con_pf['total']}" + (" — " + " · ".join(f"{a['name']} {a['models']}곳" for a in alts_pf[:3]) if alts_pf else ""),
+            f"10주간 1위 교체 {vol_pf['leader_changes']}회 · 현재 1위 '{lead_pf['name']}' 연속 {cc_pf['streak']}주",
+        ]
+        if surge_pf:
+            sb = f"{surge_pf['rank_before']}위" if (surge_pf.get("rank_before") and surge_pf["rank_before"] <= 20) else "10위권 밖"
+            facts5.append(f"4주 새 급상승: '{surge_pf['name']}' {sb} → {surge_pf['rank_now']}위 (+{surge_pf['delta']}계단)")
+        findings.append(
+            {
+                "id": "photo",
+                "no": "05",
+                "tag": f"초박빙 {_pct(gap_pf)}",
+                "tag_kind": "photo",
+                "metric_big": _pct(gap_pf),
+                "metric_label": "1·2위 점수 차",
+                "kicker": f"{names[k_pf]} · 1위 '{lead_pf['name']}' vs 2위 '{sec_pf['name']}'",
+                "headline": f"'{names[k_pf]}' 1·2위 차 {_pct(gap_pf)} — '{lead_pf['name']}' {lead_pf['score']:.1f} vs '{sec_pf['name']}' {sec_pf['score']:.1f}, AI 합의 {con_pf['agree']}/{con_pf['total']}",
+                "deck": f"점수로는 '{lead_pf['name']}'가 1위지만 {gap_pts_pf:.2f}점 차다. 최근 10주 동안 이 자리는 {vol_pf['leader_changes']}번 뒤집혔고, 6개 AI 중 1위를 최다 언급한 곳은 {con_pf['agree']}곳뿐이다.",
+                "facts": facts5,
+                "table": None,
+                "trail": _entity_hist_trail(cats[k_pf], lead_pf.get("id"), 6),
+                "item_id": item_of(k_pf),
+                "cat_key": k_pf,
+                "cat_name": names[k_pf],
+                "cat_url": url_category(k_pf),
+                "entity_url": url_entity(lead_pf.get("slug", "")),
+                "entity_name": lead_pf["name"],
+                "alt_links": [{"name": a["name"], "url": url_entity(a["slug"])} for a in alts_pf[:3]],
+                "source_note": "근거 필드: rankings.rankings[].score · history.points[].rank · matrix.rows[].cells[].mentions",
+            }
+        )
+
+    # --------------------------------------------------- extras (one-line notes)
+    max_flips_n = max((cc["volatility"]["leader_changes"] for _, cc in ok), default=0)
+    max_flips = [{"key": k, "name": names[k], "item_id": item_of(k), "count": cc["volatility"]["leader_changes"], "leader": cc["leader"]["name"]} for k, cc in ok if cc["volatility"]["leader_changes"] == max_flips_n]
+
+    return {
+        "items": findings,
+        "count": len(findings),
+        "avg_top3_pct": round(avg_top3 * 100) if shares3 else None,
+        "categories": len(ok),
+        "max_flips": {"count": max_flips_n, "cats": max_flips},
+        "total_consensus_avg": round(sum(cc["consensus"]["pct"] for _, cc in ok if cc["consensus"]["pct"] is not None) / max(1, len(ok))),
     }

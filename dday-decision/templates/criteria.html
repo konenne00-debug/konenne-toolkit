@@ -89,6 +89,37 @@
     <p class="doc-note"><b>공식 점수와의 관계</b> 이 세 신호는 판정을 설명하고 돕기 위한 <b>이 서비스의 계산값</b>이며, GenRank.com이 발표한 점수·순위를 다시 가중하거나 바꾸지 않습니다. 원본 횟수·순위는 그대로 둡니다.</p>
   </section>
 
+  <section class="sec doc-sec" id="findings">
+    <h2 class="sec-title">3-1. 뉴스형 발견 {{ findings.count }}건은 이렇게 찾습니다</h2>
+    <p>홈 첫 화면의 ‘이번 주 AI 추천에서 실제로 벌어진 {{ findings.count }}가지’는 요약 평균이 아니라, 26개 카테고리의 원본 응답을 서로 견줘 <b>가장 두드러진 것 하나씩</b>을 골라 만든 사건입니다. 아래 규칙은 전부 코드(<code>scripts/compute.py</code>의 <code>compute_findings()</code>)로 계산하므로 다음 주 에디션에서는 같은 규칙이 새 사건을 고릅니다.</p>
+    <div class="table-scroll">
+      <table class="ledger def-table">
+        <thead><tr><th scope="col">사건</th><th scope="col">찾는 법 (계산 규칙)</th><th scope="col">쓰는 API 응답</th><th scope="col">{{ meta.week_label }} 결과</th></tr></thead>
+        <tbody>
+          {% for f in findings['items'] %}
+          <tr>
+            <td>{{ f.no }} {{ f.tag }}</td>
+            <td>{% if f.id == 'split' %}26개 카테고리 중 6개 AI 합의(<code>agree</code>)가 가장 낮은 곳. AI마다 <code>matrix</code>에서 가장 많이 언급한 브랜드를 뽑아 공식 1위와 비교하고, 공식 1위의 4주 언급 합계 순위도 함께 셉니다.{% elif f.id == 'surge' %}4주 전 주차(10위권 밖은 11위로 계산) 대비 현재 순위 상승폭(<code>delta</code>)이 가장 큰 상위 3위 브랜드. 1위와 점수 차·AI 합의를 함께 붙입니다.{% elif f.id == 'flips' %}<code>rankings.previous_rank ≠ 1</code>인 카테고리 전부. 지난주 1위 이름은 <code>history</code>에서, 꺾인 점수 차는 이번 주 1위 vs 2위로 셉니다.{% elif f.id == 'bias' %}26개 카테고리 중 인용 상위 3개 도메인 비중(<code>citations.domains</code>)이 가장 높은 곳. 도메인별 응답 수와 출처 유형(<code>types</code>)을 함께 보여 줍니다.{% elif f.id == 'photo' %}1·2위 점수 차 (1위−2위)÷1위 가 가장 작은 카테고리. 10주 1위 교체 횟수와 4주 급상승 브랜드를 함께 붙입니다.{% endif %}</td>
+            <td><code>{{ f.source_note|replace('근거 필드: ', '') }}</code></td>
+            <td><a href="{{ root }}/index.html#finding-{{ f.id }}">{{ f.headline }}</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="doc-note"><b>‘이 서비스가 아니면 알 수 없던 사실’이 되는 이유</b> — 공식 순위표에는 ‘1위 필립스 휴’만 적혀 있습니다. 이 사실은 공식 순위(rankings)·7~10주 순위 기록(history)·6개 AI별 4주 언급(matrix)·인용 출처(citations)를 <b>서로 교차 계산</b>해야만 보입니다: ‘6곳 중 0곳이 1위로 꼽았다’, ‘11위에서 4주 만에 2위(+9)’, ‘인용 61%가 3개 사이트’, ‘1·2위 차 0.08점(0.3%)’.</p>
+  </section>
+
+  <section class="sec doc-sec" id="diag-method">
+    <h2 class="sec-title">3-2. ‘3초 역전·분열 진단기’의 세 단계</h2>
+    <ol class="doc-list">
+      <li><b>① 지금 1위, AI 분열·편향 상태인가</b> — <code>matrix</code>(최근 4주)에서 6개 AI 서비스가 <b>각각 가장 많이 언급한 브랜드</b>를 뽑아 공식 1위와 같은 서비스 수를 셉니다(합의 <code>agree/6</code>). 0곳이면 ‘완전 분열’, 3곳 이하면 ‘이견 경고’, 6곳이면 ‘만장일치’. 브랜드를 검색하면 그 브랜드가 몇 곳의 최다 언급인지(<code>brand_picks</code>)와 AI별 언급 횟수 6개를 보여 줍니다. 편향 체크로 <code>citations</code>의 상위 3개 도메인 비중과 출처 유형도 함께 붙입니다.</li>
+      <li><b>② 최근 10주, 1위 자리는 몇 번 뒤집혔나</b> — <code>history</code>의 주별 <code>rank</code>를 따라가며 1위 브랜드가 바뀐 횟수(<code>leader_changes</code>)를 세고, 현재 1위의 연속 주수(<code>streak</code>)와 주별 1위 기록을 그대로 보여 줍니다. 브랜드를 검색하면 그 브랜드의 최근 6주 순위 추이도 함께 붙습니다.</li>
+      <li><b>③ 직접 비교·확인</b> — 데이터가 나온 GenRank.com 카테고리(<code>/ko-kr/c/{key}</code>)·브랜드(<code>/ko-kr/e/{slug}</code>)·질문(<code>/ko-kr/q/{slug}</code>) 페이지로 바로 가는 버튼과, 같은 비교를 공개 검색에서 확인할 검색어(예: ‘필립스 휴 vs 이케아 조명 비교’ — 네이버·다나와·Google) 버튼을 만듭니다. ‘내 D-day 날짜로 진단’을 고르면 그날까지 정해야 할 항목 중 ‘이견 경고(3곳 이하)’·‘흔들림(10주 1위 교체 3회↑ 또는 3위권 새 진입 7회↑)’·‘보류’인 항목 수와 가장 위험한 항목 5개를 세어 결정표로 잇습니다.</li>
+    </ol>
+    <p class="doc-note"><b>빈 결과·오류·느린 응답</b> — 진단기에는 전용 상태 영역 <code>#diag-status</code>(<code>role="status"</code> <code>aria-live="polite"</code>)가 있고, <code>static/app.js</code>의 <code>statusRegion</code>이 ‘검색 결과 0건(empty)’·‘데이터/렌더 오류(error)’·‘계산 중(busy → 0.9초 뒤 slow)’을 모두 이 영역에 씁니다.</p>
+  </section>
+
   <section class="sec doc-sec">
     <h2 class="sec-title">4. ‘알뜰’ 기준은 무엇이 다른가</h2>
     <p>GenRank.com에는 같은 대상에 대해 “가장 좋은 …”과 “가성비 좋은 …” 질문이 나란히 있습니다. ‘제대로’ 기준은 <b>카테고리 공식 순위 1~3위</b>를 보여 주고, ‘알뜰’ 기준은 <b>가성비 질문의 최근 4주 언급 1순위</b>를 따로 표시합니다. 가성비 질문은 최근 4주 응답이 12개 미만인 경우 ‘표본 적음’이라고 표시합니다.</p>

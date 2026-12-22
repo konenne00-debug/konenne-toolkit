@@ -1,19 +1,79 @@
-# 🏆 GenRank 개발 트랙 출품작 — D-day 결정표 (먼저 읽어 주세요)
+# 🏆 GenRank 개발 트랙 출품작 — AI 편향·역전 감시기 · D-day 결정표 (v5)
 
-**D-day 결정표**는 이사·입주 날짜(또는 강아지를 데려오는 날)를 넣으면, 그날까지 정해야 할 살림 항목마다 **GenRank.com 한국어 지수(AI 6곳 추천 1~3위)**와 **“지금 정해도 되는지” 판정(확정·비교·보류)**, 그리고 이 서비스만 계산하는 **세 가지 신호(6개 AI 합의율 · 10주 변동성 · 출처 집중도)**를 D-day 일정표로 채워 주는 **결정 시점 판정기**입니다.
-여는 순간: **이사 3주 전 일요일 밤**, 입주 청소·인터넷 설치처럼 예약이 먼저 마감되는 항목 앞에서 “지금 1위를 골라도 되는지” 확인할 때 / 강아지를 데려오기로 한 **금요일 저녁**, 첫 사료·배변패드부터 살 때.
+**한 줄:** GenRank.com 2026년 52주차 원본 응답(`history`·`matrix`·`citations`)에서 **이 서비스가 아니면 알 수 없던 뉴스형 사실 5건**을 찾아 헤드라인으로 쓰고, **「AI 믿고 사도 될까? 3초 역전·분열 진단기」**와 **D-day 결정표(이사·입주 16항목 + 강아지 첫 주 10항목)**로 이어 주는 **AI 편향·역전 감시기**입니다.
 
 - **배포 주소(로그인 없음):** https://konenne00-debug.github.io/konenne-toolkit/dday-decision/
 - **작품 폴더:** [`dday-decision/`](./dday-decision/) — 상세 문서 [dday-decision/README.md](./dday-decision/README.md) · 시연 영상 https://youtu.be/7c0PvTaczeo
 - **데이터:** 출처: GenRank.com 한국어 지수 **2026년 52주차** (2026-12-20 측정 · 방법론 v7.2) · 실행 상태 `completed`(2026-12-20 01:32 KST) · 스냅샷 갱신 2026-12-22 13:51 KST · 사용 API 9개 엔드포인트 · 180회 호출
+- **여는 순간:** “이 브랜드, AI가 1위라는데 진짜 사도 되나?” 싶은 밤 — 브랜드·카테고리 이름을 넣고 3초 진단을 열 때 / **이사 3주 전 일요일 밤**, 입주 청소·인터넷 설치처럼 예약이 먼저 마감되는 항목 앞에서.
 
-![데스크톱 홈](./dday-decision/screenshots/desktop-home.png)
+![데스크톱 홈 — 이번 주 사건 5건](./dday-decision/screenshots/desktop-home.png)
 
-| 모바일 홈 (390px) | 데스크톱 품목 근거 페이지 | 모바일 품목 페이지 (390px) |
+| 데스크톱 — 뉴스 발견 | 데스크톱 — 3초 진단기 | 모바일 홈 (390px) |
 |---|---|---|
-| ![모바일 홈](./dday-decision/screenshots/mobile-home.png) | ![데스크톱 품목 페이지](./dday-decision/screenshots/desktop-item.png) | ![모바일 품목 페이지](./dday-decision/screenshots/mobile-item.png) |
+| ![데스크톱 발견](./dday-decision/screenshots/desktop-findings.png) | ![데스크톱 진단기](./dday-decision/screenshots/desktop-diag.png) | ![모바일 홈](./dday-decision/screenshots/mobile-home.png) |
 
-- 위 스크린샷은 배포본을 **1440×900(PC)·390×844(모바일)** 으로 캡처한 저장소 내 파일입니다: `dday-decision/screenshots/desktop-home.png` · `mobile-home.png` · `desktop-item.png` · `mobile-item.png` (사이트 푸터에서도 “화면 증거” 링크로 연결). 모바일 390px에서 가로 넘침 0(`scrollWidth == clientWidth`), 타임라인 1열, 판정·신호 칩이 항목 아래에 붙습니다.
+| 모바일 — 뉴스 발견 (390px) | 모바일 — 3초 진단기 (390px) | 모바일 — 품목 근거 (390px) |
+|---|---|---|
+| ![모바일 발견](./dday-decision/screenshots/mobile-findings.png) | ![모바일 진단기](./dday-decision/screenshots/mobile-diag.png) | ![모바일 품목](./dday-decision/screenshots/mobile-item.png) |
+
+- 스크린샷은 배포본과 같은 정적 빌드를 **1440×900(PC)·390×844(모바일)** 으로 캡처해 저장소에 넣은 파일입니다: `dday-decision/screenshots/{desktop-home,desktop-findings,desktop-diag,desktop-item,desktop-criteria,mobile-home,mobile-findings,mobile-diag,mobile-item}.png`. 모바일 390px에서 가로 넘침 0(`scrollWidth == clientWidth`).
+
+---
+
+## v5 핵심 — 홈 첫 화면 = 「이번 주 AI 추천에서 실제로 벌어진 5가지」 (Fact-verified News Findings)
+
+평균 합의율 같은 요약 수치를 내리지 않고, **2026년 52주차 원본 응답에서 찾은 이름·숫자가 박힌 사건**을 첫 화면에 헤드라인으로 박았습니다. 모든 계산은 `dday-decision/scripts/compute.py`의 `compute_findings()`가 빌드 때마다 원본 응답에서 새로 셉니다(하드코딩 없음 — 다음 주 에디션은 같은 규칙으로 새 사건을 고름).
+
+| # | 사건 | 헤드라인 (실제 수치) | 원본 응답 필드 |
+|---|---|---|---|
+| 01 | **완전 분열 0/6** | `AI 6곳 중 0곳이 '필립스 휴'를 1위로 꼽았다` — 조명 공식 1위(76.7점)인데 6개 AI 모두 다른 브랜드를 더 많이 불렀고, 4주 언급 합계 17회로 이케아(21)·아르테미데(19)·루이스폴센(18)보다 적다. 누가 누구를 꼽았는지 6행 대립 표(이케아 2곳·루이스폴센 2곳·마켓비 1곳·루메나 무드등 SPACE S 1곳)를 함께 보여 준다. | `rankings.rankings[]`, `matrix.rows[].cells[].mentions`, `matrix.rows[].total.mentions` |
+| 02 | **4주 역전 +9계단** | `'닥터바이 아이즈 5.0' 4주 만에 11위 → 2위 (+9계단) — 1위와 0.96점 차, AI 합의는 2/6` — 반려동물 건강 및 영양제에서 11.22 11위 → 12.20 2위. 1위 포티플로라(46.1)와 45.2점으로 0.96점 차이고 1위를 최다 언급한 AI는 2곳뿐. | `history.points[].rank`, `rankings.rankings[].score`, `matrix` |
+| 03 | **이번 주 1위 교체 3건** | `이번 주 1위 교체 3건 — LG전자·코웨이·자연퐁 스팀워시가 자리를 빼앗았다` — 공기청정기(삼성→LG전자, 18.0% 차), 정수기(코웨이 아이콘 정수기 3→코웨이 — 1·2위가 같은 회사 제품, AI 합의 1/6), 세제(커클랜드→자연퐁 스팀워시, 6.6% 차). | `rankings.previous_rank`, `history` |
+| 04 | **출처 쏠림 61%** | `'인터넷 및 IPTV' 추천 근거의 61%가 딱 3개 사이트에서 나왔다` — 인용 44건 중 27건이 ajd.co.kr(10)·blog.naver.com(9)·netpick.co.kr(8)에 집중. 26개 카테고리 평균 39%의 1.6배, 출처 유형 ‘기타’ 54.5%. | `citations.domains[].responses`, `citations.types[].responses` |
+| 05 | **초박빙 0.3%** | `'산책용품 및 반려견 의류' 1·2위 차 0.3% — '바잇미' 28.2 vs '그립 트렉스' 28.1, AI 합의 2/6` — 0.08점 차, 10주간 1위 교체 2회, 3위 BOOCCE 4주 만에 +8계단. | `rankings.rankings[].score`, `history`, `matrix` |
+
+한 줄 더: 최근 10주 동안 1위 자리가 가장 많이 뒤집힌 카테고리는 **매트리스·소형 주방가전(각 6회)**. 계산법 전문은 `/criteria/#findings`.
+
+## v5 핵심 — 「AI 믿고 사도 될까? 3초 역전·분열 진단기」
+
+홈 두 번째 블록. 브랜드·카테고리 이름(카테고리 26개 + 브랜드 208개, `<datalist>` 자동완성)을 넣거나 ‘내 D-day 날짜’를 고르면 한 카드에 세 단계가 나옵니다.
+
+1. **① 지금 1위, AI 분열·편향 상태인가** — `matrix`(최근 4주)에서 6개 AI가 각각 가장 많이 언급한 브랜드를 뽑아 공식 1위와 같은 수 `agree/6`을 세고, 6개 AI의 선택을 6행으로 나열(일치=먹색, 이견=감색). 0곳 ‘완전 분열’ · 3곳 이하 ‘이견 경고’ · 6곳 ‘만장일치’. `citations` 상위 3개 도메인 비중·출처 유형(편향 체크)도 함께. 브랜드 검색 시 그 브랜드를 최다 언급한 AI 수와 AI별 언급 횟수 6개.
+2. **② 최근 10주, 1위 자리는 몇 번 뒤집혔나** — `history`의 주별 1위 교체 횟수(`leader_changes`)·현재 1위 연속 주수(`streak`)·주별 1위 기록을 칩으로. 브랜드 검색 시 그 브랜드의 최근 6주 순위 추이도.
+3. **③ 직접 비교·확인** — GenRank.com 카테고리(`/ko-kr/c/{key}`)·브랜드(`/ko-kr/e/{slug}`)·질문(`/ko-kr/q/{slug}`) 직링크 + 공개 검색 버튼(네이버 `‘1위 vs 2위 카테고리 비교’`, 다나와 `‘1위’ 가격`, Google 비교 후기) + 검색어 복사.
+- **내 D-day 날짜로 진단**: 이사·입주 16항목 / 강아지 첫 주 10항목 중 ‘이견 경고’·‘흔들림’·‘보류’ 항목 수와 가장 위험한 항목 5개를 세고, 그 날짜로 D-day 결정표를 여는 링크를 만듭니다.
+- 데이터: `assets/data.js`의 `window.DDAY.diag`(모델 6 · 카테고리 26 · 브랜드 208) — 전부 `data/snapshot.json`에서 빌드 때 생성.
+
+## v5 레이아웃·반응형 규칙 표 (1440px 데스크톱 / 390px 모바일)
+
+| 영역 | 1440px 데스크톱 | 390px 모바일 | CSS 규칙 (`dday-decision/static/style.css`) |
+|---|---|---|---|
+| 전체 폭 | `.wrap` 최대 `1120px`, 좌우 패딩 `24px` (콘텐츠 1072px) | 좌우 패딩 `18px` (콘텐츠 354px) | `.wrap{max-width:1120px;padding:0 24px}` / `@media (max-width:680px){.wrap{padding:0 18px}}` |
+| 헤더 | 로고·메뉴 6개·측정 주 한 줄, `min-height:62px`, sticky | 로고 줄 + 메뉴 가로 스크롤 한 줄(2줄), 측정 주 숨김 | `@media (max-width:980px){.head-meta{display:none}}`, `@media (max-width:680px){.head-in{flex-wrap:wrap}.nav{order:3;flex-basis:100%;overflow-x:auto}}` |
+| 첫 화면(마스트헤드) | `.mh-grid` 2단 `minmax(0,1.3fr) / minmax(300px,.7fr)`, H1 `clamp(2.1rem,4.1vw,3.35rem)` → 2줄 | 1단, H1 `2rem` (3줄), CTA 버튼 2+1줄 | `@media (max-width:980px){.mh-grid{grid-template-columns:1fr}}`, `@media (max-width:680px){.mh-copy h1{font-size:2rem}}` |
+| 뉴스 발견 카드 | 1열 리스트, 카드 안 `.nc-body` 2단(`1fr / 152px` 지표 상자), 헤드라인 `clamp(1.45rem,2.9vw,2.15rem)`(01번은 `clamp(1.8rem,3.8vw,2.9rem)`) | 1단, 지표 상자는 가로 배지(`0/6 · 6개 AI 합의`), 헤드라인 `1.35rem`(01번 `1.55rem`) | `.nc-body{grid-template-columns:minmax(0,1fr) 152px}`, `@media (max-width:980px){.nc-body{grid-template-columns:1fr}.nc-metric{display:flex}}`, `@media (max-width:680px){.nc-headline{font-size:1.35rem}}` |
+| 발견 표·추이 칩 | 표 최대 `720px`, 4~5열, 추이 칩 6개 한 줄 | 표는 `.table-scroll{overflow-x:auto}` 가로 스크롤, 글자 `12px`, 추이 칩 `flex:1 1 33%` 3개씩 2줄 | `.table-scroll{overflow-x:auto}`, `@media (max-width:680px){.news-table{font-size:12px}.nc-trail li{flex:1 1 33%}}` |
+| 3초 진단기 | 탭 2개(`width:fit-content`), 입력+버튼 한 줄, 결과 카드 `.dc-steps` 3단(`repeat(3,minmax(0,1fr))`, 간격 22px) | 탭 2개 50/50, 입력·셀렉트·버튼 `flex:1 1 100%`, 결과 3단 → 1단 세로 스택, 버튼 100% 폭 | `.dc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}`, `@media (max-width:980px){.dc-steps{grid-template-columns:1fr}}`, `@media (max-width:680px){.diag-row .btn,.diag-input{flex:1 1 100%}.dc-actions .btn{flex:1 1 100%}}` |
+| D-day 결정표 | 폼·바로가기 2단(`1fr / 1fr`), 타임라인 행 `.row` `70px + 1fr + 사이드` | 1단, `.row` 세로 1열(날짜 → 본문 → 판정), `.opts` 2열 유지 | `@media (max-width:980px){.row{grid-template-columns:70px minmax(0,1fr)}.row-side{grid-column:2}}`, `@media (max-width:680px){.row{grid-template-columns:1fr}.row-side{grid-column:1}}` |
+| 인쇄 | — | — | `@media print{...}` 헤더·폼·버튼·신호 숨기고 결정표만 출력 |
+
+미디어쿼리 3개(`max-width:980px` → 2단을 1단으로, `max-width:680px` → 390px 모바일 세부, `print`)만으로 동작하며, 390px에서 `document.documentElement.scrollWidth - clientWidth == 0`을 QA로 확인했습니다(홈·진단 결과·품목 페이지).
+
+## v5 오류·빈 결과·느린 응답 처리 (`statusRegion`)
+
+`dday-decision/static/app.js`에 진단기 전용 상태 영역 **`statusRegion`**을 두고, 모든 비정상 경로를 `#diag-status`(`role="status" aria-live="polite"`)에 씁니다.
+
+| 상황 | 코드 경로 | 화면 문구 |
+|---|---|---|
+| 검색어 없음 / 공백 | `statusRegion.set("empty", …)` | “브랜드나 카테고리 이름을 입력해 주세요. 예: 조명, 필립스 휴, 닥터바이” |
+| 검색 결과 0건 | `diagRunSearch()` → `statusRegion.set("empty", …)` | “검색 결과 0건 — ‘…’에 해당하는 브랜드·카테고리가 없어요. 담은 대상은 카테고리 26개와 … 예: 조명, 필립스 휴, 인터넷” |
+| 후보 여러 개 | `statusRegion.set("info", …)` + 후보 버튼 | “검색 결과 4건 — 아래에서 하나를 골라 주세요.” |
+| 계산 중·느린 응답 | `statusRegion.begin()` → 900ms 뒤 자동 `set("slow", …)` | “진단 결과를 계산하는 중…” → “생각보다 오래 걸리고 있어요. 화면이 멈춘 것은 아니니 조금만 기다려 주세요.” |
+| 데이터 없음(`data.js`/`DDAY.diag` 없음) | `initDiag()` → `statusRegion.set("error", …)` | “진단 데이터(data.js)를 불러오지 못했어요. 정적 HTML의 기본 진단 카드는 그대로 볼 수 있고, 새로고침하면 다시 시도합니다.” |
+| 렌더 중 예외 | `try/catch` → `statusRegion.set("error", …)` | “진단을 그리지 못했어요. 새로고침하거나 다른 이름으로 다시 검색해 주세요.” |
+| 결정표 폼 오류 | `#form-msg`(role=alert) | 날짜 없음·잘못된 날짜·빈 결과·렌더 오류·data.js 폴백 패널 |
+| API 429/503(빌드 때) | `fetch_genrank.py` `Retry-After` 최대 4회 재시도, 실패 시 빌드 중단 | 낡은 스냅샷을 새 것처럼 내보내지 않음 |
 
 ## 실행 방법
 
@@ -25,7 +85,7 @@ cd dday-decision && python3 -m http.server 8080      # → http://localhost:8080
 # 2) 데이터 새로 받기 — 실제 GenRank.com API v2 호출 코드 (키는 환경변수로만, 저장소·화면에 0건)
 pip install -r dday-decision/requirements.txt
 GENRANK_API_KEY="발급받은_키" python3 dday-decision/scripts/fetch_genrank.py --fresh   # → dday-decision/data/snapshot.json
-python3 dday-decision/scripts/build_site.py --out dday-decision                        # 정적 31쪽 다시 생성
+python3 dday-decision/scripts/build_site.py --out dday-decision --today 2026-12-22   # 정적 31쪽 + 뉴스 발견 + 진단 데이터 다시 생성
 python3 dday-decision/scripts/check_site.py --out dday-decision                        # 키 패턴 0건·메타·og·sitemap 점검
 
 # 3) 주간 자동 갱신: dday-decision/.github/workflows/update-dday-genrank.yml — 매주 월요일 07:00 KST
@@ -37,32 +97,29 @@ python3 dday-decision/scripts/check_site.py --out dday-decision                 
 | 엔드포인트 | 호출 | 어디에 썼나 |
 |---|---|---|
 | `GET /runs` | 1 | 최신 **완료된** 한국어 에디션 주차·실행 상태(`completed`)·완료 시각 확인 |
-| `GET /models` | 1 | 패널 6개 AI 서비스·가중치 |
+| `GET /models` | 1 | 패널 6개 AI 서비스·가중치 (진단기 6개 AI 행) |
 | `GET /categories` | 1 | 카테고리 이름·질문/브랜드 수 |
-| `GET /categories/{key}/rankings` | 26 | 공식 카테고리 순위·점수·지난주 순위 (결정표 1~3위, 근거 페이지 Top 10) |
-| `GET /categories/{key}/history` | 26 | 주별 순위 기록 → 1위 연속 주수, **10주 변동성·급상승/하락** |
-| `GET /categories/{key}/matrix` | 26 | 6개 AI 서비스 4주 언급 횟수 → **6개 AI 합의율·이견 경고** |
-| `GET /categories/{key}/citations` | 26 | 인용 도메인·출처 유형 → **출처 집중도** |
+| `GET /categories/{key}/rankings` | 26 | 공식 카테고리 순위·점수·지난주 순위 (뉴스 01·03·05, 결정표 1~3위) |
+| `GET /categories/{key}/history` | 26 | 주별 순위 기록 → 1위 연속 주수, 10주 변동성, **뉴스 02(11위→2위)·03(1위 교체)·05(2회 교체)**, 진단 ② |
+| `GET /categories/{key}/matrix` | 26 | 6개 AI 4주 언급 횟수 → **뉴스 01(0/6 완전 분열)·02(합의 2/6)**, 진단 ① |
+| `GET /categories/{key}/citations` | 26 | 인용 도메인·출처 유형 → **뉴스 04(61% 쏠림)**, 진단 ① 편향 체크 |
 | `GET /categories/{key}/questions` | 26 | 카테고리 질문 목록 |
 | `GET /questions/{slug}/results` | 47 | 이번 주 AI별 실제 답변·최근 4주 언급·인용 URL |
 
 - **호출 코드:** `dday-decision/scripts/fetch_genrank.py` + `genrank_client.py` (2.05초 간격, 429/503 `Retry-After` 재시도 4회, 디스크 캐시, 호출 수 기록). API 키는 환경변수로만 읽고 코드·화면·스냅샷 어디에도 없습니다.
-- **스냅샷:** `dday-decision/data/snapshot.json`(934KB) — `meta`에 실행 주차(`week_code` 2026-52)·`run_status`·완료/갱신 시각·**엔드포인트 ledger(9개, 호출 수)** 기록. 화면 상단 배지에 표시되고 펼치면 표가 나옵니다.
-- **화면 연결:** 모든 항목 행과 근거 26쪽에 측정 주(2026년 52주차)와 그 데이터가 나온 GenRank.com 카테고리(`/ko-kr/c/{key}`)·브랜드(`/ko-kr/e/{slug}`)·질문(`/ko-kr/q/{slug}`)·에디션(`/ko-kr/w/{code}/c/{key}`) 직링크.
+- **스냅샷:** `dday-decision/data/snapshot.json` — `meta`에 실행 주차(`week_code` 2026-52)·`run_status`·완료/갱신 시각·**엔드포인트 ledger(9개, 호출 수)** 기록.
+- **화면 연결:** 뉴스 카드·진단 카드·모든 항목 행과 근거 26쪽에 측정 주(2026년 52주차)와 그 데이터가 나온 GenRank.com 카테고리·브랜드·질문·에디션 직링크.
 
-## 이 서비스만 아는 세 가지 신호 (API 원본 응답에서 직접 계산)
+## 이 서비스만 아는 세 가지 신호 (+ 뉴스 발견)
 
 1. **6개 AI 합의율·이견 경고** — `matrix`에서 6개 AI가 각각 가장 많이 언급한 브랜드가 공식 1위와 같은지 세어 합의율 계산. 3곳 이하면 ‘이견 경고’. (52주차: 평균 47% · 1개 만장일치 · 18개 경고 · 가장 갈린 곳 ‘조명’ 0/6)
-2. **최근 10주 변동성·급상승/하락** — `history`의 1위 교체 횟수·3위권 새 진입·4주 순위 변화로 안정/보통/흔들림 판정. (52주차: 1위 교체 0회 3/26 · 이번 주 1위 교체 3개 · 최대 급상승 ‘닥터바이 아이즈 5.0’ 11위→2위)
+2. **최근 10주 변동성·급상승/하락** — `history`의 1위 교체 횟수·3위권 새 진입·4주 순위 변화. (52주차: 1위 교체 0회 3/26 · 이번 주 1위 교체 3개 · 최대 급상승 ‘닥터바이 아이즈 5.0’ 11위→2위)
 3. **출처 집중도** — `citations`의 1위·상위 3개 도메인 인용 비중. (52주차: 상위 3개 평균 39% · 최다 ‘인터넷 및 IPTV’ 61%)
 
-## 안정성·검색·폴백
+## 검색 노출·판정 기준
 
-- **오류 안내(화면):** 날짜 오류·빈 결과 문구, 데이터 파일 실패 시 폴백 패널([다시 불러오기]), 새 주차 미반영 시 상단 안내 띠, 갱신 스크립트의 429/503 재시도·실패 시 빌드 중단. 홈 하단 “데이터가 비었거나 늦게 올 때” 안내 블록에 전부 적어 두었습니다.
-- **검색 노출:** 31쪽 개별 `title`·`meta description`·`canonical`·페이지별 `og:image`(1200×630)·JSON-LD(`WebApplication`/`WebPage`/`Dataset`)·`sitemap.xml`·`robots.txt`. 첫 HTML에 결정표·표·차트 포함(SSG).
-- **판정 기준·신호 계산법·API 표:** https://konenne00-debug.github.io/konenne-toolkit/dday-decision/criteria/
-
----
+- 31쪽 개별 `title`·`meta description`·`canonical`·페이지별 `og:image`(1200×630)·JSON-LD·`sitemap.xml`·`robots.txt`. 첫 HTML에 뉴스 발견 5건·진단 카드·결정표·표·차트 포함(SSG).
+- 판정 기준·신호 계산법·**뉴스 발견 계산법(`#findings`)**·**진단기 규칙(`#diag-method`)**·API 표: https://konenne00-debug.github.io/konenne-toolkit/dday-decision/criteria/
 
 # 코넨네 툴킷 (Konenne Toolkit) — 니치 웹툴·정보 사이트 1호
 

@@ -65,7 +65,374 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
   }
 
-  function scenarioById(id) {
+  // ------------------------------------------------------------- statusRegion
+  // One dedicated live region (#diag-status, role="status" aria-live="polite")
+  // for every non-happy path of the diagnostic tool, so nothing is swallowed:
+  //   "busy"  → shown immediately while a diagnosis is computed ("진단 결과를 계산하는 중…")
+  //   "slow"  → after 900 ms the same region turns into a slow-response notice
+  //   "empty" → empty query / search returned 0 matches
+  //   "error" → data.js missing, DDAY.diag missing, or a render step threw
+  //   "info"  → several candidates matched; pick one
+  var statusRegion = (function () {
+    var el = null;
+    var slowTimer = null;
+    function node() { return el || (el = $("[data-status-region]")); }
+    function set(kind, msg) {
+      var n = node();
+      if (!n) return;
+      n.setAttribute("data-kind", kind || "");
+      n.textContent = msg || "";
+      n.hidden = !msg;
+    }
+    function begin(msg, slowMsg) {
+      clearTimeout(slowTimer);
+      set("busy", msg || "진단 결과를 계산하는 중…");
+      slowTimer = setTimeout(function () {
+        var n = node();
+        if (n && n.getAttribute("data-kind") === "busy") {
+          set("slow", slowMsg || "생각보다 오래 걸리고 있어요. 화면이 멈춘 것은 아니니 조금만 기다려 주세요.");
+        }
+      }, 900);
+    }
+    function end() { clearTimeout(slowTimer); set("", ""); }
+    return { set: set, begin: begin, end: end, node: node };
+  })();
+
+  // ------------------------------------------------------------ v5 diagnostic
+  // 「AI 믿고 사도 될까? 3초 역전·분열 진단기」
+  // Everything below reads window.DDAY.diag (built by scripts/build_site.py from
+  // GenRank.com API v2 responses: rankings, history, matrix, citations).
+  var DIAG_TAB = "search";
+
+  function normQ(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, "").replace(/[\-_·.,()]/g, ""); }
+  function diagReady() { return !!(DATA && DATA.diag && DATA.diag.categories && DATA.diag.models && DATA.diag.brands); }
+
+  function diagPicksHtml(picks, leaderName) {
+    return picks.map(function (p) {
+      return '<li class="pk ' + (p.is_leader ? "pk-agree" : "pk-dissent") + '">' +
+        '<span class="pk-m">' + esc(p.model) + '</span>' +
+        '<span class="pk-v">' + (p.entity ? esc(p.entity) : "—") + " · " + p.mentions + "회</span>" +
+        '<span class="pk-s">' + (p.is_leader ? "공식 1위 일치" : "‘" + esc(leaderName) + "’ 언급 " + p.leader_mentions + "회") + "</span></li>";
+    }).join("");
+  }
+  function diagSeqHtml(sequence) {
+    return sequence.map(function (s, i, arr) {
+      return '<li' + (i === arr.length - 1 ? ' class="is-now"' : "") + '><span class="sq-w">' + esc(s.week) + '</span><span class="sq-l">' + esc(s.leader || "기록 없음") + "</span></li>";
+    }).join("");
+  }
+  function diagSearchLinksHtml(links) {
+    return links.map(function (l) {
+      return '<a class="btn btn-ghost" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
+    }).join("");
+  }
+
+  function diagCatHtml(c) {
+    var warn = c.consensus.agree === 0 ? ' → <b class="dc-warn">완전 분열</b>' : (c.consensus.warning ? ' → <b class="dc-warn">이견 경고</b>' : (c.consensus.unanimous ? " → <b>만장일치</b>" : ""));
+    return '<article class="diag-card" data-diag-card data-cat="' + esc(c.key) + '">' +
+      '<header class="dc-head">' +
+        '<p class="dc-kicker">진단 대상 · <b>' + esc(c.name) + '</b> (카테고리) · 공식 1위 ‘' + esc(c.leader.name) + '’ ' + fmtScore(c.leader.score) + '점 · GenRank.com ' + esc(c.week_label) + '</p>' +
+        '<h3 class="dc-title" data-dc-title>' + esc(c.dc_title) + '</h3>' +
+        '<p class="dc-verdict"><span class="stamp stamp-' + esc(c.verdict_code) + '">' + esc(c.verdict_short) + '</span> <span>' + esc(c.verdict_label) + '</span> <span class="dc-why">' + esc(c.why) + '</span></p>' +
+      '</header>' +
+      '<ol class="dc-steps">' +
+        '<li class="dc-step dc-step-1">' +
+          '<p class="dc-n">① 지금 1위, AI 분열·편향 상태인가</p>' +
+          '<p class="dc-big"><span data-dc-big>' + c.consensus.agree + '</span><span>/' + c.consensus.total + '</span></p>' +
+          '<p class="dc-lead">최근 4주 매트릭스(<code>matrix</code>, ' + esc(c.matrix_window) + ')에서 6개 AI 서비스 중 <b>' + c.consensus.agree + '곳</b>이 공식 1위 ‘' + esc(c.leader.name) + '’를 가장 많이 언급했습니다.' + warn + '</p>' +
+          '<ul class="picks6" aria-label="6개 AI 서비스가 가장 많이 언급한 브랜드">' + diagPicksHtml(c.consensus.picks, c.leader.name) + '</ul>' +
+          '<p class="dc-src">' + esc(c.sources_text) + '</p>' +
+        '</li>' +
+        '<li class="dc-step dc-step-2">' +
+          '<p class="dc-n">② 최근 10주, 1위 자리는 몇 번 뒤집혔나</p>' +
+          '<p class="dc-big">' + c.volatility.leader_changes + '<span>회</span></p>' +
+          '<p class="dc-lead">최근 ' + c.volatility.weeks + '주 기록(<code>history</code>)에서 1위 교체 <b>' + c.volatility.leader_changes + '회</b> · 현재 1위 ‘' + esc(c.leader.name) + '’ 연속 ' + c.volatility.streak + '주. ' + esc(c.volatility.signal) + '</p>' +
+          '<ol class="seq" aria-label="주별 1위 기록">' + diagSeqHtml(c.volatility.sequence) + '</ol>' +
+        '</li>' +
+        '<li class="dc-step dc-step-3">' +
+          '<p class="dc-n">③ 직접 비교·확인</p>' +
+          '<div class="dc-actions">' +
+            '<a class="btn btn-primary" href="' + esc(c.cat_url) + '" target="_blank" rel="noopener">GenRank ' + esc(c.name) + ' 순위 ↗</a>' +
+            '<a class="btn" href="' + esc(c.leader.entity_url) + '" target="_blank" rel="noopener">1위 ‘' + esc(c.leader.name) + '’ GenRank ↗</a>' +
+            '<a class="btn" href="' + esc(c.q_url) + '" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a>' +
+            diagSearchLinksHtml(c.search_links) +
+            (c.item_id ? '<a class="btn" href="' + esc(root) + '/items/' + esc(c.item_id) + '/index.html">‘' + esc(c.name) + '’ 근거 페이지 →</a>' : "") +
+          '</div>' +
+          '<p class="dc-copyline"><button type="button" class="btn btn-ghost" data-diag-copy data-query="' + esc(c.copy_query) + '">검색어 복사</button> <span class="muted">검색어: ' + esc(c.copy_query) + '</span></p>' +
+        '</li>' +
+      '</ol>' +
+    '</article>';
+  }
+
+  function diagBrandHtml(b) {
+    var c = DATA.diag.categories[b.cat_key];
+    var models = DATA.diag.models;
+    var rankTxt = b.rank ? (b.rank + "위") : "순위권 밖";
+    var chips = b.mentions.map(function (m, i) {
+      var model = models[i] ? models[i].name : ("AI " + (i + 1));
+      var p = c.consensus.picks[i];
+      var isPick = !!(p && p.entity && p.entity === b.name);
+      return '<li class="pk ' + (isPick ? "pk-agree" : (m > 0 ? "pk-dissent" : "pk-none")) + '">' +
+        '<span class="pk-m">' + esc(model) + '</span>' +
+        '<span class="pk-v">' + m + '회 언급</span>' +
+        '<span class="pk-s">' + (isPick ? "이 AI의 최다 언급" : "이 AI의 최다: " + esc(p && p.entity ? p.entity : "—")) + '</span></li>';
+    }).join("");
+    var title;
+    var gapTxt = (b.gap_pct != null) ? (b.gap_pct + "% 차") : "비교 중";
+    if (b.is_leader) title = c.dc_title;
+    else if (!b.brand_picks) title = "6개 AI 중 0곳이 ‘" + b.name + "’를 가장 많이 언급하지 않았어요 — 공식 " + rankTxt + ", 1위 ‘" + b.leader_name + "’와 " + gapTxt + ".";
+    else title = "6개 AI 중 " + b.brand_picks + "곳이 ‘" + b.name + "’를 가장 많이 언급했어요 — 공식 " + rankTxt + ", 1위 ‘" + b.leader_name + "’와 " + gapTxt + ".";
+    var trail = "";
+    if (b.trail && b.trail.length) {
+      trail = '<p class="dc-sub">‘' + esc(b.name) + '’ 최근 주별 순위</p><ol class="seq" aria-label="이 브랜드 주별 순위">' + b.trail.map(function (t, i, arr) {
+        return '<li' + (i === arr.length - 1 ? ' class="is-now"' : "") + '><span class="sq-w">' + esc(t.week) + '</span><span class="sq-l">' + esc(t.rank) + "위</span></li>";
+      }).join("") + "</ol>";
+    }
+    var q = encodeURIComponent(b.name + " vs " + b.leader_name + " " + b.cat_name + " 비교");
+    var qg = encodeURIComponent(b.name + " " + b.leader_name + " " + b.cat_name + " 비교 후기");
+    var qd = encodeURIComponent(b.name);
+    var stamp = b.is_leader ? c.verdict_code : "compare";
+    var stampShort = b.is_leader ? c.verdict_short : (b.brand_picks > 0 ? "주목" : "비교 외");
+    return '<article class="diag-card" data-diag-card data-brand="' + esc(b.name) + '">' +
+      '<header class="dc-head">' +
+        '<p class="dc-kicker">진단 대상 · <b>' + esc(b.name) + '</b> (브랜드) · ' + esc(b.cat_name) + ' 공식 ' + esc(rankTxt) + ' · 1위 ‘' + esc(b.leader_name) + '’ · GenRank.com ' + esc(DATA.meta.week_label) + '</p>' +
+        '<h3 class="dc-title" data-dc-title>' + esc(title) + '</h3>' +
+        '<p class="dc-verdict"><span class="stamp stamp-' + esc(stamp) + '">' + esc(stampShort) + '</span> <span>' + esc(c.verdict_label) + '</span> <span class="dc-why">' + esc(c.why) + '</span></p>' +
+      '</header>' +
+      '<ol class="dc-steps">' +
+        '<li class="dc-step dc-step-1">' +
+          '<p class="dc-n">① 이 브랜드, AI 분열·편향 상태인가</p>' +
+          '<p class="dc-big"><span data-dc-big>' + b.brand_picks + '</span><span>/' + c.consensus.total + '</span></p>' +
+          '<p class="dc-lead">최근 4주 매트릭스(<code>matrix</code>, ' + esc(c.matrix_window) + ')에서 ‘' + esc(b.name) + '’를 가장 많이 언급한 AI는 <b>' + b.brand_picks + '곳</b>입니다. 4주 언급 합계 <b>' + b.total_mentions + '회</b> — 가장 많이 꺼낸 AI는 ' + esc(b.top_model || "—") + '(' + b.top_model_mentions + '회).</p>' +
+          '<ul class="picks6" aria-label="AI 서비스별 이 브랜드 언급 횟수">' + chips + '</ul>' +
+          '<p class="dc-src">' + esc(c.sources_text) + '</p>' +
+        '</li>' +
+        '<li class="dc-step dc-step-2">' +
+          '<p class="dc-n">② 최근 10주, 1위 자리는 몇 번 뒤집혔나</p>' +
+          '<p class="dc-big">' + c.volatility.leader_changes + '<span>회</span></p>' +
+          '<p class="dc-lead">‘' + esc(c.name) + '’ 카테고리의 10주 기록(<code>history</code>)에서 1위 교체 <b>' + c.volatility.leader_changes + '회</b> · 현재 1위 ‘' + esc(c.leader.name) + '’ 연속 ' + c.volatility.streak + '주. ' + esc(c.volatility.signal) + '</p>' +
+          trail +
+          '<ol class="seq" aria-label="주별 1위 기록">' + diagSeqHtml(c.volatility.sequence) + '</ol>' +
+        '</li>' +
+        '<li class="dc-step dc-step-3">' +
+          '<p class="dc-n">③ 직접 비교·확인</p>' +
+          '<div class="dc-actions">' +
+            '<a class="btn btn-primary" href="' + esc(b.entity_url) + '" target="_blank" rel="noopener">‘' + esc(b.name) + '’ GenRank 페이지 ↗</a>' +
+            '<a class="btn" href="' + esc(c.cat_url) + '" target="_blank" rel="noopener">GenRank ' + esc(c.name) + ' 순위 ↗</a>' +
+            '<a class="btn" href="' + esc(c.q_url) + '" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a>' +
+            '<a class="btn btn-ghost" href="https://search.naver.com/search.naver?query=' + q + '" target="_blank" rel="noopener">네이버에서 ‘' + esc(b.name) + ' vs ' + esc(b.leader_name) + '’ 검색 ↗</a>' +
+            '<a class="btn btn-ghost" href="https://search.danawa.com/dsearch.php?query=' + qd + '" target="_blank" rel="noopener">다나와에서 ‘' + esc(b.name) + '’ 가격 확인 ↗</a>' +
+            '<a class="btn btn-ghost" href="https://www.google.com/search?q=' + qg + '" target="_blank" rel="noopener">Google에서 비교 후기 검색 ↗</a>' +
+            (b.item_id ? '<a class="btn" href="' + esc(root) + '/items/' + esc(b.item_id) + '/index.html">‘' + esc(c.name) + '’ 근거 페이지 →</a>' : "") +
+          '</div>' +
+          '<p class="dc-copyline"><button type="button" class="btn btn-ghost" data-diag-copy data-query="' + esc(b.name + " vs " + b.leader_name + " " + b.cat_name + " 비교") + '">검색어 복사</button> <span class="muted">검색어: ' + esc(b.name + " vs " + b.leader_name + " " + b.cat_name + " 비교") + '</span></p>' +
+        '</li>' +
+      '</ol>' +
+    '</article>';
+  }
+
+  function diagDayHtml(scn, d) {
+    var today = todayKST();
+    var rows = itemsOf(scn).map(function (it) { return { it: it, target: addDays(d, it.offset), offset: it.offset }; });
+    var n = rows.length;
+    var warn = rows.filter(function (r) { return r.it.signals && r.it.signals.consensus.warning; });
+    var severe = rows.filter(function (r) { return r.it.signals && r.it.signals.consensus.agree <= 1; });
+    var highVol = rows.filter(function (r) { return r.it.signals && r.it.signals.volatility.level === "high"; });
+    var wait = rows.filter(function (r) { return r.it.verdict_code === "wait"; });
+    var go = rows.filter(function (r) { return r.it.verdict_code === "go"; });
+    var risky = warn.slice().sort(function (a, b) { return a.it.signals.consensus.agree - b.it.signals.consensus.agree; }).slice(0, 5);
+    var riskyHtml = risky.map(function (r) {
+      var sg = r.it.signals;
+      return '<li class="pk ' + (sg.consensus.warning ? "pk-dissent" : "pk-agree") + '">' +
+        '<span class="pk-m"><a href="' + esc(root) + '/items/' + esc(r.it.id) + '/index.html">' + esc(r.it.name) + '</a></span>' +
+        '<span class="pk-v">AI 합의 ' + sg.consensus.agree + '/' + sg.consensus.total + ' · 변동 ' + esc(sg.volatility.level_label) + '</span>' +
+        '<span class="pk-s">' + esc(r.it.verdict_short) + ' · ' + ddayText(r.offset) + ' (' + mdDot(r.target) + ')</span></li>';
+    }).join("");
+    var daysLeft = diffDays(d, today);
+    var dl = daysLeft >= 0 ? ("오늘부터 " + daysLeft + "일 남음") : ("오늘 기준 " + Math.abs(daysLeft) + "일 지남");
+    var title = scn.nav + " 결정표 " + n + "개 항목 중 " + warn.length + "개가 AI 이견 경고 — " + wait.length + "개는 ‘한 에디션 더 보기(보류)’";
+    var applyHref = location.pathname + "?s=" + scn.id + "&d=" + iso(d) + "#dday-title";
+    return '<article class="diag-card diag-card-day">' +
+      '<header class="dc-head">' +
+        '<p class="dc-kicker">진단 대상 · <b>' + esc(scn.nav) + '</b> D-day ' + esc(fullDate(d)) + ' (' + esc(dl) + ') · GenRank.com ' + esc(DATA.meta.week_label) + '</p>' +
+        '<h3 class="dc-title" data-dc-title>' + esc(title) + '</h3>' +
+        '<p class="dc-verdict"><span class="stamp stamp-wait">보류 ' + wait.length + '</span> <span>지금 결정 ' + go.length + ' · 비교 ' + (n - go.length - wait.length) + ' · 보류 ' + wait.length + '</span></p>' +
+      '</header>' +
+      '<ol class="dc-steps">' +
+        '<li class="dc-step dc-step-1">' +
+          '<p class="dc-n">① 지금 정할 항목 중 AI 분열·편향 상태</p>' +
+          '<p class="dc-big"><span data-dc-big>' + warn.length + '</span><span>/' + n + '</span></p>' +
+          '<p class="dc-lead">6개 AI 중 3곳 이하만 공식 1위를 가장 많이 언급한 항목이 <b>' + warn.length + '개</b>, 그중 0~1곳만 동의한 ‘완전 분열’이 <b>' + severe.length + '개</b>입니다. 가장 위험한 항목부터:</p>' +
+          '<ul class="picks6" aria-label="위험 신호가 큰 항목">' + (riskyHtml || '<li class="pk pk-agree"><span class="pk-m">위험 항목 없음</span><span class="pk-v">모든 항목 4/6 이상 동의</span><span class="pk-s">좋은 상태</span></li>') + '</ul>' +
+        '</li>' +
+        '<li class="dc-step dc-step-2">' +
+          '<p class="dc-n">② 최근 10주, 1위 자리가 흔들린 항목</p>' +
+          '<p class="dc-big">' + highVol.length + '<span>/' + n + '</span></p>' +
+          '<p class="dc-lead">10주간 1위 교체 3회 이상 또는 3위권 새 진입 7회 이상(흔들림)인 항목이 <b>' + highVol.length + '개</b>입니다. “한 에디션 더 보고 정하세요” 판정(보류)은 ' + wait.length + '개, “지금 정해도 돼요”(확정)는 ' + go.length + '개입니다.</p>' +
+        '</li>' +
+        '<li class="dc-step dc-step-3">' +
+          '<p class="dc-n">③ 결정표로 이어서 하기</p>' +
+          '<div class="dc-actions">' +
+            '<a class="btn btn-primary" href="' + esc(applyHref) + '">이 날짜로 D-day 결정표 열기 →</a>' +
+            '<a class="btn" href="' + esc(root) + '/' + esc(scn.path) + '/index.html">' + esc(scn.title) + ' 전체 보기</a>' +
+            '<a class="btn btn-ghost" href="' + esc(root) + '/items/index.html">품목 사전 ' + n + '개 항목 →</a>' +
+          '</div>' +
+        '</li>' +
+      '</ol>' +
+    '</article>';
+  }
+
+  function diagFind(query) {
+    var q = normQ(query);
+    var cats = [], brands = [];
+    if (!q) return { cats: cats, brands: brands };
+    var d = DATA.diag;
+    Object.keys(d.categories).forEach(function (k) {
+      var c = d.categories[k];
+      var nn = normQ(c.name);
+      if (nn === q) cats.push({ c: c, score: 0 });
+      else if (nn.indexOf(q) !== -1) cats.push({ c: c, score: 1 });
+      else if (k.toLowerCase().indexOf(q) !== -1) cats.push({ c: c, score: 2 });
+    });
+    d.brands.forEach(function (b, i) {
+      var nn = normQ(b.name);
+      if (nn === q) brands.push({ b: b, i: i, score: 0 });
+      else if (nn.indexOf(q) !== -1) brands.push({ b: b, i: i, score: 1 });
+      else if (q.length >= 2 && q.indexOf(nn) !== -1 && nn.length >= 2) brands.push({ b: b, i: i, score: 2 });
+    });
+    cats.sort(function (a, b) { return a.score - b.score; });
+    brands.sort(function (a, b) { var d1 = a.score - b.score; if (d1) return d1; var d2 = b.b.brand_picks - a.b.brand_picks; if (d2) return d2; return (a.b.rank || 99) - (b.b.rank || 99); });
+    return { cats: cats, brands: brands };
+  }
+
+  function diagCandidatesHtml(res) {
+    var out = '<article class="diag-card diag-card-pick"><header class="dc-head"><p class="dc-kicker">검색 결과 · 여러 개 일치</p><h3 class="dc-title">어느 것을 진단할까요?</h3></header><div class="dc-actions">';
+    res.cats.forEach(function (x) {
+      out += '<button type="button" class="btn" data-diag-pick="cat" data-diag-key="' + esc(x.c.key) + '">카테고리 · ' + esc(x.c.name) + '</button>';
+    });
+    res.brands.slice(0, 10).forEach(function (x) {
+      out += '<button type="button" class="btn" data-diag-pick="brand" data-diag-idx="' + x.i + '">브랜드 · ' + esc(x.b.name) + ' <small>' + esc(x.b.cat_name) + '</small></button>';
+    });
+    out += "</div></article>";
+    return out;
+  }
+
+  function diagRunSearch(query) {
+    var resultEl = $("[data-diag-result]");
+    if (!resultEl) return;
+    if (!normQ(query)) {
+      statusRegion.set("empty", "브랜드나 카테고리 이름을 입력해 주세요. 예: 조명, 필립스 휴, 닥터바이");
+      return;
+    }
+    var res = diagFind(query);
+    var total = res.cats.length + res.brands.length;
+    if (total === 0) {
+      statusRegion.set("empty", "검색 결과 0건 — ‘" + query + "’에 해당하는 브랜드·카테고리가 없어요. 담은 대상은 카테고리 " + Object.keys(DATA.diag.categories).length + "개와 각 카테고리 상위 브랜드 " + DATA.diag.brands.length + "개입니다. 예: 조명, 필립스 휴, 인터넷");
+      return;
+    }
+    try {
+      var exactCats = res.cats.filter(function (x) { return x.score === 0; });
+      var exactBrands = res.brands.filter(function (x) { return x.score === 0; });
+      if (total === 1) {
+        resultEl.innerHTML = res.cats.length ? diagCatHtml(res.cats[0].c) : diagBrandHtml(res.brands[0].b);
+        statusRegion.end();
+        return;
+      }
+      if (exactCats.length === 1 && exactBrands.length === 0) {
+        resultEl.innerHTML = diagCatHtml(exactCats[0].c);
+        statusRegion.end();
+        return;
+      }
+      if (exactCats.length === 0 && exactBrands.length === 1) {
+        resultEl.innerHTML = diagBrandHtml(exactBrands[0].b);
+        statusRegion.end();
+        return;
+      }
+      resultEl.innerHTML = diagCandidatesHtml(res);
+      statusRegion.set("info", "검색 결과 " + total + "건 — 아래에서 하나를 골라 주세요.");
+    } catch (err) {
+      statusRegion.set("error", "진단을 그리지 못했어요. 새로고침하거나 다른 이름으로 다시 검색해 주세요.");
+      try { if (window.console && console.warn) console.warn("diag render error", err); } catch (e) {}
+    }
+  }
+
+  function switchDiagTab(mode) {
+    DIAG_TAB = mode;
+    $all("[data-diag-tab]").forEach(function (b) {
+      var on = b.getAttribute("data-diag-tab") === mode;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $all("[data-diag-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-diag-panel") !== mode; });
+  }
+
+  function initDiag() {
+    var wrap = $("[data-diag]");
+    if (!wrap) return; // sub pages carry no diagnostic tool
+    var form = $("#diag-form");
+    var dateForm = $("#diag-date-form");
+    var input = $("#diag-q");
+    if (!diagReady()) {
+      statusRegion.set("error", "진단 데이터(data.js)를 불러오지 못했어요. 정적 HTML의 기본 진단 카드는 그대로 볼 수 있고, 새로고침하면 다시 시도합니다.");
+    }
+    if (form) {
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var q = input ? input.value : "";
+        if (!diagReady()) { statusRegion.set("error", "진단 데이터를 불러오지 못해 진단할 수 없어요. 새로고침해 주세요."); return; }
+        if (!normQ(q)) { statusRegion.set("empty", "브랜드나 카테고리 이름을 입력해 주세요. 예: 조명, 필립스 휴, 닥터바이"); if (input) input.focus(); return; }
+        statusRegion.begin("진단 결과를 계산하는 중…");
+        setTimeout(function () { try { diagRunSearch(q); } catch (err) { statusRegion.set("error", "진단 중 오류가 났어요. 새로고침해 주세요."); } }, 120);
+      });
+    }
+    if (dateForm) {
+      dateForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (!diagReady()) { statusRegion.set("error", "진단 데이터를 불러오지 못해 진단할 수 없어요. 새로고침해 주세요."); return; }
+        var scnId = $("#diag-scn") ? $("#diag-scn").value : "move-in";
+        var dv = $("#diag-date") ? $("#diag-date").value : "";
+        var scn = scenarioById(scnId);
+        var dd = parseISODate(dv);
+        if (!scn || !dd) { statusRegion.set("empty", "날짜를 골라 주세요. 예: 2027-01-12"); return; }
+        statusRegion.begin("내 D-day를 계산하는 중…");
+        setTimeout(function () {
+          try {
+            var r = $("[data-diag-result]");
+            if (r) r.innerHTML = diagDayHtml(scn, dd);
+            statusRegion.end();
+          } catch (err) { statusRegion.set("error", "D-day 진단을 그리지 못했어요. 새로고침해 주세요."); }
+        }, 120);
+      });
+    }
+    wrap.addEventListener("click", function (ev) {
+      var t = ev.target;
+      var tab = t.closest ? t.closest("[data-diag-tab]") : null;
+      if (tab) { switchDiagTab(tab.getAttribute("data-diag-tab")); return; }
+      var pick = t.closest ? t.closest("[data-diag-pick]") : null;
+      if (pick) {
+        if (!diagReady()) { statusRegion.set("error", "진단 데이터를 불러오지 못했어요."); return; }
+        try {
+          var html = pick.getAttribute("data-diag-pick") === "cat"
+            ? diagCatHtml(DATA.diag.categories[pick.getAttribute("data-diag-key")])
+            : diagBrandHtml(DATA.diag.brands[+pick.getAttribute("data-diag-idx")]);
+          var resEl = $("[data-diag-result]");
+          if (resEl) resEl.innerHTML = html;
+          statusRegion.end();
+          if (resEl && resEl.scrollIntoView) resEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (err) { statusRegion.set("error", "진단을 그리지 못했어요. 새로고침해 주세요."); }
+        return;
+      }
+      var cp = t.closest ? t.closest("[data-diag-copy]") : null;
+      if (cp) { copyText(cp.getAttribute("data-query") || "", "검색어를 복사했어요"); return; }
+    });
+  }
+
+  function init() {
+    try { initDiag(); } catch (err) { statusRegion.set("error", "진단 도구를 준비하지 못했어요. 새로고침해 주세요."); }
+    try { initCore(); } catch (err) { renderError(err); }
+  }
+
+
+    function scenarioById(id) {
     for (var i = 0; i < DATA.scenarios.length; i++) if (DATA.scenarios[i].id === id) return DATA.scenarios[i];
     return null;
   }
@@ -470,10 +837,6 @@
     try { if (window.console && console.warn) console.warn("dday-decision render error", err); } catch (e) {}
   }
 
-  function init() {
-    try { initCore(); } catch (err) { renderError(err); }
-  }
-
   function initCore() {
     // data missing (data.js failed to load / blocked) -> friendly fallback panel
     if (!DATA || !DATA.items || !DATA.scenarios || document.documentElement.getAttribute("data-data-error") === "1") {
@@ -482,6 +845,7 @@
         '계속 비어 있다면 원본 지수 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com 한국어 지수</a>에서 확인할 수 있어요. ' +
         '<button type="button" class="btn" onclick="location.reload()">다시 불러오기</button></div>';
       $all("[data-plan]").forEach(function (el) { el.innerHTML = fb; });
+      statusRegion.set("error", "결정표 데이터(data.js)를 불러오지 못했어요. 정적 HTML에 담긴 기본 결정표를 보여 주고 있으며, 새로고침하면 다시 시도합니다.");
       var form0 = $("#builder");
       if (form0) form0.addEventListener("submit", function (e) { e.preventDefault(); showFormError("데이터를 불러오지 못해 결정표를 만들 수 없어요. 새로고침해 주세요."); });
       return;

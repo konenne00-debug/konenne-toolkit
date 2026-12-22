@@ -17,6 +17,7 @@ import json
 import os
 import shutil
 import sys
+from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -409,8 +410,213 @@ def make_plan_view(sc: dict, item_views: dict, today: dt.date, event_date: dt.da
     }
 
 
+# ----------------------------------------------------------------------- diag
+def diag_category_view(key: str, snap: dict, cc: dict, item_views: dict, cat_item: dict, meta: dict) -> dict:
+    """Everything the 3-second reversal/split diagnostic needs for one category."""
+    cat = snap["cats"][key]
+    item_id = cat_item.get(key)
+    iv = item_views.get(item_id) if item_id else None
+    if iv:
+        q_url, q_text, item_url = iv["q_url"], iv["q_text"], iv["item_url"]
+    else:
+        qs = cat.get("questions") or []
+        q_url = C.url_question(qs[0]["slug"]) if qs else ""
+        q_text = qs[0]["text"] if qs else ""
+        item_url = None
+    leader = cc["leader"]
+    second = cc.get("second")
+    con = cc["consensus"]
+    vol = cc["volatility"]
+    src = cc["sources"]
+    total_resp = src.get("total_responses") or 0
+    types_all = sorted(cc.get("citation_types_all") or [], key=lambda t: -t["responses"])
+    mw = cc.get("matrix_window") or {}
+    # direct comparison / verification buttons (official GenRank links + open web searches)
+    q_naver = f"{cat['name_ko']} {leader['name']}" + (f" vs {second['name']}" if second else "") + " 비교"
+    q_google = f"{leader['name']} " + (f"{second['name']} " if second else "") + f"{cat['name_ko']} 비교 후기"
+    q_danawa = f"{leader['name']}"
+    search_links = [
+        {"kind": "naver", "label": f"네이버에서 '{leader['name']}" + (f" vs {second['name']}" if second else "") + "' 검색 ↗", "url": "https://search.naver.com/search.naver?query=" + quote(q_naver)},
+        {"kind": "danawa", "label": f"다나와에서 '{leader['name']}' 가격 확인 ↗", "url": "https://search.danawa.com/dsearch.php?query=" + quote(q_danawa)},
+        {"kind": "google", "label": "Google에서 비교 후기 검색 ↗", "url": "https://www.google.com/search?q=" + quote(q_google)},
+    ]
+    top3_txt = " · ".join(f"{d['domain']} {round((d['responses'] / total_resp * 100) if total_resp else 0, 1)}%" for d in cc.get("citation_domains", [])[:3])
+    types_txt = " · ".join(f"{t['label']} {round(t['share'] * 100, 1)}%" for t in types_all[:3] if t["responses"])
+    sources_text = f"편항 체크 — 인용 {total_resp}건 중 상위 3개 도메인({top3_txt})이 {round((src.get('top3_share') or 0) * 100, 1)}% · 출처 유형 {types_txt}"
+    if con["agree"] == 0:
+        dc_title = f"AI {con['total']}곳 중 0곳만 '{leader['name']}'를 1위로 꼽았어요 — 지금 1위를 그대로 믿기엔 근거가 약해요."
+    elif con["warning"]:
+        sec_txt = f"2위 '{second['name']}'(과) " if second else ""
+        dc_title = f"AI {con['total']}곳 중 {con['agree']}곳만 '{leader['name']}'를 1위로 꼽았어요 — {sec_txt}한 번 더 비교하세요."
+    else:
+        dc_title = f"AI {con['total']}곳 중 {con['agree']}곳이 '{leader['name']}'를 1위로 꼽았어요 — 10주간 1위 교체 {vol['leader_changes']}회."
+    return {
+        "key": key,
+        "name": cat["name_ko"],
+        "item_id": item_id,
+        "item_url": item_url,
+        "cat_url": C.url_category(key),
+        "q_url": q_url,
+        "q_text": q_text,
+        "leader": {
+            "name": leader["name"],
+            "slug": leader.get("slug", ""),
+            "score": leader["score"],
+            "prev_rank": leader.get("previous_rank"),
+            "entity_url": C.url_entity(leader.get("slug", "")),
+        },
+        "second": {"name": second["name"], "score": second["score"], "slug": second.get("slug", ""), "prev_rank": second.get("previous_rank")} if second else None,
+        "gap_pct": round((cc.get("gap") or 0) * 100, 1),
+        "gap_pts": round((leader["score"] - second["score"]), 2) if second else None,
+        "verdict_code": cc["verdict_code"],
+        "verdict_short": cc["verdict"]["short"],
+        "verdict_label": cc["verdict"]["label"],
+        "why": cc["reasons"][0]["text"] if cc.get("reasons") else "",
+        "consensus": {
+            "agree": con["agree"],
+            "total": con["total"],
+            "pct": con["pct"],
+            "warning": con["warning"],
+            "unanimous": con["unanimous"],
+            "picks": [
+                {
+                    "model": p["model"],
+                    "entity": p.get("entity"),
+                    "entity_id": p.get("entity_id"),
+                    "slug": p.get("slug") or "",
+                    "mentions": p.get("mentions") or 0,
+                    "leader_mentions": p.get("leader_mentions") or 0,
+                    "is_leader": bool(p.get("is_leader")),
+                    "entity_url": C.url_entity(p.get("slug") or "") if p.get("entity") else "",
+                }
+                for p in cc.get("picks", [])
+            ],
+        },
+        "volatility": {
+            "weeks": vol["weeks"],
+            "leader_changes": vol["leader_changes"],
+            "changed_weeks": vol.get("changed_weeks", []),
+            "distinct_leaders": vol["distinct_leaders"],
+            "top3_entries": vol["top3_entries"],
+            "streak": cc["streak"],
+            "level": vol["level"],
+            "level_label": vol["level_label"],
+            "signal": vol["signal"],
+            "surge": vol.get("surge"),
+            "drop": vol.get("drop"),
+            "sequence": [{"week": s["week"], "week_start": s["week_start"], "leader": s.get("leader")} for s in cc.get("leader_sequence", [])],
+        },
+        "sources": {
+            "total": total_resp,
+            "top3_pct": round((src.get("top3_share") or 0) * 100, 1),
+            "top_domain": src.get("top_domain"),
+            "top_share_pct": round((src.get("top_share") or 0) * 100, 1),
+            "top3": [
+                {
+                    "domain": d["domain"],
+                    "responses": d["responses"],
+                    "share_pct": round((d["responses"] / total_resp) * 100, 1) if total_resp else 0,
+                    "type_label": C.SOURCE_TYPES.get(d.get("type"), d.get("type") or ""),
+                }
+                for d in cc.get("citation_domains", [])[:3]
+            ],
+            "types": [
+                {"label": t["label"], "responses": t["responses"], "share_pct": round(t["share"] * 100, 1)}
+                for t in types_all[:4]
+                if t["responses"]
+            ],
+        },
+        "matrix_window": f"{mw.get('from_week', '')}~{mw.get('to_week', '')}",
+        "mention_rank": cc.get("mention_rank"),
+        "leader_mentions": cc.get("leader_mentions"),
+        "week_label": meta["week_label"],
+        "search_links": search_links,
+        "copy_query": q_naver,
+        "sources_text": sources_text,
+        "dc_title": dc_title,
+    }
+
+
+def build_diag_brands(snap: dict, cat_computed: dict, item_views: dict, cat_item: dict) -> list[dict]:
+    """Brand index for the diagnostic search (official top 12 + matrix top 8 per category)."""
+    models = snap.get("models", [])
+    mids = [m["model_id"] for m in models]
+    brands: list[dict] = []
+    for key, cat in snap["cats"].items():
+        cc = cat_computed.get(key)
+        if not cc or not cc.get("ok"):
+            continue
+        item_id = cat_item.get(key)
+        leader = cc["leader"]
+        picks = cc.get("picks", [])
+        rk = cat["rankings"]["rankings"]
+        rk_by_id = {r["id"]: r for r in rk}
+        mrows = {r["id"]: r for r in cat["matrix"].get("rows", [])}
+        hist = cat.get("history", {})
+        hist_pts = hist.get("points", {})
+        hist_weeks = hist.get("weeks", [])
+        seen = set()
+        entries = []
+        for r in rk[:5]:
+            seen.add(r["id"])
+            entries.append(r)
+        for r in cat["matrix"].get("rows", []):
+            if r["id"] not in seen:
+                seen.add(r["id"])
+                entries.append(rk_by_id.get(r["id"], {"id": r["id"], "name": r["name"], "slug": r.get("slug", ""), "rank": None, "score": None, "previous_rank": None}))
+        for r in entries:
+            mx = mrows.get(r["id"])
+            mentions = [0] * len(mids)
+            if mx:
+                cellmap = {c["model_id"]: (c.get("mentions") or 0) for c in mx.get("cells", [])}
+                mentions = [cellmap.get(mid, 0) for mid in mids]
+            top_idx = max(range(len(mids)), key=lambda i: mentions[i]) if any(mentions) else None
+            pts = {pt["week_start"]: pt.get("rank") for pt in hist_pts.get(r["id"], [])}
+            trail = [{"week": w[5:].replace("-", "."), "rank": pts.get(w)} for w in hist_weeks[-6:] if pts.get(w) is not None]
+            brands.append(
+                {
+                    "name": r["name"],
+                    "slug": r.get("slug", ""),
+                    "cat_key": key,
+                    "cat_name": cat["name_ko"],
+                    "item_id": item_id,
+                    "item_url": f"/items/{item_id}/index.html" if item_id else None,
+                    "rank": r.get("rank"),
+                    "prev_rank": r.get("previous_rank"),
+                    "score": r.get("score"),
+                    "is_leader": r["id"] == leader["id"],
+                    "entity_url": C.url_entity(r.get("slug", "")),
+                    "mentions": mentions,
+                    "total_mentions": sum(mentions),
+                    "top_model": models[top_idx]["name"] if top_idx is not None else None,
+                    "top_model_mentions": mentions[top_idx] if top_idx is not None else 0,
+                    "brand_picks": sum(1 for p in picks if p.get("entity_id") == r["id"]),
+                    "gap_pct": round((cc.get("gap") or 0) * 100, 1) if cc.get("gap") is not None else None,
+                    "leader_name": leader["name"],
+                    "trail": trail,
+                }
+            )
+    return brands
+
+
+def build_diag_data(snap: dict, cat_computed: dict, item_views: dict, cat_item: dict, meta: dict, default_key: str) -> dict:
+    cats_view = {}
+    for key in snap["cats"].keys():
+        cc = cat_computed.get(key)
+        if cc and cc.get("ok"):
+            cats_view[key] = diag_category_view(key, snap, cc, item_views, cat_item, meta)
+    return {
+        "models": [{"id": m["model_id"], "name": m["name"], "provider": m.get("provider"), "weight": m.get("weight")} for m in snap.get("models", [])],
+        "categories": cats_view,
+        "brands": build_diag_brands(snap, cat_computed, item_views, cat_item),
+        "default_key": default_key,
+        "week_label": meta["week_label"],
+        "week_code": meta["week_code"],
+    }
+
+
 # ----------------------------------------------------------------------- data.js
-def build_data_js(snap: dict, item_views: dict, today: dt.date) -> str:
+def build_data_js(snap: dict, item_views: dict, today: dt.date, diag: dict | None = None) -> str:
     meta = snap["meta"]
     next_ed = next_edition(meta["week_start"])
     data = {
@@ -428,6 +634,7 @@ def build_data_js(snap: dict, item_views: dict, today: dt.date) -> str:
         },
         "scenarios": [],
         "items": {},
+        "diag": diag or {},
     }
     for sc in SCENARIOS:
         data["scenarios"].append(
@@ -517,8 +724,12 @@ def main() -> int:
 
     cat_computed, item_views = build_item_views(snap)
     cat_item = {it["category"]: it["id"] for sc in SCENARIOS for it in sc["items"]}
-    summary = C.summarize_signals(cat_computed, {k: v.get("name_ko") or k for k, v in snap["cats"].items()}, cat_item)
-
+    cat_names = {k: v.get("name_ko") or k for k, v in snap["cats"].items()}
+    summary = C.summarize_signals(cat_computed, cat_names, cat_item)
+    findings = C.compute_findings(cat_computed, snap["cats"], cat_item, meta)
+    diag_default_key = findings["items"][0]["cat_key"] if findings.get("items") else next(iter(cat_computed))
+    diag = build_diag_data(snap, cat_computed, item_views, cat_item, meta, diag_default_key)
+    diag_default = diag["categories"].get(diag_default_key)
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
     env.filters.update(score=f_score, num=f_num, md_dot=f_md_dot, md_date=f_md_date, full_date=f_full_date, weekday=f_weekday)
 
@@ -544,7 +755,7 @@ def main() -> int:
         "endpoint_paths": [e["path"] for e in meta.get("endpoints", [])],
         "total_api_calls": meta.get("total_api_calls"),
     }
-    common = {"meta": meta_view, "site_base": site_base, "today": today, "next_edition_text": next_edition_text, "next_week_label": next_week_label, "total_items": len(item_views), "signals": summary}
+    common = {"meta": meta_view, "site_base": site_base, "today": today, "next_edition_text": next_edition_text, "next_week_label": next_week_label, "total_items": len(item_views), "signals": summary, "findings": findings, "diag_default": diag_default, "diag_default_key": diag_default_key, "diag_brands_count": len(diag["brands"]), "diag_categories_count": len(diag["categories"])}
 
     def render(template_name: str, out_path: str, **ctx):
         html = env.get_template(template_name).render(**common, **ctx)
@@ -562,7 +773,13 @@ def main() -> int:
     home_event = today + dt.timedelta(days=sc_move["default_offset_days"])
     home_plan = make_plan_view(sc_move, item_views, today, home_event, default_variants, meta)
     stats = {"items": len(item_views), "categories": len({it["category"] for sc in SCENARIOS for it in sc["items"]}), "questions": len(snap["questions"]), "api_calls": meta.get("total_api_calls"), "endpoints": len(meta.get("endpoints", []))}
-    render("home.html", "index.html", root=".", canonical=f"{site_base}/", plan=home_plan, scenario=sc_move, stats=stats, all_items=[])
+    diag_options = []
+    seen_opt = set()
+    for o in [c["name"] for c in diag["categories"].values()] + [b["name"] for b in diag["brands"]]:
+        if o not in seen_opt:
+            seen_opt.add(o)
+            diag_options.append(o)
+    render("home.html", "index.html", root=".", canonical=f"{site_base}/", plan=home_plan, scenario=sc_move, stats=stats, all_items=[], diag_models=diag["models"], diag_options=diag_options)
     urls.append((f"{site_base}/", meta["week_start"], "1.0"))
 
     # -------------------------------------------------------------- scenarios
@@ -674,7 +891,7 @@ def main() -> int:
         if os.path.isfile(src):
             shutil.copy2(src, os.path.join(assets_out, name))
     with open(os.path.join(assets_out, "data.js"), "w", encoding="utf-8") as fh:
-        fh.write(build_data_js(snap, item_views, today))
+        fh.write(build_data_js(snap, item_views, today, diag))
 
     # -------------------------------------------------------------- sitemap etc
     with open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8") as fh:
@@ -691,7 +908,7 @@ def main() -> int:
 
     # ------------------------------------------------------------- OG images
     og_specs = [
-        {"path": "og/home.png", "kicker": "AI 추천 1~3위로 채우는 D-day 결정표", "title": "이사 날짜를 넣으면,\n살림 결정표가 나옵니다.", "sub": "입주 청소부터 매트리스·인터넷 설치까지 · AI 추천 1~3위 + 결정 판정", "stamp": None, "week": meta["week_label"]},
+        {"path": "og/home.png", "kicker": "AI 편향·역전 감시기 · 출처: GenRank.com", "title": "AI가 1위라고 말할 때,\n6곳 중 몇 곳이 정말 그랬나", "sub": f"{meta['week_label']} 원본 응답에서 찾은 사건 {findings['count']}건 · 3초 역전·분열 진단기 · D-day 결정표", "stamp": None, "week": meta["week_label"]},
         {"path": "og/move-in.png", "kicker": "이사·입주 D-day · 출처: GenRank.com", "title": "이사·입주 D-day 결정표", "sub": "16개 항목 · 입주 청소·인터넷·매트리스·침구·청소기·정수기…", "stamp": None, "week": meta["week_label"]},
         {"path": "og/puppy.png", "kicker": "강아지 첫 주 · 출처: GenRank.com", "title": "강아지 데려오는 날\n첫 주 결정표", "sub": "10개 항목 · 첫 사료·배변패드·장난감·하네스·영양제·동물병원…", "stamp": None, "week": meta["week_label"]},
         {"path": "og/items.png", "kicker": "품목 사전 · 출처: GenRank.com", "title": f"{len(item_views)}개 품목의 근거를\n한 곳에서", "sub": "공식 카테고리 순위 · 10주 흔들림 · AI별 답변 · 인용 원문", "stamp": None, "week": meta["week_label"]},
