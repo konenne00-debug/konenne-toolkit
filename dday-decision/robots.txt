@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://konenne00-debug.github.io/konenne-toolkit/dday-decision/sitemap.xml
