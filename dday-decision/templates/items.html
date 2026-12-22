@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}품목 사전 — {{ total_items }}개 살림·첫 주 품목의 AI 추천 1~3위와 결정 판정 ({{ meta.week_label }}) | D-day 결정표{% endblock %}
+{% block description %}이사·입주 16개 항목과 강아지 첫 주 10개 항목. 품목마다 GenRank.com {{ meta.week_label }} 한국어 지수 공식 카테고리 순위, 최근 12주 순위 기록, 6개 AI 서비스의 4주 언급 횟수, AI가 실제로 인용한 원문 링크를 한 페이지에 정리했습니다.{% endblock %}
+{% block page_id %}items{% endblock %}
+{% block og_image %}/og/items.png{% endblock %}
+
+{% block content %}
+<div class="wrap page-head">
+  <p class="kicker">품목 사전 <span class="dot">·</span> 출처: GenRank.com {{ meta.week_label }}</p>
+  <h1>{{ total_items }}개 품목의 근거를 한 곳에서</h1>
+  <p class="lead">결정표에 들어가는 항목마다 공식 카테고리 순위·최근 12주 흔들림·AI별 답변·인용 원문을 모았습니다. 항목 이름을 누르면 근거 페이지로 갑니다.</p>
+</div>
+
+{% for group in groups %}
+<section class="wrap sec" aria-labelledby="grp-{{ group.scenario.id }}">
+  <div class="grp-head">
+    <h2 class="sec-title" id="grp-{{ group.scenario.id }}">{{ group.scenario.nav }} <span class="count">{{ group.entries|length }}개 항목</span></h2>
+    <a class="btn btn-line" href="{{ root }}/{{ group.scenario.path }}/index.html">{{ group.scenario.title }} 열기 →</a>
+  </div>
+  <ol class="glossary glossary-2col">
+    {% for e in group.entries %}
+    <li>
+      <div class="gl-top">
+        <span class="gl-dday">{{ e.dday }}</span>
+        <a class="gl-name" href="{{ root }}/items/{{ e.id }}/index.html">{{ e.name }}</a>
+        <span class="stamp stamp-{{ e.verdict_code }}">{{ e.verdict_short }}</span>
+      </div>
+      <p class="gl-q">“{{ e.q_text }}”</p>
+      <p class="gl-top3"><span class="rk">1</span> {{ e.top3_names }}</p>
+      <p class="gl-meta">{{ e.kind }} <span class="dot">·</span> GenRank 카테고리 <a href="{{ e.cat_url }}" target="_blank" rel="noopener">{{ e.cat_name }}</a> <span class="dot">·</span> {{ meta.week_label }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+
+<div class="wrap sec">
+  <p class="attr-line">출처: GenRank.com 한국어 지수 {{ meta.week_label }} ({{ meta.week_start }} 측정, 방법론 v{{ meta.methodology_version }}). 각 항목의 판정은 <a href="{{ root }}/criteria/index.html">판정 기준</a>에 따라 위 데이터로 계산했으며, GenRank.com의 발표 점수가 아닙니다.</p>
+</div>
+{% endblock %}

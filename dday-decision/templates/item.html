@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% block title %}{{ it.item.name }} — AI 추천 1~3위와 이번 주 결정 판정 ({{ it.cat_name }}, {{ meta.week_label }}) | D-day 결정표{% endblock %}
+{% block description %}{{ it.scenario.nav }} 준비 항목 ‘{{ it.item.name }}’. GenRank.com {{ meta.week_label }} 한국어 지수 {{ it.cat_name }} 순위 1~3위는 {{ it.top3_names }}. 최근 {{ it.cat.history_weeks }}주 순위 기록과 6개 AI 서비스 언급 횟수로 계산한 판정은 ‘{{ it.cat.verdict.label }}’. AI가 실제로 인용한 원문 링크와 {{ it.scenario.event_short }} D{{ it.offset }} 시점 포함.{% endblock %}
+{% block page_id %}item{% endblock %}
+{% block scenario_id %}{{ it.scenario.id }}{% endblock %}
+{% block og_image %}/og/items/{{ it.item.id }}.png{% endblock %}
+{% block jsonld %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "{{ it.item.name }} — AI 추천 1~3위와 이번 주 결정 판정",
+    "url": "{{ canonical }}",
+    "inLanguage": "ko",
+    "dateModified": "{{ meta.fetched_at }}",
+    "isPartOf": {"@type": "WebApplication", "name": "D-day 결정표", "url": "{{ site_base }}/"},
+    "about": {"@type": "Thing", "name": "{{ it.cat_name }}"},
+    "citation": "https://www.genrank.com/ko-kr/c/{{ it.cat_key }}"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "{{ it.cat_name }} — GenRank.com 한국어 지수 {{ it.week_label }}",
+    "isBasedOn": "https://www.genrank.com/ko-kr/c/{{ it.cat_key }}",
+    "creator": {"@type": "Organization", "name": "GenRank.com", "url": "https://www.genrank.com"},
+    "temporalCoverage": "{{ it.week_start }}",
+    "variableMeasured": ["rank", "score", "mentions", "citations", "consensus", "volatility", "source_concentration"]
+  }
+  </script>
+{% endblock %}
+
+{% block content %}
+<article class="item-page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치">
+      <a href="{{ root }}/index.html">홈</a><span class="sep">/</span>
+      <a href="{{ root }}/{{ it.scenario.path }}/index.html">{{ it.scenario.nav }}</a><span class="sep">/</span>
+      <span aria-current="page">{{ it.item.name }}</span>
+    </nav>
+
+    <header class="item-head">
+      <p class="kicker">{{ it.scenario.nav }} <span class="dot">·</span> {{ it.item.kind }} <span class="dot">·</span> {{ it.dday }} {{ it.scenario.event_short }}</p>
+      <h1>{{ it.item.name }}</h1>
+      <p class="item-sub">GenRank.com 한국어 지수 <a href="{{ it.cat_url }}" target="_blank" rel="noopener">{{ it.cat_name }}</a> 카테고리 · {{ it.week_label }} ({{ it.week_start }} 측정 · 방법론 v{{ it.methodology }}) · <a href="{{ it.edition_url }}" target="_blank" rel="noopener">이번 에디션 페이지</a></p>
+    </header>
+
+    <section class="verdict-block verdict-{{ it.cat.verdict_code }}" aria-labelledby="verdict-title">
+      <div class="stamp-big stamp-{{ it.cat.verdict_code }}">{{ it.cat.verdict.short }}</div>
+      <div class="verdict-body">
+        <p class="kicker">이번 주 결정 판정</p>
+        <h2 id="verdict-title">{{ it.cat.verdict.label }}</h2>
+        <p class="verdict-meaning">{{ it.cat.verdict.meaning }}</p>
+        <ul class="reasons">
+          {% for r in it.cat.reasons %}
+          <li class="reason reason-{{ r.kind }}">{{ r.text }}</li>
+          {% endfor %}
+        </ul>
+        <p class="verdict-next"><strong>다음 한 걸음</strong> {{ it.cat.verdict.next_step }}</p>
+      </div>
+    </section>
+
+    <section class="sec sig-sec" aria-labelledby="sig-title">
+      <h2 class="sec-title" id="sig-title">이 서비스만 계산한 세 가지 신호</h2>
+      <p class="sec-lead">GenRank.com API v2 원본 응답의 <code>matrix</code>·<code>history</code>·<code>citations</code>에서 직접 센 값입니다. 판정(<b>{{ it.cat.verdict.short }}</b>)이 왜 나왔는지 이 세 숫자로 확인할 수 있어요. <a href="{{ root }}/criteria/index.html#signals">계산법 전체 보기 →</a></p>
+      <div class="sig-grid sig-grid-item">
+        <article class="sig-card">
+          <p class="sig-n">① 6개 AI 합의율 {% if it.cat.consensus.warning %}<span class="sig-warn">이견 경고</span>{% endif %}</p>
+          <p class="sig-big">{{ it.cat.consensus.agree }}<span>/{{ it.cat.consensus.total }}</span></p>
+          <p class="sig-lead">최근 4주 답변(<code>matrix</code>)에서 <b>{{ it.cat.consensus.total }}개 AI 서비스 중 {{ it.cat.consensus.agree }}곳</b>({{ it.cat.consensus.pct }}%)이 공식 1위 <b>{{ it.cat.leader.name }}</b>를 가장 많이 언급했습니다.{% if it.cat.consensus.warning %} <b>4곳 미만만 동의 — AI마다 1위가 갈려 사기 전에 한 번 더 보세요.</b>{% endif %}</p>
+          {% if it.cat.consensus.dissent %}
+          <ul class="sig-facts">
+            {% for d in it.cat.consensus.dissent %}
+            <li>{{ d.model }} → <b>{{ d.entity }}</b> <span class="muted">({{ d.mentions }}회)</span></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        <article class="sig-card">
+          <p class="sig-n">② 최근 {{ it.cat.volatility.weeks }}주 변동성 <span class="vol-chip vol-{{ it.cat.volatility.level }}">{{ it.cat.volatility.level_label }}</span></p>
+          <p class="sig-big">{{ it.cat.volatility.leader_changes }}<span>회 교체</span></p>
+          <p class="sig-lead">{{ it.cat.volatility.signal }}</p>
+          <ul class="sig-facts">
+            <li>{{ it.cat.volatility.weeks }}주 동안 1위에 오른 브랜드 <b>{{ it.cat.volatility.distinct_leaders }}곳</b> · 3위권 새 진입 <b>{{ it.cat.volatility.top3_entries }}회</b></li>
+            {% for m in it.cat.volatility.movers %}
+            <li>{{ m.name }}: {% if m.rank_before and m.rank_before <= 10 %}{{ m.rank_before }}위{% else %}10위권 밖{% endif %} → <b>{{ m.rank_now }}위</b>{% if m.delta >= 3 %} <span class="sig-up">▲{{ m.delta }}칸</span>{% elif m.delta <= -3 %} <span class="sig-down">▼{{ -m.delta }}칸</span>{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </article>
+        <article class="sig-card">
+          <p class="sig-n">③ 출처 집중도</p>
+          <p class="sig-big">{{ (it.cat.sources.top_share * 100)|round|int if it.cat.sources.top_share is not none else '—' }}<span>%</span></p>
+          <p class="sig-lead">이 카테고리 답변 인용 {{ it.cat.sources.total_responses }}건 중 <b>{{ it.cat.sources.top_domain }}</b> 한 곳이 {{ (it.cat.sources.top_share * 100)|round(1) if it.cat.sources.top_share is not none else '—' }}%를 차지했습니다. 상위 3개 도메인 합계는 <b>{{ (it.cat.sources.top3_share * 100)|round|int if it.cat.sources.top3_share is not none else '—' }}%</b>.</p>
+          <ol class="sig-facts sig-rank">
+            {% for d in it.cat.sources.top3 %}
+            <li>{{ d.domain }} <span class="muted">{{ d.responses }}건 · {{ (d.share * 100)|round|int }}%</span></li>
+            {% endfor %}
+          </ol>
+        </article>
+      </div>
+      <p class="table-foot">출처: GenRank.com — {{ it.cat_name }} matrix·history·citations API ({{ it.week_label }}). 합의율·변동성·집중도는 이 서비스가 원본 횟수·순위에서 센 값이며 GenRank.com 점수를 바꾸지 않습니다.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="rank-title">
+      <h2 class="sec-title" id="rank-title">GenRank.com 공식 카테고리 순위 — {{ it.cat_name }}</h2>
+      <p class="sec-lead">이 카테고리의 질문 {{ it.cat_meta.questions }}개에 대한 AI 6곳의 답변을 합산한 공식 점수입니다. {{ it.cat.rankings_total|num }}개 브랜드 중 상위 10개를 그대로 옮겼습니다.</p>
+      <div class="table-scroll">
+        <table class="ledger rank-table">
+          <thead>
+            <tr><th scope="col">순위</th><th scope="col">브랜드</th><th scope="col" class="num">GenRank 점수</th><th scope="col">지난주</th><th scope="col">변동</th></tr>
+          </thead>
+          <tbody>
+            {% for r in it.cat.rankings[:10] %}
+            <tr{% if loop.first %} class="is-leader"{% endif %}>
+              <td class="num rank-cell">{{ r.rank }}</td>
+              <td><a href="{{ r.entity_url }}" target="_blank" rel="noopener">{{ r.name }}</a></td>
+              <td class="num">{{ r.score|score }}</td>
+              <td class="num">{% if r.previous_rank is none %}—{% else %}{{ r.previous_rank }}{% endif %}</td>
+              <td class="delta-cell{% if r.delta_dir == 'up' %} up{% elif r.delta_dir == 'down' %} down{% endif %}">{{ r.delta_text }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-foot">출처: GenRank.com — {{ it.cat_name }} {{ it.week_label }}. 점수는 같은 카테고리·같은 주 안에서만 비교할 수 있는 값입니다. <a href="{{ it.cat_url }}" target="_blank" rel="noopener">GenRank.com에서 전체 순위 보기 →</a></p>
+    </section>
+
+    <section class="sec" aria-labelledby="hist-title">
+      <h2 class="sec-title" id="hist-title">최근 {{ it.cat.history_weeks }}주, 1위는 이랬어요</h2>
+      <p class="sec-lead">GenRank.com이 보관한 지난 {{ it.cat.history_weeks }}개 에디션의 상위 4개 브랜드 순위입니다. 선이 끊긴 곳은 그 주에 상위 10위 밖이었거나 기록이 없는 주입니다.</p>
+      <figure class="chart-fig">
+        {{ it.chart_svg|safe }}
+        <figcaption>
+          <span class="legend legend-1">1위</span>
+          {% for e in it.cat.chart_entities %}<span class="legend legend-{{ loop.index }}">{{ e.name }}</span>{% endfor %}
+          <span class="chart-note">가로축: {{ it.cat.weeks[0] }} → {{ it.cat.weeks[-1] }} (일요일 시작 주)</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" aria-labelledby="matrix-title">
+      <h2 class="sec-title" id="matrix-title">6개 AI 서비스가 최근 4주 동안 언급한 횟수</h2>
+      <p class="sec-lead">{{ it.cat.matrix_window.from_week }}~{{ it.cat.matrix_window.to_week }} 창에서, 이 카테고리 질문들에 대한 답변에 브랜드 이름이 나온 횟수입니다. 서비스마다 답한 횟수(괄호 아래 trials)가 다를 수 있어 횟수 그대로만 옮겼습니다.</p>
+      <div class="table-scroll">
+        <table class="ledger matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">브랜드</th>
+              {% for s in it.cat.surfaces %}<th scope="col" class="num">{{ s.name }}<span class="w">{{ (s.weight * 100)|round|int }}%</span></th>{% endfor %}
+              <th scope="col" class="num">합계</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in it.cat.matrix_rows %}
+            <tr{% if loop.first %} class="is-leader"{% endif %}>
+              <td><span class="mrow-rank">{{ row.rank }}</span> <a href="{{ row.entity_url }}" target="_blank" rel="noopener">{{ row.name }}</a></td>
+              {% for c in row.cells %}<td class="num{% if c.mentions == 0 %} zero{% endif %}">{{ c.mentions }}</td>{% endfor %}
+              <td class="num strong">{{ row.total.mentions }}<span class="trials"> / {{ row.total.trials }} 답변</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-foot">출처: GenRank.com — {{ it.cat_name }} matrix API 응답(4주 창). ‘언급’은 답변에 브랜드 이름이 나온 횟수이며, 순위를 다시 계산하지 않습니다.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="q-title">
+      <h2 class="sec-title" id="q-title">이번 주 실제 질문과 AI 답변</h2>
+      <blockquote class="question-quote">
+        <p>“{{ it.main_q.text }}”</p>
+        <footer>GenRank.com 한국어 지수가 매주 6개 AI 서비스에 던지는 질문 · <a href="{{ it.url_q_main }}" target="_blank" rel="noopener">질문 페이지에서 전체 답변 보기 →</a></footer>
+      </blockquote>
+      <div class="table-scroll">
+        <table class="ledger answer-table">
+          <thead>
+            <tr><th scope="col">AI 서비스</th><th scope="col">가중치</th><th scope="col">이번 주 답변에 나온 이름 (순서대로)</th><th scope="col">인용한 출처</th></tr>
+          </thead>
+          <tbody>
+            {% for m in it.main_q.by_model %}
+            <tr>
+              <td class="mname">{{ m.name }}<span class="prov">{{ m.provider }}</span></td>
+              <td class="num">{{ (m.weight * 100)|round|int }}%</td>
+              <td>
+                {% if m.entities %}
+                  {% for e in m.entities %}<span class="ans-entity">{{ e.rank }}. {{ e.name }}</span>{% if not loop.last %}<span class="sep">·</span>{% endif %}{% endfor %}
+                {% else %}<span class="muted">이번 주에는 브랜드 이름이 나오지 않았어요</span>{% endif %}
+              </td>
+              <td class="cites-cell">{% if m.citation_domains %}{{ m.citation_domains|join(', ') }}{% else %}<span class="muted">—</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-foot">GenRank.com 질문 결과 API의 이번 주({{ it.main_q.week_start }}) 응답을 요약했습니다. ‘가중치’는 GenRank.com이 공개한 서비스별 가중치입니다.</p>
+
+      {% if it.main_q.top %}
+      <h3 class="sub-title">이 질문, 최근 4주 언급 횟수 ({{ it.main_q.window }}~{{ it.main_q.week_start }})</h3>
+      <p class="sec-lead">질문 하나의 응답 {{ it.main_q.total_trials }}개 중 브랜드 이름이 나온 횟수입니다. GenRank.com은 질문 단위 수치는 표본이 작으니 <strong>흐름만 참고</strong>하고 판단은 카테고리 순위로 하라고 안내합니다.</p>
+      <div class="table-scroll">
+        <table class="ledger">
+          <thead><tr><th scope="col">브랜드</th><th scope="col" class="num">언급</th><th scope="col" class="num">언급한 AI 서비스</th><th scope="col" class="num">평균 순위</th></tr></thead>
+          <tbody>
+            {% for t in it.main_q.top[:5] %}
+            <tr><td><a href="{{ t.entity_url }}" target="_blank" rel="noopener">{{ t.name }}</a></td><td class="num">{{ t.mentions }} / {{ it.main_q.total_trials }}</td><td class="num">{{ t.models_mentioned }}곳</td><td class="num">{% if t.mean_rank is none %}—{% else %}{{ t.mean_rank }}{% endif %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      {% if it.main_q.citations %}
+      <h3 class="sub-title">이 질문의 AI 답변이 인용한 원문</h3>
+      <ul class="cite-list">
+        {% for c in it.main_q.citations[:6] %}
+        <li>
+          <a href="{{ c.url }}" target="_blank" rel="noopener nofollow">{{ c.title or c.domain }}</a>
+          <span class="cite-meta">{{ c.domain }} · {{ c.count }}개 답변에서 인용{% if c.models %} ({{ c.models|join(', ') }}){% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+
+    {% if it.value_q %}
+    <section class="sec" aria-labelledby="value-title">
+      <h2 class="sec-title" id="value-title">알뜰 기준이면 — “{{ it.value_q.text }}”</h2>
+      <p class="sec-lead">같은 카테고리 안의 가성비 질문입니다. ‘알뜰’ 기준을 고르면 이 질문의 1순위를 먼저 보여 드립니다. {% if it.value_q.low_sample %}<strong>이 질문은 최근 4주 응답이 {{ it.value_q.total_trials }}개뿐이라 표본이 적어요.</strong>{% endif %}</p>
+      <div class="table-scroll">
+        <table class="ledger">
+          <thead><tr><th scope="col">순위</th><th scope="col">브랜드</th><th scope="col" class="num">언급</th><th scope="col" class="num">언급한 AI 서비스</th></tr></thead>
+          <tbody>
+            {% for t in it.value_q.top[:5] %}
+            <tr{% if loop.first %} class="is-leader"{% endif %}><td class="num rank-cell">{{ loop.index }}</td><td><a href="{{ t.entity_url }}" target="_blank" rel="noopener">{{ t.name }}</a></td><td class="num">{{ t.mentions }} / {{ it.value_q.total_trials }}</td><td class="num">{{ t.models_mentioned }}곳</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-foot">출처: GenRank.com — 질문 “{{ it.value_q.text }}” 결과 API ({{ it.value_q.window }}~{{ it.value_q.week_start }}). <a href="{{ it.url_q_value }}" target="_blank" rel="noopener">질문 페이지 →</a></p>
+    </section>
+    {% endif %}
+
+    <section class="sec" aria-labelledby="src-title">
+      <h2 class="sec-title" id="src-title">이 카테고리 답변이 인용한 출처</h2>
+      <p class="sec-lead">{{ it.cat.citation_week }} 한 주 동안 {{ it.cat_name }} 카테고리 답변이 가장 많이 인용한 사이트입니다. AI가 어디를 읽고 추천했는지 볼 수 있어요.</p>
+      {% if it.cat.citation_types %}
+      <ul class="type-bars" aria-label="인용 출처 유형">
+        {% for t in it.cat.citation_types %}
+        <li><span class="tb-label">{{ t.label }}</span><span class="tb-bar"><i style="width: {{ (t.share * 100)|round(1) }}%"></i></span><span class="tb-num">{{ (t.share * 100)|round|int }}%</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <ol class="source-list">
+        {% for d in it.cat.citation_domains %}
+        <li>
+          <div class="src-head"><strong>{{ d.domain }}</strong><span class="src-type">{{ d.type_label }}</span><span class="src-meta">{{ d.responses }}개 답변 · 질문 {{ d.questions }}개 · AI {{ d.models }}곳</span></div>
+          {% for u in d.urls %}
+          <a class="src-url" href="{{ u.url }}" target="_blank" rel="noopener nofollow">{{ u.title or u.url }}</a>
+          {% endfor %}
+        </li>
+        {% endfor %}
+      </ol>
+      <p class="table-foot">출처: GenRank.com — {{ it.cat_name }} citations API ({{ it.cat.citation_week }} 주). 진하게 표시된 제목일수록 한 주에 여러 답변에서 인용된 페이지입니다.</p>
+    </section>
+
+    <section class="sec next-step" aria-labelledby="next-title">
+      <h2 class="sec-title" id="next-title">정한 다음, 바로 할 일</h2>
+      <p class="action-line">{{ it.item.action }}</p>
+      <p class="note-line"><strong>준비 메모</strong> {{ it.item.note }}</p>
+      <div class="cross-links">
+        <a class="btn btn-line" href="{{ root }}/{{ it.scenario.path }}/index.html?d={{ it.default_event_date }}">이 항목이 들어간 {{ it.scenario.nav }} 결정표 만들기 →</a>
+        <a class="btn btn-line" href="{{ root }}/items/index.html">다른 품목 보기</a>
+      </div>
+    </section>
+
+    <p class="attr-line">출처: GenRank.com — 한국어 지수 {{ it.week_label }}, {{ it.week_start }} 측정, 방법론 v{{ it.methodology }}. 이 페이지의 순위·점수·언급 횟수·인용 출처는 GenRank.com API v2 응답을 그대로 보여 주며, ‘결정 판정’만 <a href="{{ root }}/criteria/index.html">공개한 기준</a>으로 이 서비스가 계산한 참고 의견입니다. GenRank.com은 이 서비스를 보증하지 않습니다.</p>
+  </div>
+</article>
+{% endblock %}

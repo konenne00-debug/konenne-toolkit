@@ -21,6 +21,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "D-day 결정표",
+    "url": "https://konenne00-debug.github.io/konenne-toolkit/dday-decision/",
+    "description": "이사·입주 날짜나 강아지를 데려오는 날을 넣으면 GenRank.com 한국어 지수의 AI 추천 1~3위와 결정 판정을 D-day 일정표로 채워 드립니다.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-22T13:51:03+09:00",
+    "isBasedOn": "https://www.genrank.com/ko-kr",
+    "creator": {"@type": "Organization", "name": "코넨네스튜디오", "url": "https://konenne00-debug.github.io/konenne-toolkit/"}
+  }
+  </script>
 </head>
 <body data-page="notfound" data-scenario="" data-root="." data-week-start="2026-12-20" data-week-label="2026년 52주차" data-week-code="2026-52">
   <a class="skip" href="#main">본문으로</a>
@@ -44,6 +60,7 @@
   </header>
 
   <main id="main">
+    <div class="wrap"><p class="stale-note" id="stale-note" role="status" hidden></p></div>
 <div class="wrap page-head">
   <p class="kicker">404</p>
   <h1>그 주소에는 결정표가 없어요.</h1>
@@ -66,7 +83,12 @@
       <div>
         <p class="foot-h">데이터</p>
         <p>출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> 한국어 지수<br>2026년 52주차 (2026-12-20 측정) · 방법론 v7.2 · 다음 에디션 2026년 53주차</p>
-        <p><a href="./criteria/index.html">판정 기준과 출처 표기</a></p>
+        <p class="run-badge" data-run-badge>
+          <span class="rb-row"><b>GenRank 실행 주차</b> 2026년 52주차 (2026-52) · completed</span>
+          <span class="rb-row"><b>실행 완료</b> 2026-12-20 01:32 KST <span class="dot">·</span> <b>스냅샷 갱신</b> 2026-12-22 13:51 KST</span>
+          <span class="rb-row"><b>사용 API</b> 9개 엔드포인트 · 호출 180회 <span class="dot">·</span> <code>GET /runs</code>, <code>GET /categories/{key}/rankings</code> …</span>
+        </p>
+        <p><a href="./criteria/index.html">판정 기준과 출처 표기</a> <span class="dot">·</span> <a href="./criteria/index.html#api">사용한 API 경로 표</a></p>
       </div>
       <div>
         <p class="foot-h">알림</p>

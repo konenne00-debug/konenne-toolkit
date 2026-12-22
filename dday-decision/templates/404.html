@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}페이지를 찾을 수 없습니다 — D-day 결정표{% endblock %}
+{% block description %}찾으시는 페이지가 없습니다. 이사·입주와 강아지 첫 주 D-day 결정표, 품목 사전으로 이동해 주세요.{% endblock %}
+{% block page_id %}notfound{% endblock %}
+{% block content %}
+<div class="wrap page-head">
+  <p class="kicker">404</p>
+  <h1>그 주소에는 결정표가 없어요.</h1>
+  <p class="lead">주소를 다시 확인하시거나, 아래에서 원하는 결정표로 이동해 주세요.</p>
+  <div class="cross-links">
+    <a class="btn btn-primary" href="{{ root }}/index.html">홈에서 결정표 만들기</a>
+    <a class="btn btn-line" href="{{ root }}/move-in/index.html">이사·입주 D-day</a>
+    <a class="btn btn-line" href="{{ root }}/puppy-first-week/index.html">강아지 첫 주</a>
+    <a class="btn btn-line" href="{{ root }}/items/index.html">품목 사전</a>
+  </div>
+</div>
+{% endblock %}

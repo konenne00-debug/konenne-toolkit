@@ -21,6 +21,46 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "D-day 결정표",
+    "url": "https://konenne00-debug.github.io/konenne-toolkit/dday-decision/",
+    "description": "이사·입주 날짜나 강아지를 데려오는 날을 넣으면 GenRank.com 한국어 지수의 AI 추천 1~3위와 결정 판정을 D-day 일정표로 채워 드립니다.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-22T13:51:03+09:00",
+    "isBasedOn": "https://www.genrank.com/ko-kr",
+    "creator": {"@type": "Organization", "name": "코넨네스튜디오", "url": "https://konenne00-debug.github.io/konenne-toolkit/"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "동물병원 — AI 추천 1~3위와 이번 주 결정 판정",
+    "url": "https://konenne00-debug.github.io/konenne-toolkit/dday-decision/items/vet/",
+    "inLanguage": "ko",
+    "dateModified": "2026-12-22T13:51:03+09:00",
+    "isPartOf": {"@type": "WebApplication", "name": "D-day 결정표", "url": "https://konenne00-debug.github.io/konenne-toolkit/dday-decision/"},
+    "about": {"@type": "Thing", "name": "동물병원"},
+    "citation": "https://www.genrank.com/ko-kr/c/services-pets-vets"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "동물병원 — GenRank.com 한국어 지수 2026년 52주차",
+    "isBasedOn": "https://www.genrank.com/ko-kr/c/services-pets-vets",
+    "creator": {"@type": "Organization", "name": "GenRank.com", "url": "https://www.genrank.com"},
+    "temporalCoverage": "2026-12-20",
+    "variableMeasured": ["rank", "score", "mentions", "citations", "consensus", "volatility", "source_concentration"]
+  }
+  </script>
 </head>
 <body data-page="item" data-scenario="puppy" data-root="../.." data-week-start="2026-12-20" data-week-label="2026년 52주차" data-week-code="2026-52">
   <a class="skip" href="#main">본문으로</a>
@@ -44,6 +84,7 @@
   </header>
 
   <main id="main">
+    <div class="wrap"><p class="stale-note" id="stale-note" role="status" hidden></p></div>
 <article class="item-page">
   <div class="wrap">
     <nav class="crumb" aria-label="위치">
@@ -73,9 +114,48 @@
       </div>
     </section>
 
+    <section class="sec sig-sec" aria-labelledby="sig-title">
+      <h2 class="sec-title" id="sig-title">이 서비스만 계산한 세 가지 신호</h2>
+      <p class="sec-lead">GenRank.com API v2 원본 응답의 <code>matrix</code>·<code>history</code>·<code>citations</code>에서 직접 센 값입니다. 판정(<b>확정</b>)이 왜 나왔는지 이 세 숫자로 확인할 수 있어요. <a href="../../criteria/index.html#signals">계산법 전체 보기 →</a></p>
+      <div class="sig-grid sig-grid-item">
+        <article class="sig-card">
+          <p class="sig-n">① 6개 AI 합의율 <span class="sig-warn">이견 경고</span></p>
+          <p class="sig-big">2<span>/6</span></p>
+          <p class="sig-lead">최근 4주 답변(<code>matrix</code>)에서 <b>6개 AI 서비스 중 2곳</b>(33%)이 공식 1위 <b>예은동물의료센터</b>를 가장 많이 언급했습니다. <b>4곳 미만만 동의 — AI마다 1위가 갈려 사기 전에 한 번 더 보세요.</b></p>
+          <ul class="sig-facts">
+            <li>Google AI Overviews → <b>월드펫동물메디컬센터</b> <span class="muted">(13회)</span></li>
+            <li>Gemini 3.5 Flash-Lite → <b>VIP동물의료센터</b> <span class="muted">(10회)</span></li>
+            <li>Naver AI Tab → <b>월드펫동물메디컬센터</b> <span class="muted">(2회)</span></li>
+          </ul>
+        </article>
+        <article class="sig-card">
+          <p class="sig-n">② 최근 10주 변동성 <span class="vol-chip vol-high">흔들림</span></p>
+          <p class="sig-big">1<span>회 교체</span></p>
+          <p class="sig-lead">10주 동안 1위 교체 1회 · 3위권 새 진입 7회</p>
+          <ul class="sig-facts">
+            <li>10주 동안 1위에 오른 브랜드 <b>2곳</b> · 3위권 새 진입 <b>7회</b></li>
+            <li>예은동물의료센터: 1위 → <b>1위</b></li>
+            <li>월드펫동물메디컬센터: 3위 → <b>2위</b></li>
+            <li>백산동물병원: 5위 → <b>3위</b></li>
+          </ul>
+        </article>
+        <article class="sig-card">
+          <p class="sig-n">③ 출처 집중도</p>
+          <p class="sig-big">20<span>%</span></p>
+          <p class="sig-lead">이 카테고리 답변 인용 56건 중 <b>blog.naver.com</b> 한 곳이 19.6%를 차지했습니다. 상위 3개 도메인 합계는 <b>41%</b>.</p>
+          <ol class="sig-facts sig-rank">
+            <li>blog.naver.com <span class="muted">11건 · 20%</span></li>
+            <li>genrank.com <span class="muted">7건 · 12%</span></li>
+            <li>24worldpet.com <span class="muted">5건 · 9%</span></li>
+          </ol>
+        </article>
+      </div>
+      <p class="table-foot">출처: GenRank.com — 동물병원 matrix·history·citations API (2026년 52주차). 합의율·변동성·집중도는 이 서비스가 원본 횟수·순위에서 센 값이며 GenRank.com 점수를 바꾸지 않습니다.</p>
+    </section>
+
     <section class="sec" aria-labelledby="rank-title">
       <h2 class="sec-title" id="rank-title">GenRank.com 공식 카테고리 순위 — 동물병원</h2>
-      <p class="sec-lead">이 카테고리의 질문 8개에 대한 AI 6곳의 답변을 합산한 공식 점수입니다. 322개 브랜드 중 상위 10개를 그대로 옮겼습니다.</p>
+      <p class="sec-lead">이 카테고리의 질문 [{&#39;slug&#39;: &#39;pets-vets-best-24h-emergency&#39;, &#39;text&#39;: &#39;야간 응급 진료 잘하는 24시 동물병원 추천해 줘&#39;, &#39;intent&#39;: &#39;best&#39;, &#39;topic&#39;: &#39;24h-emergency&#39;, &#39;score&#39;: 100}, {&#39;slug&#39;: &#39;pets-vets-transactional-health-checkup&#39;, &#39;text&#39;: &#39;반려동물 건강검진 비용 합리적인 동물병원 추천해 줘&#39;, &#39;intent&#39;: &#39;transactional&#39;, &#39;topic&#39;: &#39;health-checkup&#39;, &#39;score&#39;: 84.98}, {&#39;slug&#39;: &#39;veterinary-clinics-trusted-ko&#39;, &#39;text&#39;: &#39;가장 신뢰받는 동물병원은 어디인가요?&#39;, &#39;intent&#39;: None, &#39;topic&#39;: None, &#39;score&#39;: 45.06}, {&#39;slug&#39;: &#39;pets-vets-best-cat-clinic&#39;, &#39;text&#39;: &#39;고양이 전문 동물병원 추천해 줘&#39;, &#39;intent&#39;: &#39;best&#39;, &#39;topic&#39;: &#39;cat-clinic&#39;, &#39;score&#39;: 34.67}, {&#39;slug&#39;: &#39;pets-vets-best-surgeries-2&#39;, &#39;text&#39;: &#39;강아지 슬개골 수술 잘하는 동물병원 추천해 줘&#39;, &#39;intent&#39;: &#39;best&#39;, &#39;topic&#39;: &#39;surgeries&#39;, &#39;score&#39;: 29.31}, {&#39;slug&#39;: &#39;animal-hospitals-emergency-specialty-care-ko&#39;, &#39;text&#39;: &#39;응급이나 전문 진료에 가장 좋은 동물병원은?&#39;, &#39;intent&#39;: None, &#39;topic&#39;: None, &#39;score&#39;: 14.29}, {&#39;slug&#39;: &#39;pets-vets-best-exotic-pets&#39;, &#39;text&#39;: &#39;햄스터나 토끼 같은 특수동물 진료 잘하는 동물병원 추천해 줘&#39;, &#39;intent&#39;: &#39;best&#39;, &#39;topic&#39;: &#39;exotic-pets&#39;, &#39;score&#39;: 8.62}, {&#39;slug&#39;: &#39;pets-vets-best-dental&#39;, &#39;text&#39;: &#39;강아지 스케일링이나 치과 진료 잘하는 동물병원 추천해 줘&#39;, &#39;intent&#39;: &#39;best&#39;, &#39;topic&#39;: &#39;dental&#39;, &#39;score&#39;: 0}, {&#39;slug&#39;: &#39;pets-vets-transactional-surgeries&#39;, &#39;text&#39;: &#39;중성화 수술 비용 저렴한 동물병원 어디야?&#39;, &#39;intent&#39;: &#39;transactional&#39;, &#39;topic&#39;: &#39;surgeries&#39;, &#39;score&#39;: 93.74}, {&#39;slug&#39;: &#39;veterinary-clinics-affordable-without-sacrificing-care-ko&#39;, &#39;text&#39;: &#39;진료비 부담이 적으면서 믿을 만한 동물병원은?&#39;, &#39;intent&#39;: None, &#39;topic&#39;: None, &#39;score&#39;: 39.24}]개에 대한 AI 6곳의 답변을 합산한 공식 점수입니다. 322개 브랜드 중 상위 10개를 그대로 옮겼습니다.</p>
       <div class="table-scroll">
         <table class="ledger rank-table">
           <thead>
@@ -388,7 +468,12 @@
       <div>
         <p class="foot-h">데이터</p>
         <p>출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> 한국어 지수<br>2026년 52주차 (2026-12-20 측정) · 방법론 v7.2 · 다음 에디션 2026년 53주차</p>
-        <p><a href="../../criteria/index.html">판정 기준과 출처 표기</a></p>
+        <p class="run-badge" data-run-badge>
+          <span class="rb-row"><b>GenRank 실행 주차</b> 2026년 52주차 (2026-52) · completed</span>
+          <span class="rb-row"><b>실행 완료</b> 2026-12-20 01:32 KST <span class="dot">·</span> <b>스냅샷 갱신</b> 2026-12-22 13:51 KST</span>
+          <span class="rb-row"><b>사용 API</b> 9개 엔드포인트 · 호출 180회 <span class="dot">·</span> <code>GET /runs</code>, <code>GET /categories/{key}/rankings</code> …</span>
+        </p>
+        <p><a href="../../criteria/index.html">판정 기준과 출처 표기</a> <span class="dot">·</span> <a href="../../criteria/index.html#api">사용한 API 경로 표</a></p>
       </div>
       <div>
         <p class="foot-h">알림</p>

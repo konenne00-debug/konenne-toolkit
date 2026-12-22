@@ -1,4 +1,6 @@
 # 공개 저장소에는 사이트만 올립니다
 shots/
-scripts/
+/scripts/
 .DS_Store
+__pycache__/
+*.pyc

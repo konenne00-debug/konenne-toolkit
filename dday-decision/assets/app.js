@@ -151,6 +151,14 @@
         return '<a href="' + esc(c.url) + '" target="_blank" rel="noopener nofollow">' + esc(c.domain) + "</a>";
       }).join('<span class="sep">·</span>') + "</p>";
     }
+    var sigs = "";
+    if (it.signals) {
+      var sg = it.signals;
+      sigs = '<p class="sigs" aria-label="GenRank.com 응답에서 직접 계산한 신호">' +
+        '<span class="sig sig-cons' + (sg.consensus.warning ? " warn" : "") + '" title="최근 4주 matrix 응답에서 6개 AI 중 몇 곳이 공식 1위를 가장 많이 언급했는지">AI 합의 ' + sg.consensus.agree + "/" + sg.consensus.total + (sg.consensus.warning ? " · 이견" : "") + "</span>" +
+        '<span class="sig sig-vol sig-vol-' + esc(sg.volatility.level) + '" title="' + esc(sg.volatility.signal) + '">변동 ' + esc(sg.volatility.level_label) + "</span>" +
+        '<span class="sig sig-src" title="citations 응답에서 상위 3개 도메인이 인용에서 차지하는 비중">출처 집중 ' + sg.sources.top3_pct + "%</span></p>";
+    }
     return '<li class="row' + (r.isLate ? " is-late" : "") + '" data-item="' + esc(it.id) + '" data-offset="' + r.offset + '" data-verdict="' + esc(it.verdict_code) + '">' +
       '<div class="row-when">' +
         '<span class="date-md">' + mdDot(r.target) + "</span>" +
@@ -163,7 +171,7 @@
         '<span class="kind">' + esc(it.kind) + "</span></div>" +
         '<p class="qline"><span class="qtag">AI에게 묻는 말</span> “' + esc(itemQuestionText(it)) + "”</p>" +
         '<ol class="picks" aria-label="GenRank.com ' + esc(DATA.meta.week_label) + ' AI 추천 1~3위">' + top3 + "</ol>" +
-        valueLine + cites +
+        valueLine + cites + sigs +
       "</div>" +
       '<div class="row-side">' +
         '<div class="verdict-line"><span class="stamp stamp-' + esc(it.verdict_code) + '">' + esc(it.verdict_short) + "</span>" +
@@ -195,7 +203,7 @@
     var tl = $("[data-timeline]", planEl);
     if (tl) {
       if (!p.buckets.length) {
-        tl.innerHTML = '<li class="data-error">선택한 조건에 맞는 항목이 없어요. 다른 기준을 골라 보세요.</li>';
+        tl.innerHTML = '<li class="data-error"><b>선택한 조건에 맞는 항목이 없어요.</b> 다른 기준(예: 원룸·투룸 ↔ 아파트)을 골라 보시거나, <a href="' + esc(root) + '/items/index.html">품목 사전</a>에서 전체 항목을 볼 수 있어요.</li>';
       } else {
         tl.innerHTML = p.buckets.map(function (b) {
           return '<li class="bucket"><div class="bucket-head">' +
@@ -453,13 +461,26 @@
   }
 
   function init() {
-    // data missing -> clear error state
+    // data missing (data.js failed to load / blocked) -> friendly fallback panel
     if (!DATA || !DATA.items || !DATA.scenarios) {
-      var planEl = $("[data-plan]");
-      if (planEl) planEl.innerHTML = '<p class="data-error" role="alert">결정표 데이터를 불러오지 못했어요. 새로고침하거나 잠시 후 다시 열어 주세요.</p>';
-      var form = $("#builder");
-      if (form) form.addEventListener("submit", function (e) { e.preventDefault(); showFormError("데이터를 불러오지 못해 결정표를 만들 수 없어요. 새로고침해 주세요."); });
+      var fb = '<div class="data-error data-fallback" role="alert"><b>결정표 데이터를 불러오지 못했어요.</b><br>' +
+        '같은 스냅샷을 정적 페이지에도 그대로 담아 두었으니, 새로고침하거나 잠시 뒤 다시 열어 주세요. ' +
+        '계속 비어 있다면 원본 지수 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com 한국어 지수</a>에서 확인할 수 있어요. ' +
+        '<button type="button" class="btn" onclick="location.reload()">다시 불러오기</button></div>';
+      $all("[data-plan]").forEach(function (el) { el.innerHTML = fb; });
+      var form0 = $("#builder");
+      if (form0) form0.addEventListener("submit", function (e) { e.preventDefault(); showFormError("데이터를 불러오지 못해 결정표를 만들 수 없어요. 새로고침해 주세요."); });
       return;
+    }
+
+    // stale edition notice: a newer Korean edition should already be out
+    var staleEl = $("#stale-note");
+    if (staleEl && DATA.meta && DATA.meta.next_edition) {
+      var nextEd = parseISODate(DATA.meta.next_edition);
+      if (nextEd && todayKST() >= nextEd) {
+        staleEl.hidden = false;
+        staleEl.textContent = "새 주차(" + DATA.meta.next_edition_label + " 시작) 에디션이 나온 뒤 아직 스냅샷이 갱신되지 않았어요. 이 화면은 " + DATA.meta.week_label + "(" + DATA.meta.fetched_at_kst + " 갱신) 기준입니다.";
+      }
     }
 
     var scnIds = DATA.scenarios.map(function (s) { return s.id; });

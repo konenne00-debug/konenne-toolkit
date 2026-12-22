@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_macros.html" import plan_block %}
+{% block title %}{{ scenario.title }} — AI 추천 1~3위로 채우는 D-day 결정표 | 출처: GenRank.com{% endblock %}
+{% block description %}{{ scenario.description }}{% endblock %}
+{% block page_id %}scenario{% endblock %}
+{% block scenario_id %}{{ scenario.id }}{% endblock %}
+{% block og_image %}/og/{{ scenario.id }}.png{% endblock %}
+
+{% block content %}
+<section class="hero hero-slim">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">{{ scenario.nav }} <span class="dot">·</span> GenRank.com {{ meta.week_label }} · 출처: GenRank.com</p>
+      <h1>{{ scenario.title }}</h1>
+      <p class="lead">{{ scenario.lead|replace('D-day', '<span class="nw">D-day</span>')|safe }}</p>
+      <ul class="hero-points">
+        <li>담은 항목 <b>{{ scenario['items']|length }}개</b> — {{ scenario['items']|map(attribute='name')|join(' · ') }}</li>
+        <li>모든 숫자에 <b>{{ meta.week_label }}</b> 측정 주와 GenRank.com 원문 링크</li>
+        <li>판정 기준은 <a href="{{ root }}/criteria/index.html">여기</a>에 그대로 적어 두었습니다</li>
+      </ul>
+    </div>
+
+    <div class="builder-wrap">
+      <form class="builder" id="builder" novalidate aria-label="결정표 만들기">
+        <p class="builder-title">내 날짜로 만들기</p>
+        <div class="field">
+          <label for="event-date">{{ scenario.event_label }}</label>
+          <input type="date" id="event-date" name="date" value="{{ plan.event_date.isoformat() }}" required>
+          <p class="hint" data-date-hint>오늘({{ today|full_date }})부터 {{ plan.days_left }}일 남았어요.</p>
+        </div>
+        <fieldset class="field">
+          <legend>고르는 기준</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="taste" value="best" checked data-variant="taste"><span>제대로 <small>AI 종합 1위</small></span></label>
+            <label class="opt"><input type="radio" name="taste" value="value" data-variant="taste"><span>알뜰 <small>가성비 질문 1순위</small></span></label>
+          </div>
+        </fieldset>
+        {% for v in scenario.variants if v.key != 'taste' %}
+        <fieldset class="field" data-variant-group="{{ v.key }}" data-scn="{{ scenario.id }}">
+          <legend>{{ v.label }}</legend>
+          <div class="opts">
+            {% for o in v.options %}
+            <label class="opt"><input type="radio" name="{{ v.key }}" value="{{ o.value }}"{% if o.value == v.default %} checked{% endif %} data-variant="{{ v.key }}"><span>{{ o.label }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-wide">결정표 만들기</button>
+        <p class="form-msg" id="form-msg" role="alert" hidden></p>
+        <p class="form-note">날짜와 선택은 주소(URL)에만 담기고 어디에도 저장되지 않아요. 정한 항목 체크만 이 브라우저에 남습니다.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="wrap plan-wrap">
+  {% if plan %}
+    {{ plan_block(plan, root) }}
+  {% else %}
+    <p class="data-error" role="alert">결정표 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
+  {% endif %}
+</div>
+
+<section class="wrap sec" aria-labelledby="why-title">
+  <h2 class="sec-title" id="why-title">이 {{ scenario['items']|length }}개 항목은 이렇게 골랐습니다</h2>
+  <p class="sec-lead">한 날짜를 정하면 실제로 무엇부터 정해야 하는지를 기준으로, GenRank.com 한국어 지수에 질문이 있는 카테고리 중 {{ scenario.nav }}에 꼭 필요한 것만 담았습니다. 항목 이름을 누르면 공식 순위·10주 기록·AI별 답변·인용 원문을 볼 수 있어요.</p>
+  <ol class="glossary">
+  {% for r in all_items %}
+    <li>
+      <div class="gl-top">
+        <span class="gl-dday">{{ r.dday }}</span>
+        <a class="gl-name" href="{{ root }}/items/{{ r.id }}/index.html">{{ r.name }}</a>
+        <span class="stamp stamp-{{ r.verdict_code }}">{{ r.verdict_short }}</span>
+      </div>
+      <p class="gl-q">“{{ r.q_text }}”</p>
+      <p class="gl-meta">{{ r.kind }} · GenRank 카테고리 <a href="{{ r.cat_url }}" target="_blank" rel="noopener">{{ r.cat_name }}</a> <span class="dot">·</span> 1위 {{ r.leader_name }} ({{ r.leader_score }})</p>
+    </li>
+  {% endfor %}
+  </ol>
+  <div class="cross-links">
+    {% if scenario.id == 'move-in' %}
+      <a class="btn btn-line" href="{{ root }}/puppy-first-week/index.html">다른 상황: 강아지 데려오는 날 →</a>
+    {% else %}
+      <a class="btn btn-line" href="{{ root }}/move-in/index.html">다른 상황: 이사·입주 D-day →</a>
+    {% endif %}
+    <a class="btn btn-line" href="{{ root }}/items/index.html">품목 사전 전체 보기</a>
+  </div>
+</section>
+{% endblock %}

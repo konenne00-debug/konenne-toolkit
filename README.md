@@ -1,3 +1,6 @@
+> 🏆 **GenRank 개발 트랙 출품작 — [D-day 결정표](./dday-decision/README.md)**: 이사·입주·강아지 첫 주 날짜를 넣으면 GenRank.com 한국어 지수(AI 추천 1~3위)와 “지금 정해도 되는지” 판정을 D-day 일정표로 채워 주는 서비스입니다.
+> 배포: https://konenne00-debug.github.io/konenne-toolkit/dday-decision/ · GenRank.com API v2 호출 코드 `dday-decision/scripts/fetch_genrank.py` · 주간 자동 갱신 `.github/workflows/update-dday-genrank.yml`
+
 # 코넨네 툴킷 (Konenne Toolkit) — 니치 웹툴·정보 사이트 1호
 
 여행과 수입, 두 가지 판단을 숫자로 돕는 정적 사이트입니다. 빌드 도구 없이 HTML·CSS·JS만으로 동작하며, 서버비가 들지 않는 GitHub Pages에 그대로 올릴 수 있습니다.
