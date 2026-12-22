@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>계산법과 근거 — 유치원인 척</title>
+  <meta name="description" content="유치원인 척이 GenRank.com API v2 응답에서 이름을 어떻게 분류하는지, 교육부·유아교육법·학원법 시행령 근거, 사용한 API 경로 5개, 한계, 개인정보.">
+  <link rel="canonical" href="https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/about/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="유치원인 척">
+  <meta property="og:title" content="계산법과 근거 — 유치원인 척">
+  <meta property="og:description" content="유치원인 척이 GenRank.com API v2 응답에서 이름을 어떻게 분류하는지, 교육부·유아교육법·학원법 시행령 근거, 사용한 API 경로 5개, 한계, 개인정보.">
+  <meta property="og:url" content="https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/about/">
+  <meta property="og:image" content="https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/og/about.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="계산법과 근거 — 유치원인 척">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="계산법과 근거 — 유치원인 척">
+  <meta name="twitter:description" content="유치원인 척이 GenRank.com API v2 응답에서 이름을 어떻게 분류하는지, 교육부·유아교육법·학원법 시행령 근거, 사용한 API 경로 5개, 한계, 개인정보.">
+  <meta name="twitter:image" content="https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/og/about.png">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/style.css">
+  <style id="tokens">
+    /* 핵심 토큰 — 전체 규칙은 static/style.css */
+    :root{--paper:#f3eee0;--ink:#1b1a16;--ink-soft:#4a463b;--muted:#6e6859;--rule:#cfc6af;--rule-strong:#8e8672;--seal:#b33a26;--ok:#3d5a3a;
+      --serif:"Noto Serif KR","Noto Serif CJK KR",serif;--sans:"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;word-break:keep-all}
+    .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+    h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;margin:0}
+    .hero h1{font-weight:900;font-size:clamp(42px,8vw,86px);line-height:1.12;letter-spacing:-.04em}
+    .hl{border-bottom:.11em solid var(--seal)}
+    .stamp{display:inline-block;font-family:var(--serif);font-weight:900;color:var(--seal);border:3px solid var(--seal);padding:4px 10px;transform:rotate(-2deg)}
+    @media(min-width:880px){.ba-grid{grid-template-columns:1fr 1fr;gap:0 44px}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "유치원인 척",
+    "url": "https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/",
+    "description": "AI가 추천한 영어유치원·놀이학교·국제학교 유치부 이름이 법적으로 유치원인지 학원인지 확인하는 서비스 — GenRank.com 2026년 52주차 응답에서 계산.",
+    "inLanguage": "ko",
+    "isBasedOn": "https://www.genrank.com/ko-kr"
+  }
+  </script>
+</head>
+<body data-page="about" data-root="../" data-week-start="2026-12-20" data-next-week="2026-12-27">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href="../index.html" aria-label="유치원인 척 홈">
+        <span class="brand-name">유치원인 척</span>
+        <span class="brand-sub">AI가 추천한 영어유치원, 유치원이 아닙니다</span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="../names/index.html">이름 350</a>
+        <a href="../q/index.html">질문</a>
+        <a href="../refund/index.html">환불 계산</a>
+        <a href="../about/index.html">근거</a>
+      </nav>
+      <p class="head-meta">
+        <span class="seal">제52호</span>
+        <span>출처 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a></span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>2026-12-20 측정</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+<article class="wrap page about">
+  <nav class="crumb" aria-label="위치">
+    <a href="../index.html">유치원인 척</a> <span class="dot">›</span> <span>근거</span>
+  </nav>
+  <header class="page-head">
+    <p class="kicker">계산법 · 공식 자료 · 한계</p>
+    <h1>이 판정의 근거</h1>
+    <p class="lead-in">모든 숫자는 GenRank.com API v2가 돌려준 2026년 52주차(2026-12-20 측정) ‘어린이집 및 유치원’ 응답에서 빌드할 때 직접 셉니다. 법적 안내는 교육부·법제처의 공개 자료를 인용합니다.</p>
+  </header>
+
+  <section id="why" aria-labelledby="why-title">
+    <h2 id="why-title">왜 ‘유치원인 척’인가</h2>
+    <p><b>한 사람의 한 순간:</b> 유치원 원비를 결제하기 전날 밤, AI에게 “원비 합리적인 영어유치원 브랜드 추천해 줘”라고 물어 받은 이름을 들고 여는 화면.</p>
+    <ul>
+      <li><b>교육부 카드뉴스(2023-02-16):</b> “‘영어유치원’은 잘못된 표현입니다! 유아대상 영어학원으로 불러주세요. 여러분이 알고 있는 영어유치원, <b>유치원이 아닙니다! ‘학원’입니다.</b>” 「유아교육법」 제28조의2에 따라 유치원이 아니면 유치원 또는 이와 유사한 명칭을 사용할 수 없습니다. <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&amp;boardSeq=93954&amp;lev=0&amp;m=020501&amp;opType=N&amp;page=81&amp;s=moe" target="_blank" rel="noopener">교육부 원문</a></li>
+      <li><b>교육부 설명자료(2019-08-16):</b> 유아 대상 영어학원이 “○○영어유치원” 또는 “○○놀이학교” 등의 명칭을 쓰는 것은 유아교육법·학원법 위반. 명칭·수강료·급식비·재료비는 <a href="https://hakwon.sen.go.kr/" target="_blank" rel="noopener">나이스 학원민원서비스</a>에서 공개. <a href="https://moe.go.kr/boardCnts/view.do?boardID=295&amp;boardSeq=78261&amp;lev=0&amp;m=020401&amp;opType=N&amp;page=1&amp;s=moe&amp;searchType=null&amp;statusYN=W" target="_blank" rel="noopener">교육부 원문</a></li>
+      <li><b>교육부 보도자료(2017-12-15):</b> 유아 영어학원 474곳 중 ‘영어유치원’ 명칭 위반 59곳 적발 — 과태료(최대 500만원)·시설 폐쇄 가능. 누리과정 지원에서 누락되는 피해 지적. <a href="https://www.moe.go.kr/boardCnts/fileDown.do?fileSeq=b513aed1738cddc2cbb4b6338ce4ebe4&amp;m=0501&amp;s=moe" target="_blank" rel="noopener">교육부 원문</a></li>
+      <li><b>교육부 보도자료(2026-04-01):</b> 「영유아 사교육 대응 방안」 — 레벨테스트 금지(학원법 개정 국회 본회의 통과 2026-03-12), 유해교습행위·과대·허위광고 금지 추진. <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=105780&amp;lev=0&amp;m=020402" target="_blank" rel="noopener">교육부 원문</a></li>
+      <li><b>유아교육법:</b> 제28조의2(유치원 명칭의 사용금지), 제35조(500만원 이하 과태료). <a href="https://www.law.go.kr/법령/유아교육법" target="_blank" rel="noopener">국가법령정보센터</a></li>
+      <li><b>학원법 시행령:</b> 제18조(교습비등의 반환 등)·별표 4(교습비등 반환기준). <a href="https://www.law.go.kr/법령/학원의설립·운영및과외교습에관한법률시행령" target="_blank" rel="noopener">국가법령정보센터</a></li>
+    </ul>
+  </section>
+
+  <section id="data" aria-labelledby="data-title">
+    <h2 id="data-title">쓴 데이터</h2>
+    <table class="spec-table">
+      <tbody>
+        <tr><th scope="row">지수</th><td>GenRank.com 한국어 지수 · 2026년 52주차 · 측정 주 2026-12-20 · 방법론 v7.2 · 실행 <code>completed</code> (2026-12-20 01:32 KST)</td></tr>
+        <tr><th scope="row">카테고리</th><td>어린이집 및 유치원 (<code>services-care-childcare</code>) — 질문 15개 · 응답 58개 (AI 6곳)</td></tr>
+        <tr><th scope="row">AI 6곳</th><td>GPT-6 Luna · 네이버 AI 브리핑 · Claude Haiku 5.5 · Gemini 3.5 Flash-Lite · Google AI 개요 · 네이버 AI탭</td></tr>
+        <tr><th scope="row">원문</th><td>질문별 응답 원문(<code>responses[].response_text</code>)·이름 댄 엔티티(<code>entities</code>)·최근 4주 셀(<code>cells_4w</code>)</td></tr>
+        <tr><th scope="row">집계</th><td>이름 350곳(고유) · 이름이 오른 횟수는 현재 6개 모델의 <code>mentions</code> 합 · ‘6곳 중 n곳’은 <code>mention &gt; 0</code>인 모델 수 · 되묻기 7번</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="api" aria-labelledby="api-title">
+    <h2 id="api-title">사용한 GenRank.com API 경로 (5개)</h2>
+    <div class="table-scroll">
+    <table class="spec-table api-table">
+      <thead><tr><th scope="col">경로</th><th scope="col">파라미터</th><th scope="col">어디에 썼나</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /runs</code></td><td><code>language=ko&amp;weeks=4</code></td><td>최신 완료 한국어 에디션(측정 주·run 상태)</td></tr>
+        <tr><td><code>GET /models</code></td><td><code>language=ko</code></td><td>6개 AI 서비스·가중치</td></tr>
+        <tr><td><code>GET /categories</code></td><td><code>language=ko&amp;limit=1000</code></td><td>카테고리 이름</td></tr>
+        <tr><td><code>GET /categories/services-care-childcare/questions</code></td><td><code>language=ko</code></td><td>‘어린이집 및 유치원’ 질문 15개 목록(질문 원문·검색 점수·의도)</td></tr>
+        <tr><td><code>GET /questions/results</code></td><td><code>language=ko&amp;slugs=…(50개씩)</code></td><td>질문 15개의 응답 원문·이름 댄 엔티티·4주 셀 → ‘유치원 이름 vs 학원 이름’ 분류와 발견</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>원문 페이지 예: <a href="https://www.genrank.com/ko-kr/c/services-care-childcare" target="_blank" rel="noopener">카테고리 ‘어린이집 및 유치원’</a> · <a href="https://www.genrank.com/ko-kr/q/care-childcare-transactional-english-kindergarten" target="_blank" rel="noopener">질문 “원비 합리적인 영어유치원 브랜드 추천해 줘”</a> · <a href="https://www.genrank.com/ko-kr/q/care-childcare-best-english-kindergarten" target="_blank" rel="noopener">질문 “커리큘럼 좋은 영어유치원 추천해 줘”</a> · <a href="https://www.genrank.com/ko-kr/q/care-childcare-best-general-3" target="_blank" rel="noopener">질문 “국제학교 유치부 추천해 줘”</a>. 이름 페이지마다 그 이름이 나온 질문과 <code>GenRank.com /ko-kr/e/…</code> 링크가 붙습니다.</p>
+    <p class="fine">호출은 빌드 타임에 <code>scripts/fetch_genrank.py</code>가 <code>Authorization: Bearer $GENRANK_API_KEY</code>로 보냅니다. 키는 환경변수에서만 읽고 저장소·화면·로그에 남기지 않습니다. 브라우저는 GenRank API를 부르지 않습니다. 응답은 캐시에 저장해 두고 새 측정 주(2026-12-27)가 나오면 <code>--fresh</code>로 다시 읽습니다.</p>
+  </section>
+
+  <section id="rule" aria-labelledby="rule-title">
+    <h2 id="rule-title">이름 분류 규칙 (문자열 기준)</h2>
+    <p>개별 기관의 등록 상태를 조회하지 않고, <b>이름에 쓰인 말</b>과 <b>그 이름이 나온 질문 묶음</b>으로만 나눕니다.</p>
+    <div class="table-scroll">
+    <table class="dist-table">
+      <thead><tr><th scope="col">분류</th><th scope="col">규칙</th><th scope="col">곳</th></tr></thead>
+      <tbody>
+        <tr><td>‘유치원’이 들어간 이름 — 유치원이 아닙니다</td><td>‘영어유치원’·‘놀이학교’·‘어린이집·유치원 브랜드’ 질문에서 나온 이름 중 ‘유치원’ 포함</td><td class="num">10</td></tr>
+        <tr><td>‘놀이학교’가 들어간 이름</td><td>이름에 ‘놀이학교’ 포함</td><td class="num">7</td></tr>
+        <tr><td>이름에 ‘학원’</td><td>이름에 ‘학원’ 포함</td><td class="num">19</td></tr>
+        <tr><td>국제학교·외국인학교 이름</td><td>이름에 국제학교·외국인학교 또는 School·Academy 포함, 또는 ‘국제학교 유치부’ 질문</td><td class="num">25</td></tr>
+        <tr><td>‘유치원’ 이름 — 유치원알리미에서 확인</td><td>숲유치원·몬테소리 등 질문에서 나온 ‘유치원’ 이름</td><td class="num">84</td></tr>
+        <tr><td>브랜드 이름 — 등록 형태 확인 필요</td><td>위 어디에도 해당하지 않는 이름</td><td class="num">201</td></tr>
+        <tr><td>정부·공공 포털 이름</td><td>유치원 알리미·아이사랑보육포털 등</td><td class="num">4</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine">분류는 이름 문자열만 본 <b>이 서비스의 계산</b>이며, GenRank.com이나 교육부의 판정이 아닙니다. 이름이 같은 기관이 여러 곳일 수 있고, 브랜드의 법적 등록 형태는 이름만으로 알 수 없습니다. 최종 확인은 유치원알리미·학원민원서비스에서 하세요.</p>
+  </section>
+
+  <section id="states" aria-labelledby="states-title">
+    <h2 id="states-title">빈 결과·느린 응답·오류 안내</h2>
+    <ul>
+      <li><b>이름 검색 0건</b> — “AI가 댄 이름 350개에서 찾지 못했어요. 그래도 이름 규칙으로 판정합니다”와 함께 문자열 판정을 보여 줍니다.</li>
+      <li><b>동네·이름 목록을 불러오지 못할 때</b> — <code>data/names_index.json</code> 요청이 실패하면 입력칸 <code>datalist</code>로 찾고, 없으면 “이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요.”라고 안내합니다.</li>
+      <li><b>API 오류(빌드 때)</b> — <code>fetch_genrank.py</code>는 429/503이면 <code>Retry-After</code>만큼 기다려 최대 5회 다시 보내고, 그래도 실패하면 빌드를 멈추고 이전 호 스냅샷·페이지를 그대로 둡니다.</li>
+      <li><b>상태 시험</b> — <code>/?sim=empty</code>(0건 검색) · <code>/?sim=datafail</code>(이름 목록 실패). <a href="../index.html?sim=empty">0건</a> · <a href="../index.html?sim=datafail">목록 실패</a></li>
+      <li><b>계산기 입력 오류</b> — 빈 값·0·범위 밖이면 “납부한 교습비와 지난 비율을 숫자로 넣어 주세요.”를 결과 영역에 알립니다(JavaScript). JS 없이도 아래 별표 표는 읽을 수 있습니다.</li>
+      <li><b>이번 호에 없는 주소</b> — 404 페이지에서 이름 목록·첫 화면으로 안내합니다.</li>
+    </ul>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">한계</h2>
+    <ul>
+      <li>이 서비스는 <b>개별 기관의 등록 상태를 조회하지 않습니다</b>. 이름 문자열 분류이고, 유치원·학원·국제학교 등록 여부는 교육청·유치원알리미·학교에서 확인해야 합니다.</li>
+      <li>GenRank.com 응답에 나온 이름을 그대로 셉니다. AI가 이름을 잘못 쓰거나 없는 곳을 말했을 수 있습니다.</li>
+      <li>질문 15개 중 5개는 현재 6개 모델 응답이 없어 숫자에 빠져 있습니다(응답 58개는 10개 질문의 것).</li>
+      <li>환불 계산기는 학원법 시행령 별표 4의 기준 값입니다. 실제 반환은 계약·수강 시작일·학원 귀책 여부에 따라 달라집니다. 유치원·어린이집에는 다른 기준이 적용됩니다.</li>
+      <li>GenRank.com·교육부와 제휴하거나 보증받은 서비스가 아닙니다.</li>
+    </ul>
+  </section>
+
+  <section id="run" aria-labelledby="run-title">
+    <h2 id="run-title">실행 방법</h2>
+<pre class="code"><code># 1. 수집 (환경변수 키만 사용, 5개 경로)
+GENRANK_API_KEY=... python3 scripts/fetch_genrank.py --fresh
+# 2. 발견 계산 · 정적 페이지 · OG 이미지
+python3 scripts/build_site.py
+# 3. 점검 (내부 링크 · meta · og · 키 노출)
+python3 scripts/check_site.py
+# 4. 로컬 미리보기
+python3 -m http.server 8080</code></pre>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">개인정보</h2>
+    <p>입력한 이름과 계산기 값은 서버로 보내지 않습니다. 이 사이트에는 추적·광고·쿠키가 없고, 어떤 값도 저장하지 않습니다.</p>
+  </section>
+
+  <section id="credit" aria-labelledby="credit-title">
+    <h2 id="credit-title">출처와 라이선스</h2>
+    <ul>
+      <li>데이터: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> API v2 — 출처: GenRank.com</li>
+      <li>법령·안내: 교육부 카드뉴스(2023-02-16)·설명자료(2019-08-16)·보도자료(2017-12-15, 2026-04-01), 유아교육법, 학원법 시행령, 국가법령정보센터</li>
+      <li>글꼴: Noto Serif KR · Noto Sans KR · IBM Plex Mono (SIL OFL 1.1, Google Fonts)</li>
+      <li>지도 검색 링크: 네이버 지도 · 카카오맵. 외부 코드·이미지·음악 없음.</li>
+    </ul>
+  </section>
+</article>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-name">유치원인 척</p>
+        <p>AI 6곳에 ‘영어유치원’을 물으면 이름을 댑니다 — 그 이름이 법적으로 유치원인지 학원인지 확인합니다. GenRank.com API v2의 2026년 52주차 ‘어린이집 및 유치원’ 질문 15개·응답 58개에서 계산했습니다.</p>
+        <p class="fine">이 사이트는 개별 기관의 등록 상태를 조회하지 않습니다. 이름 문자열로 분류한 결과이며, 최종 확인은 <a href="https://e-childschoolinfo.moe.go.kr/" target="_blank" rel="noopener">유치원알리미</a>·교육청 <a href="https://hakwon.sen.go.kr/" target="_blank" rel="noopener">학원민원서비스</a>에서 하세요. GenRank.com과 제휴하거나 보증받은 서비스가 아닙니다.</p>
+      </div>
+      <div>
+        <p class="foot-h">공식 근거</p>
+        <p><a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&amp;boardSeq=93954&amp;lev=0&amp;m=020501&amp;opType=N&amp;page=81&amp;s=moe" target="_blank" rel="noopener">교육부 카드뉴스 “‘유아대상 영어학원’ 내 이름을 찾아주세요!”</a>(2023-02-16) · 유아교육법 제28조의2(유치원 명칭 사용금지) · 제35조(과태료 500만원 이하)</p>
+        <p class="fine">데이터: 출처 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> 한국어 지수 2026년 52주차 (2026-12-20 측정 · 방법론 v7.2) · 실행 <code>completed</code></p>
+        <p><a href="../about/index.html">계산법과 근거</a> <span class="dot">·</span> <a href="../about/index.html#api">API 경로 5개</a> <span class="dot">·</span> <a href="../about/index.html#limits">한계</a></p>
+      </div>
+      <div>
+        <p class="foot-h">화면 증거</p>
+        <p><a href="../screenshots/desktop-home.png">데스크톱 홈</a> · <a href="../screenshots/mobile-home.png">모바일 홈 390px</a> · <a href="../screenshots/desktop-name.png">이름 판정</a> · <a href="../screenshots/mobile-name.png">모바일 판정 390px</a></p>
+        <p class="fine">360·390·1280px 가로 넘침 0. 글꼴 Noto Serif KR·Noto Sans KR·IBM Plex Mono (SIL OFL).</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="../static/app.js" defer></script>
+</body>
+</html>

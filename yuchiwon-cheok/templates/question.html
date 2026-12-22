@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ q.text }} — AI 6곳 응답 | 유치원인 척{% endblock %}
+{% block description %}“{{ q.text }}” 질문에 GenRank.com {{ meta.week_label }} 응답에서 AI 6곳 중 {{ q.n_answered }}곳이 이름을 댔습니다({{ q.n_entities }}곳). 되묻기 {{ q.n_ask }}번. 이름을 문자열로 분류해 유치원인지 확인합니다.{% endblock %}
+{% block page_id %}question{% endblock %}
+
+{% block content %}
+<article class="wrap page" data-question="{{ q.slug }}">
+  <nav class="crumb" aria-label="위치">
+    <a href="{{ rel }}index.html">유치원인 척</a> <span class="dot">›</span>
+    <a href="{{ rel }}q/index.html">질문 {{ f.n_questions }}</a> <span class="dot">›</span> <span>{{ q.group_label }}</span>
+  </nav>
+
+  <header class="page-head">
+    <p class="kicker">{{ q.group_label }} · GenRank.com {{ meta.week_label }} ({{ meta.week_start }} 측정)</p>
+    <h1>“{{ q.text }}”</h1>
+    {% if q.n_ask %}<p class="ask-line">AI 6곳 중 <b>{{ q.n_ask }}곳</b>이 이름을 대지 않고 되물었습니다. “어느 지역?”처럼 더 묻거나 조건을 요구한 응답입니다.</p>{% endif %}
+    <div class="actions">
+      <button type="button" class="btn" data-copy="{{ q.text }}">질문 복사</button>
+      <button type="button" class="btn ghost share-btn" data-share-title="{{ q.text }}" data-share-text="AI 6곳에 ‘{{ q.text }}’라고 물으면">공유</button>
+      <a class="btn ghost" href="{{ genrank_q(q.slug) }}" target="_blank" rel="noopener">GenRank.com 질문 원문</a>
+    </div>
+    <p class="status" id="page-status" role="status" aria-live="polite"></p>
+  </header>
+
+  <section class="stat-row" aria-label="이 질문의 숫자">
+    <div><span class="stat-num">{{ q.n_answered }}/6</span><span class="stat-label">이름을 댄 AI</span></div>
+    <div><span class="stat-num">{{ q.n_entities }}</span><span class="stat-label">이름 댄 곳</span></div>
+    <div><span class="stat-num">{{ q.n_ask }}</span><span class="stat-label">되묻기</span></div>
+    <div><span class="stat-num">{{ q.responses|length }}</span><span class="stat-label">응답</span></div>
+  </section>
+
+  {% if qnames %}
+  <section aria-labelledby="names-title">
+    <h2 id="names-title">AI가 이 질문에서 이름 댄 곳 {{ qnames|length }}곳</h2>
+    <p class="section-lead">최근 4주 6개 AI 답변에서 이름이 오른 횟수 순. 이름 옆 표시는 문자열 분류입니다 — <a href="{{ rel }}about/index.html#rule">분류 규칙</a>.</p>
+    <div class="table-scroll">
+    <table class="dist-table">
+      <thead><tr><th scope="col">이름</th><th scope="col">오른 횟수</th><th scope="col">AI</th><th scope="col">분류</th><th scope="col">GenRank</th></tr></thead>
+      <tbody>
+        {% for r in qnames %}
+        <tr>
+          <th scope="row"><a href="{{ rel }}n/{{ r.slug }}/index.html">{{ r.name }}</a></th>
+          <td class="num">{{ r.q_mentions }}번</td>
+          <td class="num">{{ r.q_models }}/6</td>
+          <td>{% if r.class in ('name_yuchiwon','name_nori','intl') %}<span class="tag tag-ask">{{ CLASS_LABEL[r.class].split(' — ')[0] }}</span>{% elif r.class == 'hagwon' %}<span class="tag tag-zero">학원</span>{% elif r.class == 'yuchiwon_real' %}<span class="tag tag-ok">유치원 이름</span>{% elif r.class == 'portal' %}<span class="tag tag-zero">포털</span>{% else %}<span class="tag">브랜드</span>{% endif %}</td>
+          <td>{% if r.eslug %}<a href="{{ genrank_e(r.eslug) }}" target="_blank" rel="noopener">이름</a>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="ai-title">
+    <h2 id="ai-title">AI 6곳의 응답</h2>
+    <p class="section-lead">GenRank.com API의 응답 원문 앞부분입니다. 되묻기는 이 서비스의 판정 규칙(이름 0곳 + 260자 미만 + 조건 요청 표현)으로 표시했습니다.</p>
+    <ul class="ai-list">
+      {% for res in q.responses %}
+      <li{% if res.ask %} class="is-ask"{% endif %}>
+        <p class="ai-head"><b>{{ res.short }}</b>
+          {% if res.ask %}<span class="tag tag-ask">되묻기</span>
+          {% elif res.n == 0 %}<span class="tag tag-zero">이름 0곳</span>
+          {% else %}<span class="tag tag-ok">이름 {{ res.n }}곳</span>{% endif %}
+        </p>
+        {% if res.top %}<p class="ai-pick">먼저 꼽은 이름: {{ res.top|join(', ') }}</p>{% endif %}
+        <p class="quote">{{ res.quote }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="fine">원문 전체와 AI별 응답·출처는 <a href="{{ genrank_q(q.slug) }}" target="_blank" rel="noopener">GenRank.com “{{ q.text }}” 질문 페이지</a>에 있습니다. 출처: GenRank.com.</p>
+  </section>
+
+  <section aria-labelledby="more-title">
+    <h2 id="more-title">{{ q.group_label }} 묶음의 다른 질문</h2>
+    <ul class="q-list">
+      {% for x in questions if x.group == q.group and x.slug != q.slug %}
+      <li><a href="{{ rel }}q/{{ x.slug }}/index.html">“{{ x.text }}”</a><span class="q-meta"><span class="fn">이름 {{ x.n_entities }}곳</span></span></li>
+      {% endfor %}
+    </ul>
+    {% if not (questions|selectattr('group','equalto',q.group)|list|length > 1) %}<p class="fine">이 묶음에는 이 질문 하나입니다.</p>{% endif %}
+  </section>
+</article>
+{% endblock %}

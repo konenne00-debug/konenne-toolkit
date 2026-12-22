@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}AI가 이름 댄 곳 {{ f.n_names }}개 — 유치원인지 학원인지 | 유치원인 척{% endblock %}
+{% block description %}GenRank.com 2026년 52주차 ‘어린이집 및 유치원’ 질문 15개에서 AI 6곳이 이름을 댄 {{ f.n_names }}곳을 이름 문자열로 분류했습니다. ‘유치원’·‘놀이학교’가 들어가도 유치원이 아닙니다.{% endblock %}
+{% block page_id %}names{% endblock %}
+
+{% block content %}
+<article class="wrap page">
+  <nav class="crumb" aria-label="위치">
+    <a href="{{ rel }}index.html">유치원인 척</a> <span class="dot">›</span> <span>이름 {{ f.n_names }}</span>
+  </nav>
+  <header class="page-head">
+    <p class="kicker">GenRank.com {{ meta.week_label }} · 질문 {{ f.n_questions }}개 · 응답 {{ f.n_responses }}개</p>
+    <h1>AI가 이름 댄 곳 {{ f.n_names }}개</h1>
+    <p class="lead-in">이름에 쓰인 말로 나눈 분류입니다. 개별 기관의 등록 상태를 조회한 것이 아니므로, 결제 전 <a href="{{ official.portal_child }}" target="_blank" rel="noopener">유치원알리미</a>·<a href="{{ official.portal_hagwon }}" target="_blank" rel="noopener">학원민원서비스</a>에서 그 이름을 직접 검색하세요.</p>
+    <div class="filter-row">
+      <label class="visually-hidden" for="name-filter">이름 거르기</label>
+      <input id="name-filter" type="search" placeholder="이름에 들어간 말로 거르기 (예: 영어유치원, 어학원, 놀이학교)" autocomplete="off">
+      <span class="fine" id="filter-count" aria-live="polite">{{ f.n_names }}곳</span>
+    </div>
+  </header>
+
+  {% for c in classes %}
+  {% if by_class[c] %}
+  <section class="name-class" data-class="{{ c }}" aria-labelledby="cls-{{ c }}">
+    <h2 id="cls-{{ c }}">{{ CLASS_LABEL[c] }} <span class="fn">{{ by_class[c]|length }}곳</span></h2>
+    <ul class="name-grid">
+      {% for r in by_class[c] %}
+      <li data-name="{{ r.name }}"><a href="{{ rel }}n/{{ r.slug }}/index.html"><span class="nm">{{ r.name }}</span><span class="mt">{{ r.mentions }}번{% if r.groups %}<span class="dot">·</span>{% for g in r.groups %}{{ GROUP_LABEL[g] }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% endfor %}
+</article>
+{% endblock %}

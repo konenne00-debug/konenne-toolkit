@@ -1,63 +1,62 @@
-# 🏆 GenRank 개발 트랙 출품작 — 동네 한 마디 (v7.1 · 2026-12-23)
+# 🏆 GenRank 개발 트랙 출품작 — 유치원인 척 (v8 · 2026-12-23)
 
-**한 줄:** AI 6곳에 “미용실 추천해 줘”라고만 물으면 동네가 필요한 11개 업종 128개 질문에서 **76번** “어느 지역?”이라고 되묻습니다. **동네 이름 한 마디**를 붙이면 6곳 모두 그 동네 미용실을 부릅니다 — 그 한 줄, 전화하기 전 30초, 6곳이 실제로 이름을 댄 가게를 25개 동네별로 보여 주는 도구입니다.
+**한 줄:** AI 6곳에 “원비 합리적인 영어유치원 브랜드 추천해 줘”라고 물으면 이름 **70곳**을 부릅니다. 그중 이름에 **‘유치원’**이 들어간 곳이 **10곳**, **‘어학원’·‘학원’**이 17곳 — 교육부는 “영어유치원은 잘못된 표현입니다. 유치원이 아닙니다! ‘학원’입니다”라고 밝힙니다. AI가 알려 준 이름을 넣으면 **그 이름이 법적으로 유치원인지** 판정하고, **원비 환불**을 학원법 시행령 별표 4로 계산합니다.
 
-- **쓰는 사람과 순간:** 토요일 오전 10시, **청량리(동대문구)에 사는 직장인**이 미용실에 전화를 걸기 전 30초 — “AI에게 뭐라고 물어야 우리 동네 가게를 알려 주지?”
-- **배포 주소(로그인 없음):** https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/
-- **작품 폴더:** [`dongne-hanmadi/`](./dongne-hanmadi/) — 상세 문서 [dongne-hanmadi/README.md](./dongne-hanmadi/README.md)
-- **데이터:** 출처: GenRank.com 한국어 지수 **2026년 52주차** (2026-12-20 측정 · 방법론 v7.2 · 실행 `completed`) · 사용 API **6개 경로 · 43회 호출** (`GET /runs` · `/models` · `/regions` · `/categories` · `/categories/{key}/questions` · `/questions/results`) · 전국 질문 266개(24개 업종) + 동네 미용실 질문 25개(서울 23개 구 · 해운대 · 분당)
+- **쓰는 사람과 순간:** 유치원 원비를 결제하기 전날 밤, AI가 추천해 준 이름을 들고 여는 화면.
+- **배포 주소(로그인 없음):** https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/
+- **작품 폴더:** [`yuchiwon-cheok/`](./yuchiwon-cheok/) — 상세 문서 [yuchiwon-cheok/README.md](./yuchiwon-cheok/README.md)
+- **데이터:** 출처: GenRank.com 한국어 지수 **2026년 52주차**(2026-12-20 측정 · 방법론 v7.2 · 실행 `completed`) · 사용 API **5개 경로 · 5회 호출** (`GET /runs` · `/models` · `/categories` · `/categories/services-care-childcare/questions` · `/questions/results`) · ‘어린이집 및 유치원’ 질문 **15개** · AI 6곳 응답 **58개** · AI가 이름 댄 곳 **350곳**(고유)
+- **이전 회차:** 동네 한 마디 v7.1(53.5, `dongne-hanmadi/`) · D-day 결정표 v6(55.8, `dday-decision/`) — 아래 부록에 기록. 두 폴더·배포는 그대로 유지됩니다.
 
 ## 실행 방법 (3줄 — 빌드·서버·API 키 없이 바로 열림)
 
 ```bash
-cd dongne-hanmadi && python3 -m http.server 8080          # 1) 로컬 실행 → http://localhost:8080/  (배포본: https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/)
-GENRANK_API_KEY="발급받은_키" python3 dongne-hanmadi/scripts/fetch_genrank.py --fresh && python3 dongne-hanmadi/scripts/compute.py   # 2) API v2 6개 경로 43회 → data/fetched.json → data/snapshot.json·regional.json
-python3 dongne-hanmadi/scripts/build_site.py && python3 dongne-hanmadi/scripts/check_site.py   # 3) 정적 320쪽 + OG 320장 + sitemap 재생성 · 내부 링크 7,925개·meta·키 노출 점검
+cd yuchiwon-cheok && python3 -m http.server 8080          # 1) 로컬 실행 → http://localhost:8080/  (배포본: https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/)
+GENRANK_API_KEY="발급받은_키" python3 yuchiwon-cheok/scripts/fetch_genrank.py --fresh   # 2) API v2 5개 경로 5회 → data/fetched.json
+python3 yuchiwon-cheok/scripts/build_site.py && python3 yuchiwon-cheok/scripts/check_site.py   # 3) 발견·분류·370쪽 + OG 370장 + sitemap · 내부 링크 11,317개·meta·키 노출 점검
 ```
-- 요구 사항: Python 3.12+, `jinja2`, `pillow` — `pip install -r dongne-hanmadi/requirements.txt`.
-- API 키는 환경변수 `GENRANK_API_KEY`로만 읽고 저장소·화면·스냅샷·로그 어디에도 쓰지 않습니다 (`scripts/fetch_genrank.py` `api_get()` 88–90행, `scripts/check_site.py`가 키 패턴 0건 매 빌드 검사).
-- **주간 자동 갱신:** [`dongne-hanmadi/scripts/update-dongne.yml`](./dongne-hanmadi/scripts/update-dongne.yml) 템플릿(저장소의 GitHub App에 workflows 권한이 없어 루트 `.github/workflows/`에는 두지 않았습니다 — 루트에 복사하면 월요일 07:00 KST·Secrets `GENRANK_API_KEY`로 자동 실행) + `dongne-hanmadi/scripts/refresh_week.sh`(cron 등록용).
-- **상태 시험:** `/?sim=datafail`(동네 목록 실패) · `/?sim=slow`(위치 4초 지연) · `/?sim=empty`(0건 검색) — 아래 안내 문구가 그대로 뜹니다.
+- 요구 사항: Python 3.12+, `jinja2`, `pillow` — `pip install -r yuchiwon-cheok/requirements.txt`.
+- API 키는 환경변수 `GENRANK_API_KEY`로만 읽고 저장소·화면·스냅샷·로그 어디에도 쓰지 않습니다 (`scripts/fetch_genrank.py` `api_get()`, `scripts/check_site.py`가 키 패턴 0건 매 빌드 검사).
+- **주간 자동 갱신:** `yuchiwon-cheok/scripts/update-week.yml` 템플릿(루트 `.github/workflows/`에 복사 — 월요일 07:00 KST, Secret `GENRANK_API_KEY`) + `yuchiwon-cheok/scripts/refresh_week.sh` + `crontab.example`.
+- **상태 시험:** `/?sim=empty`(0건 검색) · `/?sim=datafail`(이름 목록 실패).
 
-## 빈 결과·오류·느린 응답 처리 코드 — `dongne-hanmadi/static/app.js`
+## 빈 결과·오류·느린 응답 처리 코드 — `yuchiwon-cheok/static/app.js`
 
 ```js
-// 동네 검색 0건 (빈 결과) — 108행: "‘…’ 동네는 이번 호에 없어요. 이번 호 측정 동네 25곳: … (서울 23개 구·해운대·분당)"
-// 동네 목록 로드 실패 — loadIndex(): "동네 목록을 불러오지 못했어요. 새로고침하거나 아래 칩으로 골라 주세요." (datalist 폴백)
-// 위치 확인이 늦을 때 — 4초 뒤 slow, 권한 거부(코드 1)·시간 초과(코드 3)는 각각 다른 문구 (122–153행)
-setStatus("pick-status", "위치를 확인하는 중…");
-var slow = setTimeout(function () { setStatus("pick-status", "위치 확인이 늦어요. 직접 동네를 고르세요."); }, 4000);
-// 복사 실패 — 205행: "복사가 안 되면 길게 눌러 선택하세요." / 새 에디션 토스트 / 404.html — "그 동네는 이번 호에 없어요" + 25개 동네 링크
+// 이름 검색 0건 — matchName() → renderVerdict(입력, null, ruleClass(입력)): "AI가 댄 이름 350개에서는 찾지 못했지만, 이름 문자열 규칙으로 판정했습니다."
+// 이름 목록 로드 실패 — loadIndex(): "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요." (datalist 폴백)
+// 빈 입력 — "이름을 넣어 주세요." / 환불 계산기 잘못된 입력 — "월 교습비·전체 개월·지난 개월·이번 달 비율을 다시 넣어 주세요(지난 개월은 전체보다 작아야 합니다)"
+// 이름 규칙(ruleClass): 국제학교|외국인학교|School|Academy → intl · 놀이학교 → name_nori · 유치원 → name_yuchiwon · 학원 → hagwon · 그 밖 → brand
 ```
-그 밖에 **API 오류(빌드 때)**: `fetch_genrank.py`는 `429/503`이면 `Retry-After`만큼 기다려 최대 5회 다시 보내고, 그래도 실패하면 빌드를 멈추고 **이전 호 스냅샷·페이지를 그대로 둡니다**(화면엔 지난 호 측정 주가 남음). `?sim=`로 위 상태를 바로 볼 수 있고, JS 없이도 모든 내용이 정적 HTML에 들어 있습니다.
+그 밖에 **API 오류(빌드 때)**: `fetch_genrank.py`는 `429/503`이면 `Retry-After`만큼 기다려 최대 5회 다시 보내고, 그래도 실패하면 빌드를 멈추고 **이전 호 스냅샷·페이지를 그대로 둡니다**. JS 없이도 이름·질문·응답·별표 4 표가 정적 HTML에 들어 있습니다.
 
-![데스크톱 홈 — 동네 한 마디](./dongne-hanmadi/screenshots/desktop-home.png)
+![데스크톱 홈 — 유치원인 척](./yuchiwon-cheok/screenshots/desktop-home.png)
 
-| 동네를 말하기 전 → 후 | 동네 페이지 — “청량리 미용실 추천해 줘” · 전화하기 전 30초 | 모바일 홈 (390px) |
+| 이름 확인 — ‘RISE 영어유치원’ 판정 | 이름 페이지 | 모바일 홈 (390px) |
 |---|---|---|
-| ![전/후](./dongne-hanmadi/screenshots/desktop-beforeafter.png) | ![동네](./dongne-hanmadi/screenshots/desktop-region.png) | ![모바일 홈](./dongne-hanmadi/screenshots/mobile-home.png) |
+| ![판정](./yuchiwon-cheok/screenshots/desktop-check-yuchiwon.png) | ![이름](./yuchiwon-cheok/screenshots/desktop-name.png) | ![모바일 홈](./yuchiwon-cheok/screenshots/mobile-home.png) |
 
-| 모바일 — 동네 페이지 (390px) | 공유 카드 PNG (1080×1350) | 업종 페이지 — 미용실 |
+| 환불 계산기 | 같은 ‘유치원’인데 — 영어유치원 vs 숲유치원 | 이름 350 목록 |
 |---|---|---|
-| ![모바일 동네](./dongne-hanmadi/screenshots/mobile-region.png) | ![카드](./dongne-hanmadi/screenshots/card-sample.png) | ![업종](./dongne-hanmadi/screenshots/desktop-category.png) |
+| ![환불](./yuchiwon-cheok/screenshots/desktop-refund.png) | ![대조](./yuchiwon-cheok/screenshots/desktop-contrast.png) | ![이름](./yuchiwon-cheok/screenshots/desktop-names.png) |
 
-스크린샷은 배포본과 같은 정적 빌드를 1280×900(PC)·390×844(모바일)에서 캡처해 `dongne-hanmadi/screenshots/`에 넣은 파일입니다. 360·390·1280px 모두 가로 넘침 0(`scrollWidth == clientWidth`), Playwright `scripts/qa_playwright.py` 통과(콘솔 오류 0).
+스크린샷은 배포본과 같은 정적 빌드를 1280×900(PC)·390×844(모바일)에서 캡처해 `yuchiwon-cheok/screenshots/`에 넣은 파일입니다. 360·390·1280px 모두 가로 넘침 0(`scrollWidth == clientWidth`), Playwright `scripts/qa_playwright.py` 통과(콘솔 오류 0).
 
-## 이번 주 발견 5건 (모두 빌드 때 GenRank.com API 원본 응답에서 계산 — `dongne-hanmadi/scripts/compute.py`)
+## 이번 주 발견 5건 (빌드 때 GenRank.com API 원본 응답에서 계산 — `yuchiwon-cheok/scripts/build_site.py`)
 
-| # | 발견 | 숫자 |
+| # | 발견 | 숫자 (실측) |
 |---|---|---|
-| 01 | 되묻는 AI는 두 곳 — GPT-6 Luna · 네이버 AI탭 | 동네가 필요한 11개 업종·질문 128개, 응답 **649개 중 76번** 되묻기(39 + 37). 동네와 상관없는 13개 업종 138개 질문에서는 **2번** |
-| 02 | 동네를 말하면 6곳이 답한다 | 25개 동네 미용실 질문 × 6곳 = **150/150개 응답**이 가게 이름을 댐 · 동네 평균 **57.7곳**(24~87곳) |
-| 03 | 25개 동네 ‘가장 많이 불린 미용실’이 **25곳 모두 다르다** | 준오헤어는 8개 동네 1위지만 모두 다른 지점, 나머지 17개 동네는 다른 가게 |
-| 04 | 서울 23개 구 중 10개 구는 행정구 이름을 쓰지 않는다 | 동대문구→청량리 · 동작구→사당 · 강북구→수유 · 금천구→가산 · 관악구→신림 · 광진구→건대 · 중구→을지로 · 서대문구→신촌 · 성동구→성수 · 양천구→목동 |
-| 05 | 동네 없는 미용실 질문의 1위는 ‘준오헤어’ | 전국 미용실 질문 10개에서 이름이 오른 횟수 합 **43번** — 동네를 붙이면 브랜드가 아니라 지점 단위로 갈림 |
+| 01 | **‘영어유치원’을 물으니 ‘유치원’을 단 이름이 10곳** | 영어유치원 질문 2개에서 AI 6곳이 댄 이름 **70곳**(엔티티 90개) — ‘유치원’ 이름 **10곳**(이 가운데 ‘○○ 영어유치원’이라는 이름 **5곳**), ‘학원’ 17곳, 브랜드 41곳 |
+| 02 | **‘놀이학교’를 물으니 ‘놀이학교’ 이름이 6곳** | 놀이학교 질문 2개에서 이름 **55곳**(엔티티 79개) — 이름에 ‘놀이학교’ **6곳** |
+| 03 | **‘국제학교 유치부’를 물으면 ‘유치원’이 0곳** | “국제학교 유치부 추천해 줘”에서 이름 **56곳** — 전부 국제학교·외국인학교(Seoul Foreign School 15, 송도 채드윅 15, NLCS Jeju 12, KIS 제주 10…) |
+| 04 | **‘어린이집·유치원 브랜드’를 물으면 AI는 “브랜드로 꼽기 어렵다”고 답했다** | 응답 5개 중 이름을 댄 응답 **1개**(Google AI 개요) — 그 5곳(폴리어학원·청담 아이가르텐·서강 SLP·ECC·FTK 패스트랙키즈)은 **모두 영어학원 브랜드**. 응답 자체가 없는 질문 **5개** |
+| 05 | **‘숲유치원’ 질문에서는 ‘유치원’ 이름이 62곳** | 숲유치원 질문 이름 **102곳** 중 ‘유치원’ **62곳**(세종 솔빛숲유치원 14, 린덴바움유치원 6…) · 몬테소리·발도르프 질문 64곳 중 23곳. AI가 ‘유치원’이라는 말을 아는 이름과 모르는 이름을 가릅니다 |
 
-**동네 미용실 AI 답변 150개에서 무엇을 말했나(`KW_TERMS`):** 영업시간 **27** · 전화 **13** · 주차 38 · 가격 85 · 예약 119 · 할인 49 · 후기 74 · 리뷰 68 · **환불 0 · 취소 0** → 동네 페이지 **‘전화하기 전 30초’**에서 “AI 답만 믿지 말고 전화로 묻기”로 이어집니다.
-
-- **페이지 320쪽:** `/` 첫 화면(내 동네 한 마디 → 전/후 → 발견 5건 → 동네 이름 사전 → 업종별 되묻기 대장) · `/d/` + 25개 동네(질문 한 줄·복사·저장·공유 카드 PNG·.ics·**전화하기 전 30초**·6곳이 꼽은 미용실 12곳·AI 6곳 응답) · `/c/` + 24개 업종 · `/q/` + 266개 질문 · `/about/` 계산법·화면 규격·상태 시험. sitemap 320 · 페이지별 title/meta/og:image·twitter 320 · OG 320장 · 내부 링크 7,925개 모두 존재(`check_site.py`: OK).
-- **GenRank.com 연결(첫 HTML):** 홈 HTML에 GenRank.com 질문·카테고리·브랜드 페이지 링크 **40개**(질문 `genrank_q` 26 · 업종 `genrank_c` 11 · 브랜드 `genrank_e` 3), 동네 페이지마다 질문 1 + 가게 12 + 업종 1. 모든 숫자 옆에 측정 주 `2026-12-20(52주차)`.
-- **계산법·한계:** 되묻기 규칙(`_is_askback()`)과 ‘가장 많이 불린 곳’ 집계는 `/about/`에 공개. 이 값은 GenRank.com 공식 점수·순위가 아닙니다. 동네별 페이지는 이번 호에 미용실 25개 동네만 엽니다.
+**공식 근거:** 교육부 카드뉴스(2023-02-16) “‘영어유치원’은 잘못된 표현입니다! … 유치원이 아닙니다! ‘학원’입니다” · 교육부 설명자료(2019-08-16) “○○영어유치원·○○놀이학교 명칭은 위법” · 교육부 보도자료(2017-12-15) 유아 영어학원 474곳 중 명칭 위반 59곳 · 교육부 보도자료(2026-04-01) 「영유아 사교육 대응 방안」(레벨테스트 금지 국회 통과 2026-03-12) · 유아교육법 제28조의2·제35조(과태료 500만원 이하) · 학원법 시행령 제18조·별표 4(교습비등 반환기준) · 유치원알리미 · 나이스 학원민원서비스 — 모두 원문 링크로 `/about/`에 연결.
+**환불 계산기(학원법 시행령 별표 4):** 시작 전 전액 · 총 교습시간 1/3 경과 전 2/3 · 1/3 후~1/2 전 1/2 · 1/2 경과 후 없음 · 1개월 초과 선납은 “해당 월 반환 대상 + 나머지 달 전액” · 반환사유 발생일부터 5일 이내. 예: 6,000,000원·25%→4,000,000원, 월 900,000·6개월·2개월 지남·이번 달 40%→3,150,000원(Playwright 확인).
+- **페이지 370쪽:** `/` 첫 화면(이름 확인 판정 패널 → 숫자 → 대조 → 발견 5건 → 무엇이 달라지나 → 쓰는 순서) · `/names/` + `/n/{이름}/` **350쪽** · `/q/` + `/q/{질문}/` **15쪽** · `/refund/` 환불 계산기 · `/about/` 근거·분류 규칙·상태·한계. sitemap 370 · 페이지별 title/meta/og:image·twitter 370 · OG 370장 · 내부 링크 11,317개 모두 존재(`check_site.py`: OK).
+- **GenRank.com 연결(첫 HTML):** 홈 HTML에 GenRank.com 질문 7 · 브랜드 7 · 카테고리 1 = **15곳(고유) 원문 링크**. 이름 350쪽마다 질문·이름 링크, 질문 15쪽마다 질문·이름 링크, 모든 숫자 옆에 측정 주 `2026-12-20(52주차)`.
+- **이름 분류는 이름 문자열 기준**입니다 — 개별 기관 등록 상태를 조회하지 않으며, 최종 확인은 유치원알리미·학원민원서비스에서 하라는 문구를 화면·README·/about/에 명시했습니다.
 
 ---
 

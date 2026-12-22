@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}질문 {{ f.n_questions }}개 — AI 6곳에 이렇게 물었습니다 | 유치원인 척{% endblock %}
+{% block description %}GenRank.com ‘어린이집 및 유치원’ 질문 15개에 대한 AI 6곳 응답 {{ f.n_responses }}개. 영어유치원·놀이학교·국제학교 유치부·숲유치원·몬테소리 질문별로 이름을 댄 곳과 되묻기를 정리했습니다.{% endblock %}
+{% block page_id %}questions{% endblock %}
+
+{% block content %}
+<article class="wrap page">
+  <nav class="crumb" aria-label="위치">
+    <a href="{{ rel }}index.html">유치원인 척</a> <span class="dot">›</span> <span>질문</span>
+  </nav>
+  <header class="page-head">
+    <p class="kicker">GenRank.com {{ meta.week_label }} · {{ category.genrank_name or category.name }}</p>
+    <h1>질문 {{ f.n_questions }}개</h1>
+    <p class="lead-in">AI 6곳에 물어본 질문 원문 그대로입니다. 응답 {{ f.n_responses }}개 중 되묻기 {{ f.n_ask }}번, 이름을 댄 응답 {{ f.n_answered }}개. 질문을 누르면 6곳의 응답 원문과 이름 댄 곳을 봅니다.</p>
+    <p class="fine">카테고리 원문: <a href="{{ genrank_c(category.key) }}" target="_blank" rel="noopener">GenRank.com 어린이집 및 유치원</a></p>
+  </header>
+
+  {% for q in questions %}
+  {% if loop.first or questions[loop.index0 - 1].group != q.group %}
+  <section class="qgroup" aria-labelledby="g-{{ q.group }}">
+    <h2 id="g-{{ q.group }}">{{ q.group_label }}</h2>
+  {% endif %}
+    <ul class="q-list">
+      <li>
+        <a href="{{ rel }}q/{{ q.slug }}/index.html">“{{ q.text }}”</a>
+        <span class="q-meta">
+          {% if q.n_ask %}<span class="tag tag-ask">되묻기 {{ q.n_ask }}</span>{% endif %}
+          <span class="tag tag-ok">이름 {{ q.n_answered }}/6</span>
+          <span class="fn">{{ q.n_entities }}곳</span>
+          <a href="{{ genrank_q(q.slug) }}" target="_blank" rel="noopener">GenRank</a>
+        </span>
+      </li>
+    </ul>
+  {% if loop.last or questions[loop.index0 + 1].group != q.group %}
+  </section>
+  {% endif %}
+  {% endfor %}
+</article>
+{% endblock %}

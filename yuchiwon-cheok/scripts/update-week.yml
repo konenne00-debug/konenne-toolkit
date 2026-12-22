@@ -1,0 +1,36 @@
+name: 유치원인 척 — 주간 GenRank.com 갱신
+
+# GenRank.com 한국어 지수는 매주 일요일 00:00 KST 에 새 에디션이 완료됩니다.
+# 월요일 07:00 KST 에 API v2 를 다시 읽어 비교·분류·페이지를 갱신합니다.
+on:
+  schedule:
+    - cron: "0 22 * * 0"   # 일요일 22:00 UTC = 월요일 07:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r yuchiwon-cheok/requirements.txt
+      - name: Fetch GenRank.com API v2 (키는 Secret 에서만)
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          python3 yuchiwon-cheok/scripts/fetch_genrank.py --fresh
+          python3 yuchiwon-cheok/scripts/build_site.py
+          python3 yuchiwon-cheok/scripts/check_site.py
+      - name: Commit refreshed snapshot and pages
+        run: |
+          git config user.name "yuchiwon-cheok-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add yuchiwon-cheok/data yuchiwon-cheok/n yuchiwon-cheok/q yuchiwon-cheok/names yuchiwon-cheok/refund yuchiwon-cheok/about yuchiwon-cheok/index.html yuchiwon-cheok/sitemap.xml yuchiwon-cheok/og
+          git diff --cached --quiet || git commit -m "chore(yuchiwon-cheok): weekly GenRank.com refresh"
+          git push

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}원비 환불 계산 — 학원법 시행령 별표 4 | 유치원인 척{% endblock %}
+{% block description %}학원법 시행령 제18조·별표 4 교습비등 반환 기준으로 ‘영어유치원’(유아대상 영어학원) 수강을 그만둘 때 돌려받을 금액을 계산합니다. 시작 전 전액, 1/3 경과 전 2/3, 1/2 경과 전 1/2, 1/2 경과 후 없음.{% endblock %}
+{% block page_id %}refund{% endblock %}
+
+{% block content %}
+<article class="wrap page">
+  <nav class="crumb" aria-label="위치">
+    <a href="{{ rel }}index.html">유치원인 척</a> <span class="dot">›</span> <span>환불 계산</span>
+  </nav>
+  <header class="page-head">
+    <p class="kicker">학원의 설립·운영 및 과외교습에 관한 법률 시행령 제18조 · 별표 4</p>
+    <h1>원비 환불, 얼마 돌려받나</h1>
+    <p class="lead-in">‘영어유치원’은 유치원이 아니라 <b>학원</b>입니다. 학원을 본인 의사로 그만두면 학원법 시행령 별표 4의 반환 기준이 적용됩니다. 결제 전에 미리 계산해 두세요.</p>
+    <p class="fine">기준: 학원의 설립·운영 및 과외교습에 관한 법률 시행령 [시행 2026-10-01] 제18조·별표 4(학습자 본인의 의사로 수강을 포기한 경우). 반환사유가 생긴 날부터 <b>5일 이내</b>에 반환해야 합니다(제18조제3항).</p>
+  </header>
+
+  <section class="calc" aria-labelledby="calc-title">
+    <h2 id="calc-title">계산기</h2>
+    <form id="refund-form" class="refund-form" novalidate>
+      <fieldset class="mode-set">
+        <legend>교습기간</legend>
+        <label><input type="radio" name="mode" value="month" checked> 1개월 이내</label>
+        <label><input type="radio" name="mode" value="multi"> 1개월 초과 (여러 달 선납)</label>
+      </fieldset>
+      <div class="field-row" data-mode="month">
+        <label>납부한 교습비 (원)
+          <input id="paid" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 6000000" value="6000000">
+        </label>
+        <label>총 교습시간 중 지난 비율 (%)
+          <input id="ratio" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="예: 25" value="25">
+        </label>
+      </div>
+      <div class="field-row" data-mode="multi" hidden>
+        <label>월 교습비 (원)
+          <input id="monthly" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 900000" value="900000">
+        </label>
+        <label>전체 개월
+          <input id="months" type="number" min="2" max="36" step="1" inputmode="numeric" value="6">
+        </label>
+        <label>이미 지난 개월 (이번 달 전까지)
+          <input id="done" type="number" min="0" max="35" step="1" inputmode="numeric" value="2">
+        </label>
+        <label>이번 달 지난 비율 (%)
+          <input id="ratio2" type="number" min="0" max="100" step="1" inputmode="numeric" value="40">
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn">환불액 계산</button>
+        <button type="button" class="btn ghost" id="refund-reset">처음 값으로</button>
+      </div>
+    </form>
+    <p class="status" id="refund-status" role="status" aria-live="polite"></p>
+    <div id="refund-result" class="refund-result" aria-live="polite">
+      <p class="rr-label">돌려받을 금액</p>
+      <p class="rr-amount" id="rr-amount">—</p>
+      <p class="rr-detail" id="rr-detail">값을 넣고 [환불액 계산]을 누르세요.</p>
+    </div>
+    <p class="fine">계산은 학원법 시행령 별표 4의 기준 값입니다. 실제 반환은 학원의 내부 규정·계약 내용·수강 시작일 확인에 따라 달라질 수 있고, 학원 측이 교습을 못 하게 된 경우(제18조제2항제1호의2·제2호)에는 일할 계산으로 반환합니다. 유치원(유아교육법)·어린이집(영유아보육법)에는 다른 기준이 적용됩니다.</p>
+  </section>
+
+  <section aria-labelledby="rule-title">
+    <h2 id="rule-title">학원법 시행령 별표 4 — 교습기간 1개월 이내 기준</h2>
+    <div class="table-scroll">
+    <table class="dist-table">
+      <thead><tr><th scope="col">반환사유가 생긴 때 (학습자가 본인의 의사로 수강 포기)</th><th scope="col">돌려받는 금액 (이미 낸 교습비 기준)</th></tr></thead>
+      <tbody>
+        <tr><td>교습 시작 전</td><td><b>전액</b></td></tr>
+        <tr><td>교습 시작 후 ~ 총 교습시간의 1/3 경과 전까지</td><td><b>2/3</b></td></tr>
+        <tr><td>총 교습시간의 1/3 경과 후 ~ 1/2 경과 전까지</td><td><b>1/2</b></td></tr>
+        <tr><td>총 교습시간의 1/2 경과 후</td><td><b>없음</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine">교습기간이 1개월을 초과하면: 해당 월의 반환 대상 교습비(위 1개월 이내 기준으로 산출) + 나머지 월 교습비 전액. 총 교습시간은 교습기간 중의 총 교습시간을 말하며, 반환금액은 반환사유가 발생한 날까지 경과된 교습시간을 기준으로 합니다(별표 4 비고). 원격교습은 실제 수강한 부분을 뺀 금액.</p>
+    <p class="fine">출처: <a href="{{ official.law_hagwon }}" target="_blank" rel="noopener">국가법령정보센터 학원법 시행령</a> · <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=169688127" target="_blank" rel="noopener">별표 4 원문(PDF)</a> · 교육청 안내(예: <a href="https://www.gne.go.kr/www/information/hakwon/hakwon02/hakwon02_05.jsp" target="_blank" rel="noopener">경남교육청 교습비등 반환기준</a>).</p>
+  </section>
+
+  <section aria-labelledby="flow-title">
+    <h2 id="flow-title">그만둘 때 순서</h2>
+    <ol class="steps">
+      <li><b>반환사유 발생일을 적어 둡니다.</b> 수강 포기를 학원에 알린 날 — 그날까지 경과한 교습시간이 기준입니다.</li>
+      <li><b>학원 등록 정보를 확인합니다.</b> <a href="{{ official.portal_hagwon }}" target="_blank" rel="noopener">학원민원서비스</a>에서 명칭·수강료·교습기간을 봅니다. ‘유치원’이 아니라 학원이므로 학원법이 적용됩니다.</li>
+      <li><b>5일 안에 반환을 요청합니다.</b> 반환사유 발생일부터 5일 이내가 법정 기한입니다(제18조제3항). 금액이 다르면 위 별표 4를 근거로 물어보세요.</li>
+      <li><b>다툼이 생기면</b> 관할 교육청 학원 담당 부서 또는 <a href="https://www.1372.go.kr/" target="_blank" rel="noopener">소비자상담센터(1372)</a>에 상담합니다.</li>
+    </ol>
+  </section>
+</article>
+{% endblock %}
