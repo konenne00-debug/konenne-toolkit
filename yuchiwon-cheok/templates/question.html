@@ -42,7 +42,7 @@
           <th scope="row"><a href="{{ rel }}n/{{ r.slug }}/index.html">{{ r.name }}</a></th>
           <td class="num">{{ r.q_mentions }}번</td>
           <td class="num">{{ r.q_models }}/6</td>
-          <td>{% if r.class in ('name_yuchiwon','name_nori','intl') %}<span class="tag tag-ask">{{ CLASS_LABEL[r.class].split(' — ')[0] }}</span>{% elif r.class == 'hagwon' %}<span class="tag tag-zero">학원</span>{% elif r.class == 'yuchiwon_real' %}<span class="tag tag-ok">유치원 이름</span>{% elif r.class == 'portal' %}<span class="tag tag-zero">포털</span>{% else %}<span class="tag">브랜드</span>{% endif %}</td>
+          <td>{% if r.class in ('name_engyuchi','name_nori','intl') %}<span class="tag tag-ask">{{ CLASS_LABEL[r.class].split(' — ')[0] }}</span>{% elif r.class == 'hagwon' %}<span class="tag tag-zero">학원</span>{% elif r.class == 'yuchiwon_real' %}<span class="tag tag-ok">유치원 이름</span>{% elif r.class == 'portal' %}<span class="tag tag-zero">포털</span>{% else %}<span class="tag">브랜드</span>{% endif %}</td>
           <td>{% if r.eslug %}<a href="{{ genrank_e(r.eslug) }}" target="_blank" rel="noopener">이름</a>{% endif %}</td>
         </tr>
         {% endfor %}

@@ -14,7 +14,7 @@
     <p class="kicker">{{ r.class_label }} · GenRank.com {{ meta.week_label }} ({{ meta.week_start }} 측정)</p>
     <h1>{{ r.name }}</h1>
     <p class="verdict-line">
-      {% if r.class == 'name_yuchiwon' or r.class == 'name_nori' %}
+      {% if r.class in ('name_engyuchi','name_nori') %}
       <span class="stamp">유치원이 아닙니다</span>
       <span class="verdict-text">이름에 <b>‘{{ r.name_word }}’</b>이(가) 들어 있지만, 교육부는 “영어유치원·놀이학교는 유치원이 아니라 학원의 잘못된 표현”이라고 밝힙니다(유아교육법 제28조의2: 유치원이 아니면 유치원 또는 유사한 명칭 사용 금지).</span>
       {% elif r.class == 'hagwon' %}
@@ -38,6 +38,8 @@
       <button type="button" class="btn" data-copy="{{ r.name }}">이름 복사</button>
       {% if r.qs %}<button type="button" class="btn ghost" data-copy="{{ r.qs[0].text }}">AI 질문 복사</button>{% endif %}
       <button type="button" class="btn ghost share-btn" data-share-title="{{ r.name }} — {{ r.class_label }}" data-share-text="{{ r.name }}: AI 6곳이 {{ r.mentions }}번 부른 이름">공유</button>
+      <button type="button" class="btn ghost" id="save-name-btn" data-save-name="{{ r.name }}" data-save-slug="{{ r.slug }}" aria-pressed="false">내 목록에 담기</button>
+      <button type="button" class="btn ghost" id="ics-btn" data-ics-title="유치원인 척 새 편 — {{ r.name }} 다시 보기" data-ics-date="{{ meta.next_week_start }}">다음 새 측정 알림(.ics)</button>
       <a class="btn ghost" href="{{ rel }}refund/index.html">환불 계산기</a>
     </div>
     <p class="status" id="page-status" role="status" aria-live="polite"></p>

@@ -24,9 +24,27 @@
 
   /* ---------- 이름 색인 ---------- */
   var nameIndex = null, namePromise = null;
+  var SIM = "";
+  try { SIM = new URLSearchParams(location.search).get("sim") || ""; } catch (e) {}
   function loadIndex() {
     if (nameIndex) return Promise.resolve(nameIndex);
     if (!namePromise) {
+      if (SIM === "datafail" || SIM === "error") {
+        setStatus("check-status", "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요.");
+        namePromise = Promise.reject(new Error("sim " + SIM));
+        namePromise.catch(function () {});
+        return namePromise;
+      }
+      if (SIM === "slow") {
+        namePromise = new Promise(function (resolve) {
+          setTimeout(function () {
+            fetch(root + "data/names_index.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
+              .then(function (d) { nameIndex = d; resolve(d); })
+              .catch(function () { nameIndex = []; resolve([]); });
+          }, 3200);
+        });
+        return namePromise;
+      }
       namePromise = fetch(root + "data/names_index.json", { cache: "no-cache" })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (d) { nameIndex = d; return d; })
@@ -62,15 +80,16 @@
     var t = String(q || "");
     if (/국제학교|외국인학교|School|Academy/i.test(t)) return "intl";
     if (t.indexOf("놀이학교") !== -1) return "name_nori";
-    if (t.indexOf("유치원") !== -1) return "name_yuchiwon";
+    if (t.indexOf("영어유치원") !== -1) return "name_engyuchi";
+    if (t.indexOf("유치원") !== -1) return "yuchiwon_real";
     if (t.indexOf("학원") !== -1) return "hagwon";
     return "brand";
   }
 
   var VERDICT = {
-    name_yuchiwon: {
+    name_engyuchi: {
       stamp: "유치원이 아닙니다", ok: false,
-      text: "이름에 ‘유치원’이 들어 있지만, 교육부는 “영어유치원은 잘못된 표현입니다. 유치원이 아닙니다! ‘학원’입니다”라고 밝힙니다. 유아교육법 제28조의2는 유치원이 아니면 ‘유치원’ 또는 이와 유사한 명칭을 쓰지 못하게 합니다."
+      text: "이름에 ‘영어유치원’이 들어 있지만, 교육부는 “영어유치원은 잘못된 표현입니다. 유치원이 아닙니다! ‘학원’입니다”라고 밝힙니다. 유아교육법 제28조의2는 유치원이 아니면 ‘유치원’ 또는 이와 유사한 명칭을 쓰지 못하게 합니다."
     },
     name_nori: {
       stamp: "유치원이 아닙니다", ok: false,
@@ -83,6 +102,10 @@
     intl: {
       stamp: "유치원이 아닙니다", ok: false,
       text: "국제학교·외국인학교 이름입니다. 유치원(유아교육법)이 아닙니다 — 입학 자격·학비·과정은 학교에 직접 확인하세요."
+    },
+    yuchiwon_real: {
+      stamp: "유치원 이름 — 확인 필요", ok: null,
+      text: "이름에 ‘유치원’이 들어 있습니다. 실제 유치원(유아교육법)인지 유치원알리미에서 검색해 확인하세요. 영어유치원 질문에서 나온 ‘○○유치원’ 이름이라면 학원으로 등록됐을 수 있습니다."
     },
     brand: {
       stamp: "확인 필요", ok: null,
@@ -155,7 +178,12 @@
         return;
       }
       setStatus("check-status", "찾는 중…");
+      var slowTimer = setTimeout(function () {
+        var st = document.getElementById("check-status");
+        if (st && /찾는 중/.test(st.textContent)) setStatus("check-status", "생각보다 오래 걸리고 있어요 — 이름 목록을 불러오는 중입니다…");
+      }, 1200);
       loadIndex().then(function (list) {
+        clearTimeout(slowTimer);
         var m = matchName(list, q);
         var found = m.exact || (m.partial.length ? m.partial[0] : null);
         if (found) {
@@ -166,19 +194,118 @@
           renderVerdict(q.trim(), null, ruleClass(q));
           setStatus("check-status", "AI가 댄 이름 " + list.length + "개에는 없지만, 이름 규칙으로 판정했습니다.");
         }
+      }).catch(function () {
+        clearTimeout(slowTimer);
+        setStatus("check-status", "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요.");
+        renderVerdict(q.trim(), null, ruleClass(q));
       });
     });
   }
 
-  /* ---------- 상태 시험 (?sim=empty|datafail) ---------- */
-  var sim = "";
-  try { sim = new URLSearchParams(location.search).get("sim") || ""; } catch (e) {}
-  if (sim === "datafail") {
-    setStatus("check-status", "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요.");
-  } else if (sim === "empty" && checkForm) {
+  /* ---------- 상태 시험 (?sim=empty|datafail|slow|error) ---------- */
+  if (SIM === "empty" && checkForm) {
     var simInput = document.getElementById("name-input");
     if (simInput) { simInput.value = "없는이름xyz"; checkForm.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); }
+  } else if (SIM === "datafail" || SIM === "error") {
+    setStatus("check-status", "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요.");
+  } else if (SIM === "slow" && checkForm) {
+    var simInput2 = document.getElementById("name-input");
+    if (simInput2) { simInput2.value = "폴리어학원"; checkForm.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); }
   }
+
+  /* ---------- 내 목록 (localStorage) ---------- */
+  var LIST_KEY = "yuchi.mylist";
+  function readList() {
+    try { return JSON.parse(localStorage.getItem(LIST_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function writeList(arr) {
+    try { localStorage.setItem(LIST_KEY, JSON.stringify(arr.slice(0, 100))); } catch (e) {}
+  }
+  function hasInList(slug) {
+    return readList().some(function (x) { return x.s === slug; });
+  }
+
+  var saveBtn = document.getElementById("save-name-btn");
+  if (saveBtn) {
+    var sName = saveBtn.getAttribute("data-save-name");
+    var sSlug = saveBtn.getAttribute("data-save-slug");
+    function syncSaveBtn() {
+      var on = hasInList(sSlug);
+      saveBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      saveBtn.textContent = on ? "내 목록에 담김" : "내 목록에 담기";
+    }
+    syncSaveBtn();
+    saveBtn.addEventListener("click", function () {
+      var arr = readList();
+      var i = arr.findIndex(function (x) { return x.s === sSlug; });
+      if (i === -1) { arr.push({ n: sName, s: sSlug }); toast("‘" + sName + "’을(를) 내 목록에 담았어요. 첫 화면에 남습니다."); setStatus("page-status", "담았어요. 이 브라우저에만 남고, 첫 화면 ‘내가 담은 이름’에서 다시 볼 수 있습니다.", true); }
+      else { arr.splice(i, 1); toast("내 목록에서 뺐어요."); setStatus("page-status", "내 목록에서 뺐어요."); }
+      writeList(arr);
+      syncSaveBtn();
+    });
+  }
+
+  var mlBody = document.getElementById("mylist-body");
+  if (mlBody) {
+    function renderList() {
+      var arr = readList();
+      mlBody.innerHTML = "";
+      if (!arr.length) {
+        var pr = el("p", "fine", "아직 담은 이름이 없어요 — 이름 페이지에서 [내 목록에 담기]를 누르면 여기에 쌓입니다.");
+        mlBody.appendChild(pr);
+        return;
+      }
+      var cnt = el("p", "fine", "이 브라우저에 담긴 이름 " + arr.length + "개 · 이 브라우저에만 남습니다.");
+      mlBody.appendChild(cnt);
+      var ul = el("ul", "name-grid");
+      arr.forEach(function (x) {
+        var li = el("li");
+        var a = el("a");
+        a.href = root + "n/" + encodeURIComponent(x.s) + "/index.html";
+        a.appendChild(el("span", "nm", x.n));
+        a.appendChild(el("span", "mt", "다시 보기 →"));
+        li.appendChild(a); ul.appendChild(li);
+      });
+      mlBody.appendChild(ul);
+      var clearBtn = el("button", "btn ghost", "내 목록 비우기");
+      clearBtn.type = "button";
+      clearBtn.addEventListener("click", function () { writeList([]); renderList(); toast("내 목록을 비웠어요."); });
+      mlBody.appendChild(el("p")).appendChild(clearBtn);
+    }
+    renderList();
+  }
+
+  /* ---------- .ics — 다음 새 측정 알림 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("#ics-btn, #ics-home"), function (btn) {
+    btn.addEventListener("click", function () {
+      try {
+        var d = (btn.getAttribute("data-ics-date") || "").replace(/-/g, "");
+        var title = btn.getAttribute("data-ics-title") || "유치원인 척 새 편 보기";
+        var lines = [
+          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//yuchiwon-cheok//KO", "CALSCALE:GREGORIAN",
+          "BEGIN:VEVENT",
+          "UID:" + Date.now() + "@yuchiwon-cheok",
+          "DTSTAMP:" + d + "T000000Z",
+          "DTSTART;TZID=Asia/Seoul:" + d + "T100000",
+          "DTEND;TZID=Asia/Seoul:" + d + "T103000",
+          "SUMMARY:" + title.replace(/[,;]/g, " "),
+          "DESCRIPTION:GenRank.com 새 측정 주 — 유치원인 척에서 다시 보기 " + location.origin + root,
+          "URL:" + location.href,
+          "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:유치원인 척 새 편", "END:VALARM",
+          "END:VEVENT", "END:VCALENDAR"
+        ];
+        var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "yuchiwon-next-edition.ics";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        toast("캘린더 파일(.ics)을 내려받았어요 — 다음 새 측정일에 알려 드려요.");
+      } catch (e) {
+        toast("캘린더 파일을 만들지 못했어요.");
+      }
+    });
+  });
 
   /* ---------- 환불 계산기 ---------- */
   function factor(pct) {

@@ -35,6 +35,13 @@
     질문 원문 {% for q in questions if q.group == 'eng' %}<a href="{{ genrank_q(q.slug) }}" target="_blank" rel="noopener">“{{ q.text }}”</a>{% if not loop.last %} · {% endif %}{% endfor %} · <a href="{{ genrank_c(category.key) }}" target="_blank" rel="noopener">어린이집 및 유치원 카테고리</a></p>
 </section>
 
+<section class="wrap mylist" id="mylist" aria-labelledby="mylist-title">
+  <h2 id="mylist-title">내가 담은 이름</h2>
+  <p class="section-lead">이름 페이지에서 <b>[내 목록에 담기]</b>를 누르면 이 브라우저에만 남습니다. 다음 새 측정({{ meta.next_week_start }})에 AI가 부른 횟수가 바뀌었는지 다시 보러 오세요.</p>
+  <div id="mylist-body"><p class="fine" id="mylist-empty">아직 담은 이름이 없어요 — 이름 페이지에서 [내 목록에 담기]를 누르면 여기에 쌓입니다.</p></div>
+  <p><button type="button" class="btn ghost" id="ics-home" data-ics-title="유치원인 척 새 편 — 내가 담은 이름 다시 보기" data-ics-date="{{ meta.next_week_start }}">다음 새 측정 알림(.ics)</button> <span class="fine">— {{ meta.next_week_start }} 10:00, 이 브라우저에만 저장</span></p>
+</section>
+
 <section class="wrap" aria-label="이번 호 숫자">
   <div class="stat-row">
     <div><span class="stat-num">{{ f.n_questions }}</span><span class="stat-label">질문 (어린이집 및 유치원)</span></div>
@@ -54,7 +61,7 @@
       <p class="ba-sum">이름에 <b>‘유치원’ {{ f.eng_yuchiwon }}곳</b> · ‘어학원·학원’ {{ f.eng_hagwon }}곳 · 브랜드 {{ f.eng_brand }}곳. ‘영어유치원’이라는 말이 이름에 든 곳 {{ f.eng_word_count }}곳.</p>
       <ol class="top3">
         {% for r in f.eng_top_recs[:4] %}
-        <li><span class="rk">{{ loop.index }}</span><span class="nm"><a href="{{ rel }}n/{{ r.slug }}/index.html">{{ r.name }}</a>{% if r.class == 'name_yuchiwon' %}<span class="tag tag-ask">{{ r.eng_word and '영어유치원' or '유치원' }}</span>{% elif r.class == 'hagwon' %}<span class="tag tag-zero">학원</span>{% endif %}</span><span class="mt">{{ r.mentions }}번 · <a href="{{ genrank_e(r.eslug) }}" target="_blank" rel="noopener">GenRank</a></span></li>
+        <li><span class="rk">{{ loop.index }}</span><span class="nm"><a href="{{ rel }}n/{{ r.slug }}/index.html">{{ r.name }}</a>{% if r.class == 'name_engyuchi' %}<span class="tag tag-ask">영어유치원</span>{% elif r.class == 'name_nori' %}<span class="tag tag-ask">놀이학교</span>{% elif r.class == 'hagwon' %}<span class="tag tag-zero">학원</span>{% endif %}</span><span class="mt">{{ r.mentions }}번 · <a href="{{ genrank_e(r.eslug) }}" target="_blank" rel="noopener">GenRank</a></span></li>
         {% endfor %}
       </ol>
       <p class="fine">질문 <a href="{{ rel }}q/{{ f.eng_qs[0] }}/index.html">{{ f.eng_qtext[0] }}</a> · <a href="{{ genrank_q(f.eng_qs[0]) }}" target="_blank" rel="noopener">GenRank.com 원문</a></p>
@@ -78,10 +85,10 @@
   <ol class="findings">
     <li><span class="fnum">01</span><div class="fbody">
       <h3>‘영어유치원’을 물으니 ‘유치원’을 단 이름이 {{ f.eng_yuchiwon }}곳 나왔다</h3>
-      <p>영어유치원 질문 {{ f.eng_q }}개(“{{ f.eng_qtext[0] }}”, “{{ f.eng_qtext[1] }}”)에서 AI 6곳이 댄 이름은 <b>{{ f.eng_names }}곳</b>(엔티티 {{ f.eng_entities }}개). 그중 이름에 ‘유치원’이 들어간 곳 <b>{{ f.eng_yuchiwon }}곳</b> — 이 가운데 <b>{{ f.eng_word_count }}곳</b>은 이름 자체가 ‘○○ 영어유치원’입니다. 교육부는 “영어유치원은 잘못된 표현, 유치원이 아닙니다! 학원입니다”라고 밝힙니다. <a href="{{ genrank_q(f.eng_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>
+      <p>영어유치원 질문 {{ f.eng_q }}개(“{{ f.eng_qtext[0] }}”, “{{ f.eng_qtext[1] }}”)에서 AI 6곳이 댄 이름은 <b>{{ f.eng_names }}곳</b>(엔티티 {{ f.eng_entities }}개). 그중 이름에 ‘유치원’이 들어간 곳 <b>{{ f.eng_yuchiwon }}곳</b> — 이 가운데 <b>{{ f.eng_word_count }}곳</b>은 이름 자체가 ‘○○ 영어유치원’입니다. 이름을 댄 응답 {{ f.first_stats.eng.answered }}개 중 <b>1순위에 ‘유치원’ 이름은 0곳</b>(ECC·폴리어학원·서강 SLP…). 교육부는 “영어유치원은 잘못된 표현, 유치원이 아닙니다! 학원입니다”라고 밝힙니다. <a href="{{ genrank_q(f.eng_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>
     <li><span class="fnum">02</span><div class="fbody">
       <h3>‘놀이학교’를 물으니 ‘놀이학교’ 이름이 {{ f.nori_nori }}곳</h3>
-      <p>놀이학교 질문 {{ f.nori_q }}개에서 이름 <b>{{ f.nori_names }}곳</b>(엔티티 {{ f.nori_entities }}개). 이름에 ‘놀이학교’가 들어간 곳 {{ f.nori_nori }}곳(하바 놀이학교, 숲마루놀이학교 등). 교육부는 “○○영어유치원 또는 ○○놀이학교 등 유치원 또는 이와 유사한 명칭을 사용하는 것은 위법”이라고 밝혔습니다. <a href="{{ genrank_q(f.nori_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>
+      <p>놀이학교 질문 {{ f.nori_q }}개에서 이름 <b>{{ f.nori_names }}곳</b>(엔티티 {{ f.nori_entities }}개). 이름에 ‘놀이학교’가 들어간 곳 {{ f.nori_nori }}곳(하바 놀이학교, 숲마루놀이학교 등) · 이름을 댄 응답 {{ f.first_stats.nori.answered }}개 중 1순위 ‘놀이학교’ 이름은 0곳. 교육부는 “○○영어유치원 또는 ○○놀이학교 등 유치원 또는 이와 유사한 명칭을 사용하는 것은 위법”이라고 밝혔습니다. <a href="{{ genrank_q(f.nori_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>
     <li><span class="fnum">03</span><div class="fbody">
       <h3>‘국제학교 유치부’를 물으면 ‘유치원’이 0곳 — 전부 학교 이름</h3>
       <p>“{{ f.intl_qtext[0] }}” 질문에서 AI 6곳이 댄 이름 <b>{{ f.intl_names }}곳</b>은 전부 국제학교·외국인학교(Seoul Foreign School, 송도 채드윅 국제학교, NLCS Jeju…). ‘유치원’ 이름은 0곳입니다. <a href="{{ genrank_q(f.intl_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>

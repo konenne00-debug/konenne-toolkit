@@ -113,6 +113,36 @@ def main() -> int:
         pg.locator(".copy-btn, [data-copy]").first.click()
         pg.wait_for_timeout(300)
         print("copy status:", pg.locator("#page-status").inner_text()[:60])
+        # 내 목록에 담기
+        pg.locator("#save-name-btn").click()
+        pg.wait_for_timeout(200)
+        print("save btn:", pg.locator("#save-name-btn").inner_text(), "| pressed:", pg.locator("#save-name-btn").get_attribute("aria-pressed"))
+        if pg.locator("#save-name-btn").get_attribute("aria-pressed") != "true":
+            failures.append("save name toggle failed")
+        # ics from name page
+        try:
+            with pg.expect_download(timeout=5000) as dl:
+                pg.locator("#ics-btn").click()
+            print("ics download:", dl.value.suggested_filename)
+        except Exception as e:
+            failures.append(f"ics download failed: {e}")
+        # home mylist shows saved name
+        pg.goto(BASE + "/index.html", wait_until="networkidle")
+        pg.wait_for_timeout(250)
+        ml = pg.locator("#mylist-body").inner_text()
+        print("mylist on home:", ml.replace("\n", " | ")[:90])
+        if "RISE 영어유치원" not in ml:
+            failures.append("mylist not rendered on home")
+        pg.locator("#mylist").scroll_into_view_if_needed(); pg.wait_for_timeout(150)
+        pg.screenshot(path=os.path.join(SHOT_DIR, "desktop-mylist.png"))
+        try:
+            with pg.expect_download(timeout=5000) as dl:
+                pg.locator("#ics-home").click()
+            print("ics home download:", dl.value.suggested_filename)
+        except Exception as e:
+            failures.append(f"ics-home download failed: {e}")
+        pg.goto(BASE + "/n/" + ex_name["s"] + "/index.html", wait_until="networkidle")
+        pg.wait_for_timeout(200)
         # share card etc not in v8
 
         # names list + filter
@@ -171,6 +201,18 @@ def main() -> int:
         pg.locator("#refund-form").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
         pg.screenshot(path=os.path.join(SHOT_DIR, "desktop-refund.png"))
 
+        # sim=slow: 1.2s 뒤 느린 응답 안내
+        pg.goto(BASE + "/index.html?sim=slow", wait_until="domcontentloaded")
+        pg.wait_for_timeout(1600)
+        st_slow = pg.locator("#check-status").inner_text()
+        print("sim=slow status:", st_slow[:50])
+        if "오래 걸리고" not in st_slow:
+            failures.append(f"sim=slow message missing: {st_slow}")
+        pg.wait_for_timeout(2600)
+        v_slow = pg.locator("#check-result").inner_text()
+        print("sim=slow result:", v_slow.replace("\n", " | ")[:70])
+        if "폴리어학원" not in v_slow:
+            failures.append("sim=slow did not resolve")
         # sim states
         pg.goto(BASE + "/index.html?sim=datafail", wait_until="networkidle")
         pg.wait_for_timeout(200)

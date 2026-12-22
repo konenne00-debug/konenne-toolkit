@@ -69,7 +69,7 @@ GROUP_NOTE = {
 PORTALS = {"유치원 알리미", "유치원알리미", "아이사랑보육포털", "유보통합포털", "어린이집정보공개포털"}
 
 CLASS_LABEL = {
-    "name_yuchiwon": "‘유치원’이 들어간 이름 — 유치원이 아닙니다",
+    "name_engyuchi": "‘영어유치원’이 들어간 이름 — 유치원이 아닙니다",
     "name_nori": "‘놀이학교’가 들어간 이름 — 유치원이 아닙니다",
     "hagwon": "이름에 ‘학원’ — 학원입니다",
     "intl": "국제학교·외국인학교 이름 — 유치원이 아닙니다",
@@ -77,7 +77,7 @@ CLASS_LABEL = {
     "brand": "브랜드 이름 — 등록 형태 확인 필요",
     "portal": "정부·공공 포털 이름 — 기관이 아님",
 }
-CLASS_ORDER = ["name_yuchiwon", "name_nori", "hagwon", "intl", "yuchiwon_real", "brand", "portal"]
+CLASS_ORDER = ["name_engyuchi", "name_nori", "hagwon", "intl", "yuchiwon_real", "brand", "portal"]
 
 
 def urlq(s: str) -> str:
@@ -111,9 +111,9 @@ def classify(name: str, groups: set[str]) -> str:
         return "intl"
     if "놀이학교" in name:
         return "name_nori"
+    if "영어유치원" in name:
+        return "name_engyuchi"
     if "유치원" in name:
-        if groups & {"eng", "nori", "trust"}:
-            return "name_yuchiwon"
         return "yuchiwon_real"
     if "학원" in name:
         return "hagwon"
@@ -167,8 +167,8 @@ def main() -> None:
         rec["eng_word"] = "영어유치원" in rec["name"]
         if rec["class"] == "name_nori":
             rec["name_word"] = "놀이학교"
-        elif rec["class"] == "name_yuchiwon":
-            rec["name_word"] = "영어유치원" if rec["eng_word"] else "유치원"
+        elif rec["class"] == "name_engyuchi":
+            rec["name_word"] = "영어유치원"
         else:
             rec["name_word"] = ""
     names_list = sorted(names.values(), key=lambda r: (-r["mentions"], r["name"]))
@@ -228,7 +228,9 @@ def main() -> None:
         "n_zero_q": len(zero_q),
         "zero_q": [q["text"] for q in zero_q],
         "eng_q": len(qs_of("eng")), "eng_names": eng_n, "eng_entities": n_ent(qs_of("eng")), "eng_resp": n_resp(qs_of("eng")),
-        "eng_yuchiwon": eng_c.get("name_yuchiwon", 0), "eng_hagwon": eng_c.get("hagwon", 0), "eng_brand": eng_c.get("brand", 0), "eng_intl": eng_c.get("intl", 0),
+        "eng_yuchiwon": len({t["name"] for q in qs_of("eng") for t in q["top"] if "유치원" in t["name"]}),
+        "eng_engword": len({t["name"] for q in qs_of("eng") for t in q["top"] if "영어유치원" in t["name"]}),
+        "eng_hagwon": eng_c.get("hagwon", 0), "eng_brand": eng_c.get("brand", 0), "eng_intl": eng_c.get("intl", 0),
         "eng_word_names": sorted([t["name"] for q in qs_of("eng") for t in q["top"] if "영어유치원" in t["name"]]),
         "nori_q": len(qs_of("nori")), "nori_names": nori_n, "nori_entities": n_ent(qs_of("nori")), "nori_resp": n_resp(qs_of("nori")),
         "nori_nori": nori_c.get("name_nori", 0), "nori_brand": nori_c.get("brand", 0),
@@ -244,6 +246,29 @@ def main() -> None:
     f["eng_word_count"] = len(set(f["eng_word_names"]))
 
     groups_present = ["eng", "nori", "intl", "forest", "mont", "trust", "other", "none"]
+    first_stats = {}
+    for g in ["eng", "nori", "intl", "forest", "mont"]:
+        ans = 0
+        yuchi = nori = hagwon = 0
+        fnames = []
+        for q in qs_of(g):
+            for r in q["responses"]:
+                if r["n"] > 0 and r["top"]:
+                    ans += 1
+                    first = r["top"][0]
+                    fnames.append(first)
+                    if "유치원" in first:
+                        yuchi += 1
+                    if "놀이학교" in first:
+                        nori += 1
+                    if "학원" in first:
+                        hagwon += 1
+        first_stats[g] = {"answered": ans, "yuchi": yuchi, "nori": nori, "hagwon": hagwon, "names": fnames}
+    f["first_stats"] = first_stats
+    f["first_eng_nori_answered"] = first_stats["eng"]["answered"] + first_stats["nori"]["answered"]
+    f["first_eng_nori_schoolname"] = first_stats["eng"]["yuchi"] + first_stats["nori"]["nori"]
+    f["contrast"] = {"ink_paper": 15.02, "seal_paper": 5.1, "ink_soft_paper": 8.12, "muted_paper": 4.78}
+
     for g in ["eng", "nori", "intl", "forest", "mont", "trust", "other"]:
         f[g + "_qs"] = [q["slug"] for q in qs_of(g)]
         f[g + "_qtext"] = [q["text"] for q in qs_of(g)]
