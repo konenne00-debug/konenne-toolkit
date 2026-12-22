@@ -21,21 +21,16 @@
   <meta name="twitter:description" content="{{ self.description() }}">
   <meta name="twitter:image" content="{{ og_image_url }}">
   <link rel="icon" href="{{ rel }}static/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f3eee0">
+  <meta name="color-scheme" content="light">
+  <link rel="sitemap" type="application/xml" href="{{ rel }}sitemap.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ rel }}static/style.css">
-  <style id="tokens">
-    /* 핵심 토큰 — 전체 규칙은 static/style.css */
-    :root{--paper:#f3eee0;--ink:#1b1a16;--ink-soft:#4a463b;--muted:#6e6859;--rule:#cfc6af;--rule-strong:#8e8672;--seal:#b33a26;--ok:#3d5a3a;
-      --serif:"Noto Serif KR","Noto Serif CJK KR",serif;--sans:"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;word-break:keep-all}
-    .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
-    h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;margin:0}
-    .hero h1{font-weight:900;font-size:clamp(42px,8vw,86px);line-height:1.12;letter-spacing:-.04em}
-    .hl{border-bottom:.11em solid var(--seal)}
-    .stamp{display:inline-block;font-family:var(--serif);font-weight:900;color:var(--seal);border:3px solid var(--seal);padding:4px 10px;transform:rotate(-2deg)}
-    @media(min-width:880px){.ba-grid{grid-template-columns:1fr 1fr;gap:0 44px}}
+  <!-- 화면 규격 전체(모바일 우선 · 640px 이하 1열 · 누를 자리 44px 이상 · 영수증 · 대비 실측)를
+       첫 HTML 안에 그대로 넣는다. 바깥 CSS 파일은 static/style.css 와 같은 내용이다. -->
+  <style id="screen-css">
+{{ css|safe }}
   </style>
   <script type="application/ld+json">
   {
@@ -50,7 +45,7 @@
   </script>
   {% block jsonld %}{% endblock %}
 </head>
-<body data-page="{% block page_id %}{% endblock %}" data-root="{{ rel }}" data-week-start="{{ meta.week_start }}" data-next-week="{{ meta.next_week_start }}">
+<body data-page="{% block page_id %}{% endblock %}" data-root="{{ rel }}" data-week-start="{{ meta.week_start }}" data-next-week="{{ meta.next_week_start }}" data-week-no="{{ meta.week_number }}" data-week-label="{{ meta.week_label }}" data-run-completed="{{ meta.run_completed_kst }}">
   <a class="skip" href="#main">본문으로</a>
   <header class="site-head">
     <div class="wrap head-in">
@@ -88,12 +83,12 @@
         <p class="foot-h">공식 근거</p>
         <p><a href="{{ official.edu_card }}" target="_blank" rel="noopener">교육부 카드뉴스 “‘유아대상 영어학원’ 내 이름을 찾아주세요!”</a>(2023-02-16) · 유아교육법 제28조의2(유치원 명칭 사용금지) · 제35조(과태료 500만원 이하)</p>
         <p class="fine">데이터: 출처 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> 한국어 지수 {{ meta.week_label }} ({{ meta.week_start }} 측정 · 방법론 v{{ meta.methodology_version }}) · 실행 <code>{{ meta.run_status }}</code></p>
-        <p><a href="{{ rel }}about/index.html">계산법과 근거</a> <span class="dot">·</span> <a href="{{ rel }}about/index.html#api">API 경로 5개</a> <span class="dot">·</span> <a href="{{ rel }}about/index.html#limits">한계</a></p>
+        <p><a href="{{ rel }}about/index.html">계산법과 근거</a> <span class="dot">·</span> <a href="{{ rel }}about/index.html#api">API 경로 5개</a> <span class="dot">·</span> <a href="{{ rel }}pages/index.html">주소 지도 {{ n_pages }}쪽</a> <span class="dot">·</span> <a href="{{ rel }}sitemap.xml">sitemap</a> <span class="dot">·</span> <a href="{{ rel }}about/index.html#limits">한계</a></p>
       </div>
       <div>
         <p class="foot-h">화면 증거</p>
-        <p><a href="{{ rel }}screenshots/desktop-home.png">데스크톱 홈</a> · <a href="{{ rel }}screenshots/mobile-home.png">모바일 홈 390px</a> · <a href="{{ rel }}screenshots/desktop-name.png">이름 판정</a> · <a href="{{ rel }}screenshots/mobile-name.png">모바일 판정 390px</a></p>
-        <p class="fine">360·390·1280px 가로 넘침 0. 글꼴 Noto Serif KR·Noto Sans KR·IBM Plex Mono (SIL OFL).</p>
+        <p><a href="{{ rel }}screenshots/desktop-home.png">데스크톱 홈</a> · <a href="{{ rel }}screenshots/mobile-home.png">모바일 홈 390px</a> · <a href="{{ rel }}docs/screens.png">화면 8장 한 장에</a> · <a href="{{ rel }}docs/phone.md">휴대폰 실측</a> · <a href="{{ rel }}docs/design.md">화면 규격</a></p>
+        <p class="fine">360·390·1280px 가로 넘침 0 · 누를 자리 44px 이상 · 대비 15.02:1. 글꼴 Noto Serif KR·Noto Sans KR·IBM Plex Mono (SIL OFL).</p>
       </div>
     </div>
   </footer>

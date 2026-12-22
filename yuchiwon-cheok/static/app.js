@@ -1,10 +1,14 @@
-/* 유치원인 척 — 이름 확인 · 환불 계산기 · 복사/공유 · 이름 거르기.
+/* 유치원인 척 v8.2 — 영유 판정 영수증 · 환불 위험액 · 내 목록(주 비교) · 복사/공유 · 이름 거르기.
    모든 처리는 이 브라우저 안에서만. 서버 전송·쿠키·저장 없음. */
 (function () {
   "use strict";
 
   var body = document.body;
   var root = body.getAttribute("data-root") || "./";
+  var WEEK_START = body.getAttribute("data-week-start") || "";
+  var NEXT_WEEK = body.getAttribute("data-next-week") || "";
+  var WEEK_LABEL = body.getAttribute("data-week-label") || "";
+  var WEEK_NO = body.getAttribute("data-week-no") || "";
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
 
@@ -21,15 +25,29 @@
     el.textContent = msg || "";
     el.classList.toggle("ok", !!ok);
   }
+  function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
 
-  /* ---------- 이름 색인 ---------- */
+  /* ---------- 이름 색인 · 오류/느린 응답 상태 ---------- */
   var nameIndex = null, namePromise = null;
   var SIM = "";
   try { SIM = new URLSearchParams(location.search).get("sim") || ""; } catch (e) {}
-  function loadIndex() {
-    if (nameIndex) return Promise.resolve(nameIndex);
-    if (!namePromise) {
+
+  function showLoadError(on) {
+    var box = document.getElementById("load-error");
+    if (box) box.hidden = !on;
+  }
+
+  function loadIndex(force) {
+    if (nameIndex && !force) return Promise.resolve(nameIndex);
+    if (!namePromise || force) {
       if (SIM === "datafail" || SIM === "error") {
+        showLoadError(true);
         setStatus("check-status", "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요.");
         namePromise = Promise.reject(new Error("sim " + SIM));
         namePromise.catch(function () {});
@@ -45,13 +63,15 @@
         });
         return namePromise;
       }
+      // 느린 응답 안내: 목록 요청이 1.2초를 넘기면 상태 줄에 알린다
       namePromise = fetch(root + "data/names_index.json", { cache: "no-cache" })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (d) { nameIndex = d; return d; })
+        .then(function (d) { nameIndex = d; showLoadError(false); return d; })
         .catch(function () {
           var dl = document.getElementById("name-list");
           var arr = [];
-          if (dl) Array.prototype.forEach.call(dl.options, function (o) { arr.push({ n: o.value, s: "", c: "", m: 0, q: [] }); });
+          if (dl) Array.prototype.forEach.call(dl.options, function (o) { arr.push({ n: o.value, s: "", c: "", m: 0, q: [], a: null }); });
+          showLoadError(true);
           if (!arr.length) setStatus("check-status", "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요.");
           nameIndex = arr;
           return arr;
@@ -59,6 +79,20 @@
     }
     return namePromise;
   }
+
+  var retryBtn = document.getElementById("retry-load");
+  if (retryBtn) {
+    retryBtn.addEventListener("click", function () {
+      SIM = "";
+      namePromise = null;
+      showLoadError(false);
+      setStatus("check-status", "다시 불러오는 중…");
+      loadIndex(true).then(function (list) {
+        if (list && list.length) { setStatus("check-status", "이름 목록을 다시 불러왔어요. 이름을 넣어 확인해 보세요.", true); toast("이름 목록을 다시 불러왔어요."); }
+      });
+    });
+  }
+  if (SIM === "datafail" || SIM === "error") showLoadError(true);
 
   function norm(s) { return String(s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
 
@@ -113,58 +147,147 @@
     }
   };
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
+  var TUITION_DEFAULT = 1545000; // 교육부 2024 유아 사교육비 시험조사 — 영어학원 월평균 154만 5천원
+
+  function shortName(n, a) {
+    var parts = [];
+    if (a.yc) parts.push("‘아이들이 다니기 좋은 영어학원은?’ " + a.yc[0] + "번");
+    if (a.hr) parts.push("‘가장 좋은 영어학원은?’ " + a.hr[0] + "번");
+    if (a.sc) parts.push("‘중학생 내신 영어학원’ " + a.sc[0] + "번");
+    return parts.join(" · ");
+  }
+
+  function moneyLine(monthly) {
+    var y = monthly * 12;
+    return "1년 " + won(y) + " — 1/3 경과 전 " + won(y * 2 / 3) + " · 1/3~1/2 " + won(y / 2) + " · 1/2(6개월) 지나면 0원 돌려받음";
+  }
+
+  function receiptText(name, v, found, monthly) {
+    var lines = [];
+    lines.push("영유 판정 영수증 — 제" + WEEK_NO + "호 · " + WEEK_START + " 측정 · 출처 GenRank.com");
+    lines.push(name + " → " + v.stamp);
+    if (found) {
+      lines.push("AI 6곳이 최근 4주 " + found.m + "번 부름 · 질문 " + (found.q || []).length + "개");
+      if (found.a) lines.push("‘영어학원’ 질문에도 나옴: " + shortName(name, found.a));
+      else lines.push("‘영어학원’ 질문 3개에는 안 나옴");
+    } else {
+      lines.push("AI가 댄 이름 350곳에는 없음 · 이름 규칙으로 판정");
+    }
+    lines.push("환불 위험(학원법 별표 4): " + moneyLine(monthly));
+    lines.push("유치원인 척 https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/");
+    return lines.join("\n");
   }
 
   function renderVerdict(inputName, found, cls) {
-    var panel = document.getElementById("check-result");
-    if (!panel) return;
+    var slot = document.getElementById("check-result");
+    if (!slot) return;
     var v = VERDICT[cls] || VERDICT.brand;
-    panel.hidden = false;
-    panel.innerHTML = "";
-    panel.classList.toggle("is-ok", v.ok === true);
-    panel.classList.toggle("is-muted", v.ok === null);
+    var name = found ? found.n : String(inputName).trim();
+    slot.hidden = false;
+    slot.innerHTML = "";
 
-    var top = el("div", "vp-top");
-    top.appendChild(el("span", "stamp" + (v.ok === true ? " stamp-ok" : (v.ok === null ? " stamp-muted" : "")), v.stamp));
-    top.appendChild(el("span", "vp-name", inputName));
-    panel.appendChild(top);
-    panel.appendChild(el("p", "vp-text", v.text));
+    var rec = el("article", "receipt" + (v.ok === true ? " is-ok" : (v.ok === null ? " is-muted" : "")));
+    var head = el("header", "rc-head");
+    head.appendChild(el("span", "rc-title", "영유 판정 영수증"));
+    head.appendChild(el("span", "rc-no", "제" + WEEK_NO + "호 · " + WEEK_START + " 측정 · 출처 GenRank.com"));
+    rec.appendChild(head);
+    rec.appendChild(el("p", "rc-name", name));
 
+    var vd = el("p", "rc-verdict");
+    vd.appendChild(el("span", "stamp rc-stamp" + (v.ok === true ? " stamp-ok" : (v.ok === null ? " stamp-muted" : "")), v.stamp));
+    vd.appendChild(el("span", "rc-reason", v.text));
+    rec.appendChild(vd);
+
+    var rows = el("dl", "rc-rows");
+    function addRow(dtText, dd) {
+      var d = el("div");
+      d.appendChild(el("dt", null, dtText));
+      var cell = el("dd");
+      if (dd instanceof Node) cell.appendChild(dd); else cell.textContent = dd;
+      d.appendChild(cell);
+      rows.appendChild(d);
+    }
     if (found) {
+      addRow("AI 6곳이 부른 횟수 (최근 4주)", found.m + "번");
       var qs = found.q || [];
-      var first = qs[0];
-      var meta = "AI 6곳이 이 이름을 " + found.m + "번 불렀습니다";
-      if (first) meta += " — “" + first.t + "”에서 " + first.m + "번 · 6곳 중 " + first.d + "곳";
-      panel.appendChild(el("p", "vp-meta", meta));
+      var topM = 0;
+      for (var i = 0; i < qs.length; i++) topM = Math.max(topM, qs[i].m || 0);
+      addRow("나온 질문 · 한 질문에서 부른 AI", qs.length + "개 질문 · 최대 " + Math.min(6, Math.max(0, topModels(qs))) + "/6곳");
+      if (qs.length) {
+        var qlink = el("a", null, "“" + qs[0].t + "” " + qs[0].m + "번");
+        qlink.href = root + "q/" + encodeURIComponent(qs[0].s) + "/index.html";
+        addRow("가장 많이 부른 질문", qlink);
+      }
+      if (found.a) {
+        var al = el("span", null, "나옴 — " + shortName(found.n, found.a));
+        addRow("‘영어학원’ 질문 3개에도 나왔나", al);
+      } else {
+        addRow("‘영어학원’ 질문 3개에도 나왔나", "안 나옴");
+      }
     } else {
-      panel.appendChild(el("p", "vp-meta", "AI가 댄 이름 목록에서는 찾지 못했어요. 이름 문자열 규칙으로 판정했습니다."));
+      addRow("AI가 댄 이름 350곳에서", "찾지 못함 — 이름 규칙으로 판정");
     }
+    addRow("법적 근거", "유아교육법 제28조의2 · 교육부 카드뉴스(2023-02-16)");
 
-    var links = el("p", "vp-links");
+    var money = el("div", "rc-money");
+    var lab = el("label", null, "월 원비 ");
+    var inp = el("input");
+    inp.type = "number"; inp.min = "0"; inp.step = "10000"; inp.id = "rc-tuition"; inp.value = String(TUITION_DEFAULT);
+    inp.setAttribute("inputmode", "numeric");
+    inp.setAttribute("aria-label", "월 원비 (원)");
+    lab.appendChild(inp);
+    lab.appendChild(document.createTextNode(" 원"));
+    money.appendChild(lab);
+    var mline = el("p", null, moneyLine(TUITION_DEFAULT));
+    mline.id = "rc-money-line";
+    money.appendChild(mline);
+    inp.addEventListener("input", function () {
+      var val = Number(inp.value);
+      if (!(val > 0)) { mline.textContent = "월 원비를 숫자로 넣어 주세요."; return; }
+      mline.textContent = moneyLine(val);
+    });
+    rec.appendChild(rows);
+    rec.appendChild(money);
+
+    var bar = el("div", "rc-bar"); bar.setAttribute("aria-hidden", "true"); rec.appendChild(bar);
+    rec.appendChild(el("p", "rc-foot", "출처: GenRank.com " + WEEK_LABEL + " · 이름 문자열 분류이며 개별 기관 등록 조회가 아닙니다. 원비 기준: 교육부 2024 유아 사교육비 시험조사 월 154만 5천원."));
+
+    var acts = el("div", "rc-actions");
+    var bCopy = el("button", "btn ghost", "영수증 복사"); bCopy.type = "button";
+    bCopy.addEventListener("click", function () {
+      var val = Number(inp.value) || TUITION_DEFAULT;
+      copyText(receiptText(name, v, found, val)).then(function () {
+        toast("영유 판정 영수증을 복사했어요.");
+        setStatus("check-status", "복사했어요 — 영유 판정 영수증(판정·횟수·환불 위험액).", true);
+      }).catch(function () { toast("복사가 안 되면 길게 눌러 선택하세요.", 3500); });
+    });
+    acts.appendChild(bCopy);
+    var bShare = el("button", "btn ghost share-btn", "공유"); bShare.type = "button";
+    bShare.setAttribute("data-share-title", name + " — " + v.stamp);
+    bShare.setAttribute("data-share-text", name + ": " + v.stamp + (found ? " · AI 6곳이 " + found.m + "번 부름" : ""));
+    acts.appendChild(bShare);
+    var bPrint = el("button", "btn ghost", "영수증 인쇄"); bPrint.type = "button";
+    bPrint.addEventListener("click", function () { window.print(); });
+    acts.appendChild(bPrint);
     if (found && found.s) {
-      var a1 = el("a", null, "이 이름 자세히 보기 →");
+      var a1 = el("a", "btn ghost", "이 이름 자세히 →");
       a1.href = root + "n/" + encodeURIComponent(found.s) + "/index.html";
-      links.appendChild(a1);
+      acts.appendChild(a1);
     }
-    var l2 = el("a", null, "유치원알리미에서 검색");
-    l2.href = "https://e-childschoolinfo.moe.go.kr/"; l2.target = "_blank"; l2.rel = "noopener";
-    links.appendChild(l2);
-    var l3 = el("a", null, "학원민원서비스");
-    l3.href = "https://hakwon.sen.go.kr/"; l3.target = "_blank"; l3.rel = "noopener";
-    links.appendChild(l3);
-    var l4 = el("a", null, "환불 계산기");
-    l4.href = root + "refund/index.html";
-    links.appendChild(l4);
-    var l5 = el("a", null, "교육부 안내");
-    l5.href = "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=93954&lev=0&m=020501&opType=N&page=81&s=moe"; l5.target = "_blank"; l5.rel = "noopener";
-    links.appendChild(l5);
-    panel.appendChild(links);
-    void l2; void l3; void l4;
+    var a2 = el("a", "btn ghost", "환불 계산기");
+    a2.href = root + "refund/index.html";
+    acts.appendChild(a2);
+    rec.appendChild(acts);
+
+    slot.appendChild(rec);
+    wireShare(bShare);
+    void rows;
+  }
+
+  function topModels(qs) {
+    var mx = 0;
+    for (var i = 0; i < qs.length; i++) mx = Math.max(mx, qs[i].d || 0);
+    return mx;
   }
 
   var checkForm = document.getElementById("check-form");
@@ -189,13 +312,14 @@
         if (found) {
           var cls = found.c || ruleClass(found.n);
           renderVerdict(found.n, found, cls);
-          setStatus("check-status", "AI가 댄 이름에서 찾았습니다.", true);
+          setStatus("check-status", "AI가 댄 이름에서 찾았습니다 — 아래 영수증을 확인하세요.", true);
         } else {
           renderVerdict(q.trim(), null, ruleClass(q));
           setStatus("check-status", "AI가 댄 이름 " + list.length + "개에는 없지만, 이름 규칙으로 판정했습니다.");
         }
       }).catch(function () {
         clearTimeout(slowTimer);
+        showLoadError(true);
         setStatus("check-status", "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요.");
         renderVerdict(q.trim(), null, ruleClass(q));
       });
@@ -213,7 +337,18 @@
     if (simInput2) { simInput2.value = "폴리어학원"; checkForm.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); }
   }
 
-  /* ---------- 내 목록 (localStorage) ---------- */
+  /* ---------- 다음 새 측정 D-day ---------- */
+  function updateDday() {
+    var d = document.getElementById("dday");
+    if (!d || !NEXT_WEEK) return;
+    var target = new Date(NEXT_WEEK + "T00:00:00+09:00").getTime();
+    var days = Math.ceil((target - Date.now()) / 86400000);
+    if (days > 0) d.textContent = "다음 새 측정 D-" + days + " · " + NEXT_WEEK + " 00:00 KST";
+    else d.textContent = "새 측정 주 — 이 페이지는 " + WEEK_START + " 측정입니다";
+  }
+  updateDday();
+
+  /* ---------- 내 목록 (localStorage) — 저장한 호와 비교 ---------- */
   var LIST_KEY = "yuchi.mylist";
   function readList() {
     try { return JSON.parse(localStorage.getItem(LIST_KEY) || "[]"); } catch (e) { return []; }
@@ -229,6 +364,7 @@
   if (saveBtn) {
     var sName = saveBtn.getAttribute("data-save-name");
     var sSlug = saveBtn.getAttribute("data-save-slug");
+    var sMentions = Number(saveBtn.getAttribute("data-save-mentions") || 0);
     function syncSaveBtn() {
       var on = hasInList(sSlug);
       saveBtn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -238,8 +374,15 @@
     saveBtn.addEventListener("click", function () {
       var arr = readList();
       var i = arr.findIndex(function (x) { return x.s === sSlug; });
-      if (i === -1) { arr.push({ n: sName, s: sSlug }); toast("‘" + sName + "’을(를) 내 목록에 담았어요. 첫 화면에 남습니다."); setStatus("page-status", "담았어요. 이 브라우저에만 남고, 첫 화면 ‘내가 담은 이름’에서 다시 볼 수 있습니다.", true); }
-      else { arr.splice(i, 1); toast("내 목록에서 뺐어요."); setStatus("page-status", "내 목록에서 뺐어요."); }
+      if (i === -1) {
+        arr.push({ n: sName, s: sSlug, m: sMentions, w: WEEK_START });
+        toast("‘" + sName + "’을(를) 내 목록에 담았어요. 첫 화면에 남습니다.");
+        setStatus("page-status", "담았어요. 이 브라우저에만 남고, 첫 화면 ‘내가 담은 이름’에서 다시 볼 수 있습니다.", true);
+      } else {
+        arr.splice(i, 1);
+        toast("내 목록에서 뺐어요.");
+        setStatus("page-status", "내 목록에서 뺐어요.");
+      }
       writeList(arr);
       syncSaveBtn();
     });
@@ -247,32 +390,56 @@
 
   var mlBody = document.getElementById("mylist-body");
   if (mlBody) {
-    function renderList() {
+    function paintList(list) {
       var arr = readList();
       mlBody.innerHTML = "";
       if (!arr.length) {
-        var pr = el("p", "fine", "아직 담은 이름이 없어요 — 이름 페이지에서 [내 목록에 담기]를 누르면 여기에 쌓입니다.");
-        mlBody.appendChild(pr);
+        mlBody.appendChild(el("p", "fine", "아직 담은 이름이 없어요 — 이름 페이지에서 [내 목록에 담기]를 누르면 여기에 쌓입니다."));
         return;
       }
-      var cnt = el("p", "fine", "이 브라우저에 담긴 이름 " + arr.length + "개 · 이 브라우저에만 남습니다.");
-      mlBody.appendChild(cnt);
-      var ul = el("ul", "name-grid");
+      mlBody.appendChild(el("p", "fine", "이 브라우저에 담긴 이름 " + arr.length + "개 · 이 브라우저에만 남습니다. 이번 호는 " + WEEK_LABEL + "(" + WEEK_START + " 측정)입니다."));
+      var bySlug = {};
+      (list || []).forEach(function (x) { if (x.s) bySlug[x.s] = x; });
+      var ul = el("ul", "watch-list");
+      ul.style.listStyle = "none"; ul.style.padding = "0"; ul.style.margin = "6px 0 0";
       arr.forEach(function (x) {
         var li = el("li");
-        var a = el("a");
+        var a = el("a", "watch");
         a.href = root + "n/" + encodeURIComponent(x.s) + "/index.html";
-        a.appendChild(el("span", "nm", x.n));
-        a.appendChild(el("span", "mt", "다시 보기 →"));
+        var title = el("span", "wn", x.n);
+        var cur = bySlug[x.s];
+        var curM = cur ? cur.m : null;
+        var tag;
+        if (x.w && x.w !== WEEK_START) {
+          tag = el("span", "tag tag-new", "새 측정");
+          title.appendChild(document.createTextNode(" "));
+          title.appendChild(tag);
+        } else if (cur && cur.a) {
+          tag = el("span", "tag tag-ask", "‘영어학원’ 질문에도");
+          title.appendChild(document.createTextNode(" "));
+          title.appendChild(tag);
+        }
+        a.appendChild(title);
+        var meta = "저장할 때 " + (x.m != null ? x.m + "번" : "—");
+        if (curM != null) {
+          meta += " → 이번 호 " + curM + "번";
+          if (x.w && x.w !== WEEK_START && x.m != null) {
+            var d = curM - x.m;
+            meta += d === 0 ? " (그대로)" : (d > 0 ? " (+" + d + ")" : " (" + d + ")");
+          }
+        }
+        if (cur && cur.a) meta += " · " + shortName(x.n, cur.a);
+        a.appendChild(el("span", "wm", meta));
         li.appendChild(a); ul.appendChild(li);
       });
       mlBody.appendChild(ul);
       var clearBtn = el("button", "btn ghost", "내 목록 비우기");
       clearBtn.type = "button";
-      clearBtn.addEventListener("click", function () { writeList([]); renderList(); toast("내 목록을 비웠어요."); });
-      mlBody.appendChild(el("p")).appendChild(clearBtn);
+      clearBtn.addEventListener("click", function () { writeList([]); paintList(nameIndex); toast("내 목록을 비웠어요."); });
+      var p = el("p"); p.appendChild(clearBtn); mlBody.appendChild(p);
     }
-    renderList();
+    paintList(null);
+    loadIndex().then(function (list) { paintList(list); }).catch(function () { paintList(null); });
   }
 
   /* ---------- .ics — 다음 새 측정 알림 ---------- */
@@ -314,7 +481,6 @@
     if (pct < 50) return { f: 1 / 2, label: "총 교습시간의 1/3 경과 후 ~ 1/2 경과 전 — 1/2" };
     return { f: 0, label: "총 교습시간의 1/2 경과 후 — 없음" };
   }
-  function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
 
   var refundForm = document.getElementById("refund-form");
   function calcRefund() {
@@ -414,6 +580,18 @@
       } catch (e) { reject(e); }
     });
   }
+  function wireShare(btn) {
+    if (!btn || btn.__wired) return;
+    btn.__wired = true;
+    btn.addEventListener("click", function () {
+      var data = { title: btn.getAttribute("data-share-title") || document.title, text: btn.getAttribute("data-share-text") || "", url: location.href };
+      if (navigator.share) {
+        navigator.share(data).then(function () { toast("공유했어요."); }).catch(function () {});
+      } else {
+        copyText(location.href).then(function () { toast("링크를 복사했어요."); }).catch(function () { toast("주소창의 링크를 복사해 주세요."); });
+      }
+    });
+  }
   Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
     btn.addEventListener("click", function () {
       var text = btn.getAttribute("data-copy") || "";
@@ -426,14 +604,5 @@
       });
     });
   });
-  Array.prototype.forEach.call(document.querySelectorAll(".share-btn"), function (btn) {
-    btn.addEventListener("click", function () {
-      var data = { title: btn.getAttribute("data-share-title") || document.title, text: btn.getAttribute("data-share-text") || "", url: location.href };
-      if (navigator.share) {
-        navigator.share(data).then(function () { toast("공유했어요."); }).catch(function () {});
-      } else {
-        copyText(location.href).then(function () { toast("링크를 복사했어요."); }).catch(function () { toast("주소창의 링크를 복사해 주세요."); });
-      }
-    });
-  });
+  Array.prototype.forEach.call(document.querySelectorAll(".share-btn"), function (btn) { wireShare(btn); });
 })();

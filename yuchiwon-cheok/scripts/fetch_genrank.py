@@ -29,6 +29,15 @@ import urllib.request
 API_BASE = "https://www.genrank.com/api/v2"
 LANGUAGE = "ko"
 CATEGORY_KEY = "services-care-childcare"
+# 교차 확인 — 같은 주 영어학원 카테고리(services-education-english) 질문 3개.
+# slug 3개는 GET /categories/services-education-english/questions 목록에서 고른 값이다.
+CROSSCHECK_SLUGS = [
+    ("english-academies-young-children-ko", "아이들이 다니기 좋은 영어학원은?"),
+    ("english-academies-highly-regarded-ko", "가장 좋은 영어학원은 어디인가요?"),
+    ("education-english-best-secondary", "중학생 내신 영어학원 추천해 줘"),
+]
+CROSSCHECK_CATEGORY = {"key": "services-education-english", "name": "영어학원"}
+CROSSCHECK_ALLOWED: set[str] = set()
 
 APP_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CACHE_DIR = os.environ.get("GENRANK_CACHE_DIR", "/tmp/genrank_yuchiwon_cache")
@@ -166,6 +175,38 @@ def trim_question(r: dict, models_allowed: set[str]) -> dict:
     }
 
 
+def trim_academy(raw: dict, text_fallback: str) -> dict:
+    """영어학원 질문 하나 — 교차 확인용(같은 cells_4w·6개 모델 기준)."""
+    q = raw["question"]
+    ents = {e["id"]: e for e in raw.get("entities", [])}
+    agg = collections.defaultdict(lambda: {"m": 0, "models": 0})
+    for c in raw.get("cells_4w", {}).get("cells", []):
+        if c.get("model_id") in CROSSCHECK_ALLOWED and c.get("mentions", 0) > 0:
+            a = agg[c["entity_id"]]
+            a["m"] += c["mentions"]
+            a["models"] += 1
+    top = []
+    for eid, a in agg.items():
+        e = ents.get(eid, {})
+        top.append({"name": e.get("name", ""), "slug": e.get("slug", ""), "mentions": a["m"], "models": a["models"]})
+    top.sort(key=lambda x: (-x["mentions"], x["name"]))
+    responses = []
+    for r in raw.get("responses", []):
+        if r.get("model_id") not in CROSSCHECK_ALLOWED:
+            continue
+        responses.append({
+            "m": r["model_id"], "n": len(r.get("entities") or []),
+            "top": [e.get("name", "") for e in (r.get("entities") or [])[:3]],
+        })
+    return {
+        "slug": q["slug"], "text": q["text"] or text_fallback, "week_start": raw.get("week_start"),
+        "n_entities": len(top), "n_responses": len(responses),
+        "n_answered": sum(1 for r in responses if r["n"] > 0),
+        "top": top,
+        "first_picks": [r["top"][0] for r in responses if r["top"]],
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fresh", action="store_true")
@@ -187,6 +228,8 @@ def main() -> None:
         })
     models.sort(key=lambda x: -(x.get("weight") or 0))
     allowed = {m["id"] for m in models}
+    global CROSSCHECK_ALLOWED
+    CROSSCHECK_ALLOWED = allowed
 
     cats = api_get(f"/categories?language={LANGUAGE}&limit=1000", fresh=args.fresh)
     cat_meta = None
@@ -222,6 +265,29 @@ def main() -> None:
             t["intent"] = qmeta.get(sl, {}).get("intent")
         questions.append(t)
 
+    # 교차 확인 — 같은 주 영어학원 질문 3개 (같은 /questions/results 경로, 1회 더 호출)
+    cc_slugs = [sl for sl, _ in CROSSCHECK_SLUGS]
+    cq = urllib.parse.urlencode({"language": LANGUAGE, "slugs": ",".join(cc_slugs)})
+    cc_res = api_get(f"/questions/results?{cq}", fresh=args.fresh)
+    cc_map = {it["question"]["slug"]: it for it in cc_res.get("results", cc_res.get("data", []))}
+    cc_questions = []
+    for sl, fallback in CROSSCHECK_SLUGS:
+        raw = cc_map.get(sl)
+        if raw and raw.get("week_start") == week_start:
+            cc_questions.append(trim_academy(raw, fallback))
+    crosscheck = {
+        "source": "GenRank.com",
+        "attribution": "출처: GenRank.com",
+        "api_base": API_BASE,
+        "week_start": week_start,
+        "methodology_version": latest.get("methodology_version") or "7.2",
+        "category": CROSSCHECK_CATEGORY,
+        "route": "GET /questions/results?language=ko&slugs=…",
+        "questions": cc_questions,
+    }
+    with open(os.path.join(args.out, "crosscheck.json"), "w", encoding="utf-8") as f:
+        json.dump(crosscheck, f, ensure_ascii=False, separators=(",", ":"))
+
     week_start = latest["week_start"]
     fetched = {
         "meta": {
@@ -244,7 +310,7 @@ def main() -> None:
                 {"method": "GET", "path": f"/categories/{CATEGORY_KEY}/questions", "params": f"language={LANGUAGE}", "used_for": "‘어린이집 및 유치원’ 질문 15개 목록(질문 원문·검색 점수·의도)"},
                 {"method": "GET", "path": "/questions/results", "params": f"language={LANGUAGE}&slugs=…(50개씩)", "used_for": "질문 15개의 응답 원문·이름 댄 엔티티·4주 셀 → ‘유치원 이름 vs 학원 이름’ 분류와 발견"},
             ],
-            "api_calls": 4 + max(1, (len(slugs) + 49) // 50),
+            "api_calls": 5 + max(1, (len(slugs) + 49) // 50),
         },
         "models": models,
         "category": {"key": CATEGORY_KEY, "name": "어린이집 및 유치원", "genrank_name": cat_meta.get("name_ko") or cat_meta.get("name") or ""},

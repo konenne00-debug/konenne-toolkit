@@ -1,68 +1,125 @@
-# 🏆 GenRank 개발 트랙 출품작 — 유치원인 척 (v8.1 · 2026-12-23)
+# 🏆 GenRank 개발 트랙 출품작 — 유치원인 척 (v8.2 · 2026-12-23)
 
-**한 줄:** AI 6곳에 “원비 합리적인 영어유치원 브랜드 추천해 줘”라고 물으면 이름 **70곳**을 부릅니다. 그중 이름에 **‘유치원’**이 들어간 곳이 **10곳**, **‘어학원’·‘학원’**이 17곳 — 교육부는 “영어유치원은 잘못된 표현입니다. 유치원이 아닙니다! ‘학원’입니다”라고 밝힙니다. AI가 알려 준 이름을 넣으면 **그 이름이 법적으로 유치원인지** 판정하고, **원비 환불**을 학원법 시행령 별표 4로 계산합니다. 마음에 걸리는 이름은 **내 목록**에 담고 **다음 새 측정(.ics)**에 다시 보라고 알림을 받습니다.
+**한 줄:** AI 6곳에 “원비 합리적인 영어유치원 브랜드 추천해 줘”라고 물으면 1순위로 **서강 SLP·ECC·폴리어학원**을 댑니다. 그런데 같은 주에 **“아이들이 다니기 좋은 영어학원은?”**이라고 물으면 **그 셋이 또 나옵니다** — AI에게 ‘영어유치원’은 ‘영어학원’입니다. 교육부는 “영어유치원은 잘못된 표현입니다. 유치원이 아닙니다! ‘학원’입니다”라고 밝힙니다. AI가 알려 준 이름을 넣으면 **영유 판정 영수증**(도장 판정 · AI 6곳 횟수 · ‘영어학원’ 질문 교차 확인 · 학원법 환불 위험액)이 나오고, **내 목록**에 담으면 다음 새 측정에 바뀐 횟수를 알려 드립니다.
 
 - **쓰는 사람과 순간:** 유치원 원비를 결제하기 전날 밤, AI가 추천해 준 이름을 들고 여는 화면.
 - **배포 주소(로그인 없음):** https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/
 - **작품 폴더:** [`yuchiwon-cheok/`](./yuchiwon-cheok/) — 상세 문서 [yuchiwon-cheok/README.md](./yuchiwon-cheok/README.md)
-- **데이터:** 출처: GenRank.com 한국어 지수 **2026년 52주차**(2026-12-20 측정 · 방법론 v7.2 · 실행 `completed`) · 사용 API **5개 경로 · 5회 호출** (`GET /runs` · `/models` · `/categories` · `/categories/services-care-childcare/questions` · `/questions/results`) · ‘어린이집 및 유치원’ 질문 **15개** · AI 6곳 응답 **58개** · AI가 이름 댄 곳 **350곳**(고유)
+- **데이터:** 출처: GenRank.com 한국어 지수 **2026년 52주차**(2026-12-20 측정 · 방법론 v7.2 · 실행 `completed`) · API v2 **5개 경로 · 6회 호출** (`GET /runs` · `/models` · `/categories` · `/categories/services-care-childcare/questions` · `/questions/results` ×2 — ‘어린이집 및 유치원’ 15질문 + ‘영어학원’ 3질문) · AI 6곳 응답 58개 + 17개 · AI가 이름 댄 곳 **350곳**(고유) + 57·66·39곳
 - **이전 회차:** 동네 한 마디 v7.1(53.5, `dongne-hanmadi/`) · D-day 결정표 v6(55.8, `dday-decision/`) — 아래 부록에 기록. 두 폴더·배포는 그대로 유지됩니다.
+
+## 이번 주 반전 — 숫자로 (모두 빌드 때 GenRank.com API 응답에서 계산)
+
+| 숫자 | 무엇 |
+|---|---|
+| **8곳** | ‘영어유치원’ 질문 이름 70곳 ∩ ‘아이들이 다니기 좋은 영어학원은?’ 질문 이름 57곳 — 에이프릴 · 청담어학원 · ECC · 정상어학원 (CHESS / ACE) · 폴리어학원 · 라이즈 코리아 · 메이플베어 · 서강 SLP |
+| **9 / 10** | ‘영어유치원’ 질문 1순위 응답 10개 가운데 9개가 ECC·폴리어학원·서강 SLP (폴리어학원 유치부 포함) — 이 셋은 ‘가장 좋은 영어학원은 어디인가요?’ 질문에도 나옵니다 |
+| **0곳** | ‘영어학원’ 질문 3개(이름 57·66·39곳)에 이름에 ‘유치원’이 든 곳 |
+| **14% vs 61%** | 이름에 ‘유치원’이 든 비율 — ‘영어유치원’ 질문 70곳 중 10곳 vs ‘숲유치원’ 질문 102곳 중 62곳 |
+| **0원** | 학원법 시행령 별표 4 — 총 교습시간 1/2이 지나면 환불액. 1년 원비 **1,854만원**(교육부 ‘2024 유아 사교육비 시험조사’ 월 154만 5천원 × 12) 기준 |
+
+교차 확인 원문 링크: [“아이들이 다니기 좋은 영어학원은?”](https://www.genrank.com/ko-kr/q/english-academies-young-children-ko) · [“가장 좋은 영어학원은 어디인가요?”](https://www.genrank.com/ko-kr/q/english-academies-highly-regarded-ko) · [“중학생 내신 영어학원 추천해 줘”](https://www.genrank.com/ko-kr/q/education-english-best-secondary) · [영어학원 카테고리](https://www.genrank.com/ko-kr/c/services-education-english) · 원비: 교육부 ‘2024 유아 사교육비 시험조사’(2025-03-13 발표)
+
+## 화면 — 휴대폰 390×844 실측 (`yuchiwon-cheok/docs/phone.md` · `docs/screens.png` · `docs/design.md`)
+
+- **가로 넘침** `scrollWidth − clientWidth` = **0px** — 320×640 · 360×780 · 390×844 · 1280×900에서 홈·이름·이름 350·질문·환불·근거·주소 지도 + 영수증 결과
+- **누를 자리** 최소 **44px** (`:root{--tap:44px}`) — 버튼·입력·메뉴·예시 칩 390×844에서 44px 미만 **0개**
+- **글자** 본문 16px/1.68 · 히어로 h1 54.6px(390px) · 영수증 `.receipt` 13.5px IBM Plex Mono
+- **색 대비** 먹 `#1b1a16`/종이 `#f3eee0` **15.02:1** · 잉크 회색 8.12:1 · 도장 `#b33a26` 5.10:1 · 흐린 회색 4.78:1 — 그라데이션·그림자·둥근 카드·이모지 0
+- **영유 판정 영수증** `.receipt`: 위 6px 먹 테두리 · 점선 괘선 행 · 모노 글꼴 · 바코드 띠 · -2deg 도장 — 인쇄물(영수증·판정서) 한 장이 화면의 중심
+- **첫 HTML 안에 전체 CSS** — `templates/base.html`의 `<style id="screen-css">`에 `static/style.css` 427행을 그대로 넣습니다(바깥 파일은 같은 내용). 아래가 휴대폰 규칙입니다:
+
+```css
+/* static/style.css — 휴대폰 기본(1열) → 넓은 화면에서만 열을 늘린다 */
+:root { --paper: #f3eee0; --ink: #1b1a16; --seal: #b33a26; --tap: 44px; }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.hero h1 { font-weight: 900; font-size: clamp(42px, 8vw, 86px); letter-spacing: -0.04em; }
+.btn { min-height: var(--tap); display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .hero { padding: 30px 0 6px; }
+  .hero h1 { font-size: clamp(40px, 14vw, 56px); }          /* 390px → 54.6px */
+  .hero-sub { font-size: clamp(21px, 7vw, 30px); }
+  .check-row { flex-direction: column; align-items: stretch; }
+  .check-row input { width: 100%; min-height: 54px; font-size: 18px; }
+  .check-row .btn { width: 100%; min-height: 52px; font-size: 16px; }
+  .receipt { padding: 16px 14px 12px; }
+  .rc-head { flex-wrap: wrap; }
+  .rc-rows > div { flex-direction: column; align-items: flex-start; }
+  .whip-stats { grid-template-columns: 1fr 1fr; }
+  .table-scroll { margin: 0 -16px; padding: 0 16px; }       /* 넓은 표만 안에서 가로 스크롤 */
+}
+@media (min-width: 720px) { .name-grid { grid-template-columns: 1fr 1fr; gap: 0 24px; } }
+@media (min-width: 880px) { .ba-grid { grid-template-columns: 1fr 1fr; gap: 0 44px; } }
+```
+- 화면 여덟 장 한 장: [`yuchiwon-cheok/docs/screens.png`](./yuchiwon-cheok/docs/screens.png) (390×844 4장 + 1280×900 4장) · 잰 값: [`docs/phone.md`](./yuchiwon-cheok/docs/phone.md) · 규격: [`docs/design.md`](./yuchiwon-cheok/docs/design.md) · 재는 코드: `yuchiwon-cheok/scripts/measure_mobile.py`
 
 ## 실행 방법 (3줄 — 빌드·서버·API 키 없이 바로 열림)
 
 ```bash
 cd yuchiwon-cheok && python3 -m http.server 8080          # 1) 로컬 실행 → http://localhost:8080/  (배포본: https://konenne00-debug.github.io/konenne-toolkit/yuchiwon-cheok/)
-GENRANK_API_KEY="발급받은_키" python3 yuchiwon-cheok/scripts/fetch_genrank.py --fresh   # 2) API v2 5개 경로 5회 → data/fetched.json
-python3 yuchiwon-cheok/scripts/build_site.py && python3 yuchiwon-cheok/scripts/check_site.py   # 3) 발견·분류·370쪽 + OG 370장 + sitemap · 내부 링크 11,297개·meta·키 노출 점검
+GENRANK_API_KEY="발급받은_키" python3 yuchiwon-cheok/scripts/fetch_genrank.py --fresh   # 2) API v2 5개 경로 6회 → data/fetched.json · data/crosscheck.json
+python3 yuchiwon-cheok/scripts/build_site.py && python3 yuchiwon-cheok/scripts/check_site.py   # 3) 발견·분류·372쪽 HTML + OG 370장 + sitemap · 내부 링크 13,176개·meta·키 노출 점검
 ```
 - 요구 사항: Python 3.12+, `jinja2`, `pillow` — `pip install -r yuchiwon-cheok/requirements.txt`.
 - API 키는 환경변수 `GENRANK_API_KEY`로만 읽고 저장소·화면·스냅샷·로그 어디에도 쓰지 않습니다 (`scripts/fetch_genrank.py` `api_get()`, `scripts/check_site.py`가 키 패턴 0건 매 빌드 검사).
-- **주간 자동 갱신:** `yuchiwon-cheok/scripts/update-week.yml` 템플릿(루트 `.github/workflows/`에 복사 — 월요일 07:00 KST, Secret `GENRANK_API_KEY`) + `yuchiwon-cheok/scripts/refresh_week.sh` + `crontab.example`.
-- **상태 시험:** `/?sim=empty`(0건 검색) · `/?sim=datafail`(목록 실패) · `/?sim=error` · `/?sim=slow`(목록 3.2초 지연 → “생각보다 오래 걸리고 있어요…”).
-- **페이지 주소 예시(각각 다른 title·description·og:image):** `…/n/rise-영어유치원/`(`og/n-rise-영어유치원.png`) · `…/q/care-childcare-transactional-english-kindergarten/`(`og/q-…png`) · `…/refund/`(`og/refund.png`) · `sitemap.xml` 370개.
+- **주간 자동 갱신:** `yuchiwon-cheok/scripts/update-week.yml` 템플릿(GitHub Actions `cron: "0 22 * * 0"` = 월요일 07:00 KST · 루트 `.github/workflows/`에 복사 · Secret `GENRANK_API_KEY`) + `refresh_week.sh` + `crontab.example`. 이번 호는 `2026-12-20` 측정 완료(2026-12-19 16:32 UTC 실행) · 다음 측정 `2026-12-27 00:00 KST` · 다음 갱신 `2026-12-27 07:00 KST`.
+- **상태 시험:** `/?sim=empty`(0건 검색) · `/?sim=datafail`(목록 실패 → [다시 불러오기] 배너) · `/?sim=error` · `/?sim=slow`(목록 3.2초 지연 → “생각보다 오래 걸리고 있어요…”).
+- **페이지 주소 예시(각각 다른 title·description·og:image):** `…/n/rise-영어유치원/`(`og/n-rise-영어유치원.png`) · `…/q/care-childcare-transactional-english-kindergarten/`(`og/q-…png`) · `…/refund/`(`og/refund.png`) · `…/pages/` 주소 지도 372행 · `sitemap.xml` 371개.
+
+## 주소마다 제목·설명·공유 그림 — 정적 HTML 372쪽 (`/pages/` 주소 지도 · `sitemap.xml`)
+
+| 주소 | `<title>` | `og:image` |
+|---|---|---|
+| `/` | 유치원인 척 — AI가 추천한 ‘영어유치원’은 유치원이 아닙니다 | `og/home.png` |
+| `/n/rise-영어유치원/` | RISE 영어유치원 — ‘영어유치원’이 들어간 이름 — 유치원이 아닙니다 \| 유치원인 척 | `og/n-rise-영어유치원.png` |
+| `/n/폴리어학원/` | 폴리어학원 — 이름에 ‘학원’ — 학원입니다 \| 유치원인 척 | `og/n-폴리어학원.png` |
+| `/q/care-childcare-transactional-english-kindergarten/` | 원비 합리적인 영어유치원 브랜드 추천해 줘 — AI 6곳 응답 \| 유치원인 척 | `og/q-care-childcare-transactional-english-kindergarten.png` |
+| `/refund/` | 원비 환불 계산 — 학원법 시행령 별표 4 \| 유치원인 척 | `og/refund.png` |
+| `/pages/` | 주소 지도 — 371쪽의 제목·설명·공유 그림 \| 유치원인 척 | `og/about.png` |
+
+쪽마다 `<title>`·`<meta name="description">`·`og:image`·`og:title`·`og:description`·`twitter:card`·`canonical`·`application/ld+json`이 따로 있고, 첫 HTML에 본문 전체가 들어 있습니다. `robots.txt` 전체 허용 · noindex는 `404.html` 한 쪽뿐.
 
 ## 빈 결과·오류·느린 응답 처리 코드 — `yuchiwon-cheok/static/app.js`
 
 ```js
-// 이름 검색 0건 — matchName() → renderVerdict(입력, null, ruleClass(입력)): "AI가 댄 이름 350개에는 없지만, 이름 규칙으로 판정했습니다."
-// 느린 응답 — "찾는 중…" → 1.2초 뒤 "생각보다 오래 걸리고 있어요 — 이름 목록을 불러오는 중입니다…" (sim=slow는 3.2초 지연)
-// 목록 실패/오류 — loadIndex() catch: "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요." (datalist 폴백)
+// 느린 응답 — "찾는 중…" → 1.2초 뒤 "생각보다 오래 걸리고 있어요 — 이름 목록을 불러오는 중입니다…"
+var slowTimer = setTimeout(function () { if (/찾는 중/.test(st.textContent)) setStatus("check-status", "생각보다 오래 걸리고 있어요 — 이름 목록을 불러오는 중입니다…"); }, 1200);
+// 오류/목록 실패 — loadIndex() catch → #load-error 배너 + [다시 불러오기](#retry-load) + datalist·문자열 규칙 판정은 계속
+//   "이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요."
+function showLoadError(on) { var box = document.getElementById("load-error"); if (box) box.hidden = !on; }
+// 빈 결과 — matchName() 0건 → renderVerdict(입력, null, ruleClass(입력)): "AI가 댄 이름 350개에는 없지만, 이름 규칙으로 판정했습니다."
 // 빈 입력 — "이름을 넣어 주세요." / 환불 입력 오류 — "월 교습비·전체 개월·지난 개월·이번 달 비율을 다시 넣어 주세요(지난 개월은 전체보다 작아야 합니다)"
 // 이름 규칙(ruleClass): 국제학교|외국인학교|School|Academy → intl · 놀이학교 → name_nori · 영어유치원 → name_engyuchi · 유치원 → yuchiwon_real · 학원 → hagwon · 그 밖 → brand
-// 다시 찾아올 이유: [내 목록에 담기] localStorage "yuchi.mylist" → 첫 화면 '내가 담은 이름' · [다음 새 측정 알림(.ics)] 2026-12-27 10:00 KST
+// 다시 찾아올 이유: [내 목록에 담기] localStorage "yuchi.mylist" {n,s,m,w} → 첫 화면 '내가 담은 이름' 이번 호 횟수·저장한 호 비교 · 다음 새 측정 D-day · [.ics] 2026-12-27 10:00 KST
 ```
 그 밖에 **API 오류(빌드 때)**: `fetch_genrank.py`는 `429/503`이면 `Retry-After`만큼 기다려 최대 5회 다시 보내고, 그래도 실패하면 빌드를 멈추고 **이전 호 스냅샷·페이지를 그대로 둡니다**. JS 없이도 이름·질문·응답·별표 4 표가 정적 HTML에 들어 있습니다.
 
 ![데스크톱 홈 — 유치원인 척](./yuchiwon-cheok/screenshots/desktop-home.png)
 
-| 이름 확인 — ‘RISE 영어유치원’ 판정 | 이름 페이지 | 모바일 홈 (390px) |
+| 영유 판정 영수증 — ‘폴리어학원’ | 모바일 영수증 (390px) | 이번 주 반전 |
 |---|---|---|
-| ![판정](./yuchiwon-cheok/screenshots/desktop-check-yuchiwon.png) | ![이름](./yuchiwon-cheok/screenshots/desktop-name.png) | ![모바일 홈](./yuchiwon-cheok/screenshots/mobile-home.png) |
+| ![영수증](./yuchiwon-cheok/screenshots/desktop-check-yuchiwon.png) | ![모바일 영수증](./yuchiwon-cheok/screenshots/mobile-receipt.png) | ![반전](./yuchiwon-cheok/docs/screens.png) |
 
-| 환불 계산기 | 같은 ‘유치원’인데 — 영어유치원 vs 숲유치원 | 이름 350 목록 |
-|---|---|---|
-| ![환불](./yuchiwon-cheok/screenshots/desktop-refund.png) | ![대조](./yuchiwon-cheok/screenshots/desktop-contrast.png) | ![이름](./yuchiwon-cheok/screenshots/desktop-names.png) |
-
-스크린샷은 배포본과 같은 정적 빌드를 1280×900(PC)·390×844(모바일)에서 캡처해 `yuchiwon-cheok/screenshots/`에 넣은 파일입니다. 360·390·1280px 모두 가로 넘침 0(`scrollWidth == clientWidth`), Playwright `scripts/qa_playwright.py` 통과(콘솔 오류 0).
-
-## 이번 주 발견 5건 (빌드 때 GenRank.com API 원본 응답에서 계산 — `yuchiwon-cheok/scripts/build_site.py`)
+## 이번 주 발견 5건 (모두 빌드 때 GenRank.com 응답에서 계산 — `yuchiwon-cheok/scripts/build_site.py`)
 
 | # | 발견 | 숫자 (실측) |
 |---|---|---|
-| 01 | **‘영어유치원’을 물으니 ‘유치원’을 단 이름이 10곳 · 1순위엔 0곳** | 영어유치원 질문 2개에서 AI 6곳이 댄 이름 **70곳**(엔티티 90개) — ‘유치원’ 이름 **10곳**(이 가운데 ‘○○ 영어유치원’이라는 이름 **5곳**), ‘학원’ 17곳, 브랜드 41곳. 이름을 댄 응답 **10개 중 1순위에 ‘유치원’ 이름은 0곳**(ECC 3, 폴리어학원 4, 서강 SLP…) |
-| 02 | **‘놀이학교’를 물으니 ‘놀이학교’ 이름이 6곳 · 1순위엔 0곳** | 놀이학교 질문 2개에서 이름 **55곳**(엔티티 79개) — 이름에 ‘놀이학교’ **6곳**. 이름을 댄 응답 **8개 중 1순위 ‘놀이학교’ 이름 0곳**(위즈아일랜드 4, 킨더슐레…) |
-| 03 | **‘국제학교 유치부’를 물으면 ‘유치원’이 0곳** | “국제학교 유치부 추천해 줘”에서 이름 **56곳** — 전부 국제학교·외국인학교(Seoul Foreign School 15, 송도 채드윅 15, NLCS Jeju 12, KIS 제주 10…) |
-| 04 | **‘어린이집·유치원 브랜드’를 물으면 AI는 “브랜드로 꼽기 어렵다”고 답했다** | 응답 5개 중 이름을 댄 응답 **1개**(Google AI 개요) — 그 5곳(폴리어학원·청담 아이가르텐·서강 SLP·ECC·FTK 패스트랙키즈)은 **모두 영어학원 브랜드**. 응답 자체가 없는 질문 **5개** |
-| 05 | **‘숲유치원’ 질문에서는 ‘유치원’ 이름이 62곳** | 숲유치원 질문 이름 **102곳** 중 ‘유치원’ **62곳**(세종 솔빛숲유치원 14, 린덴바움유치원 6…) · 몬테소리·발도르프 질문 64곳 중 23곳. AI가 ‘유치원’이라는 말을 아는 이름과 모르는 이름을 가릅니다 |
+| 01 | **AI에게 ‘영어유치원’은 ‘영어학원’ — 같은 주 두 질문에 이름 8곳이 겹쳤다** | ‘영어유치원’ 질문 2개 이름 70곳 ∩ ‘아이들이 다니기 좋은 영어학원은?’ 질문 57곳 = **8곳**(에이프릴·청담어학원·ECC·정상어학원 (CHESS / ACE)·폴리어학원·라이즈 코리아·메이플베어·서강 SLP). ‘영어유치원’ 질문 1순위 응답 10개 중 **9개**가 ECC·폴리어학원·서강 SLP. ‘영어학원’ 질문 3개(57·66·39곳)에 ‘유치원’ 이름 **0곳** |
+| 02 | **‘숲유치원’을 물으면 ‘유치원’ 이름 61% · ‘영어유치원’을 물으면 14%** | 숲유치원 질문 이름 102곳 중 ‘유치원’ **62곳(61%)**(세종 솔빛숲유치원 14, 린덴바움유치원 6…) · 몬테소리·발도르프 64곳 중 23곳(36%) · 영어유치원 질문 70곳 중 **10곳(14%)** |
+| 03 | **‘영어유치원’ 질문 1순위 ‘유치원’ 이름 0곳** | 영어유치원 질문 2개 이름 **70곳**(엔티티 90개) — ‘유치원’ 이름 10곳(가운데 ‘○○ 영어유치원’ 5곳), ‘학원’ 17곳, 브랜드 41곳. 이름을 댄 응답 **10개 중 1순위 ‘유치원’ 이름 0곳** |
+| 04 | **‘어린이집·유치원 브랜드’를 물으면 AI는 “브랜드로 꼽기 어렵다”고 답했다** | 응답 5개 중 이름을 댄 응답 **1개**(Google AI 개요) — 그 5곳(폴리어학원·청담 아이가르텐·서강 SLP·ECC·FTK 패스트랙키즈)은 **모두 영어학원 브랜드**. 응답 자체가 없는 질문 5개 |
+| 05 | **‘놀이학교’ 1순위 ‘놀이학교’ 0곳 · ‘국제학교 유치부’엔 ‘유치원’ 0곳** | 놀이학교 질문 2개 이름 55곳 중 ‘놀이학교’ 6곳, 1순위 0곳(위즈아일랜드 4…) · 국제학교 유치부 질문 이름 56곳 전부 국제학교·외국인학교(Seoul Foreign School 15, 송도 채드윅 15…) |
 
-**공식 근거:** 교육부 카드뉴스(2023-02-16) “‘영어유치원’은 잘못된 표현입니다! … 유치원이 아닙니다! ‘학원’입니다” · 교육부 설명자료(2019-08-16) “○○영어유치원·○○놀이학교 명칭은 위법” · 교육부 보도자료(2017-12-15) 유아 영어학원 474곳 중 명칭 위반 59곳 · 교육부 보도자료(2026-04-01) 「영유아 사교육 대응 방안」(레벨테스트 금지 국회 통과 2026-03-12) · 유아교육법 제28조의2·제35조(과태료 500만원 이하) · 학원법 시행령 제18조·별표 4(교습비등 반환기준) · 유치원알리미 · 나이스 학원민원서비스 — 모두 원문 링크로 `/about/`에 연결.
-**다시 찾아올 이유:** 이름 페이지 [내 목록에 담기](localStorage) → 첫 화면 ‘내가 담은 이름’ · [다음 새 측정 알림(.ics) 2026-12-27 10:00 KST] · 찾는 동안 “찾는 중…” → 1.2초 뒤 느린 응답 안내(Playwright `?sim=slow` 확인).
-**환불 계산기(학원법 시행령 별표 4):** 시작 전 전액 · 총 교습시간 1/3 경과 전 2/3 · 1/3 후~1/2 전 1/2 · 1/2 경과 후 없음 · 1개월 초과 선납은 “해당 월 반환 대상 + 나머지 달 전액” · 반환사유 발생일부터 5일 이내. 예: 6,000,000원·25%→4,000,000원, 월 900,000·6개월·2개월 지남·이번 달 40%→3,150,000원(Playwright 확인).
+**공식 근거:** 교육부 카드뉴스(2023-02-16) “‘영어유치원’은 잘못된 표현입니다! … 유치원이 아닙니다! ‘학원’입니다” · 교육부 설명자료(2019-08-16) “○○영어유치원·○○놀이학교 명칭은 위법” · 교육부 보도자료(2017-12-15) 유아 영어학원 474곳 중 명칭 위반 59곳 · 교육부 보도자료(2026-04-01) 「영유아 사교육 대응 방안」 · 유아교육법 제28조의2·제35조(과태료 500만원 이하) · 학원법 시행령 제18조·별표 4(교습비등 반환기준) · 유치원알리미 · 나이스 학원민원서비스 — 모두 원문 링크로 `/about/`에 연결. **원비 통계:** 교육부 ‘2024 유아 사교육비 시험조사’(2025-03-13) 영어학원(영어유치원) 월평균 154만 5천원 × 12 = 1,854만원.
+**다시 찾아올 이유:** 이름 페이지 [내 목록에 담기](localStorage `{n,s,m,w}`) → 첫 화면 ‘내가 담은 이름’(이번 호 횟수·저장한 호 비교) · **다음 새 측정 D-day** · [다음 새 측정 알림(.ics) 2026-12-27 10:00 KST] · 찾는 동안 “찾는 중…” → 1.2초 뒤 느린 응답 안내.
+**환불 계산기(학원법 시행령 별표 4):** 시작 전 전액 · 총 교습시간 1/3 경과 전 2/3 · 1/3 후~1/2 전 1/2 · 1/2 경과 후 없음 · 1개월 초과 선납은 “해당 월 반환 대상 + 나머지 달 전액”. 예: 6,000,000원·25%→4,000,000원, 60%→0원, 월 900,000·6개월·2개월 지남·이번 달 40%→3,150,000원(Playwright 확인). 영수증의 월 원비 칸(기본 1,545,000원)을 바꾸면 1년 원비·1/3 전·1/3~1/2·1/2 뒤 환불액이 바로 다시 계산됩니다.
 - **이름 분류(문자열 기준):** ‘영어유치원’ 5 · ‘놀이학교’ 7 · ‘학원’ 19 · 국제학교·외국인학교 25 · ‘유치원’ 이름(유치원알리미에서 확인) 89 · 브랜드 201 · 포털 4 = 350곳.
-- **화면 근거:** `yuchiwon-cheok/docs/design.md` — 대비 실측(먹/종이 15.02:1 · 도장 5.10:1 · 잉크 회색 8.12:1 · 흐린 회색 4.78:1), 글꼴 크기 표, 720/760/820/860/880/560px 브레이크포인트, 상태 문구, Playwright 실측(1280·390·360px 넘침 0·콘솔 오류 0). 스크린샷 18장 `yuchiwon-cheok/screenshots/`.
-- **페이지 370쪽:** `/` 첫 화면(이름 확인 판정 패널 → 숫자 → 대조 → 발견 5건 → 무엇이 달라지나 → 쓰는 순서) · `/names/` + `/n/{이름}/` **350쪽** · `/q/` + `/q/{질문}/` **15쪽** · `/refund/` 환불 계산기 · `/about/` 근거·분류 규칙·상태·한계. sitemap 370 · 페이지별 title/meta/og:image·twitter 370 · OG 370장 · 내부 링크 11,297개 모두 존재(`check_site.py`: OK).
-- **GenRank.com 연결(첫 HTML):** 홈 HTML에 GenRank.com 질문 7 · 브랜드 7 · 카테고리 1 = **15곳(고유) 원문 링크**. 이름 350쪽마다 질문·이름 링크, 질문 15쪽마다 질문·이름 링크, 모든 숫자 옆에 측정 주 `2026-12-20(52주차)`.
+- **페이지 372쪽 HTML(404 포함) · 371쪽 sitemap:** `/` 첫 화면(히어로 → **영유 판정 영수증** 입력 → **이번 주 반전** → 내가 담은 이름 → 숫자 → 대조 → 발견 5건 → 무엇이 달라지나 → 주소 지도 표본 → 상태 안내 → 쓰는 순서) · `/names/` + `/n/{이름}/` **350쪽** · `/q/` + `/q/{질문}/` **15쪽** · `/refund/` · `/about/` · `/pages/` 주소 지도 372행. `check_site.py`: HTML 372 · 내부 링크 13,176개 모두 존재 · title/description/canonical/og:image 0건 빠짐 · noindex 0 · sitemap 371/371 · 키 패턴 0건 → **OK**.
+- **GenRank.com 연결(첫 HTML):** 홈 HTML에 GenRank.com 질문 11(어린이집·유치원 7 + 영어학원 3 + 카테고리 2) · 브랜드 7 · 카테고리 2 = **20곳(고유) 원문 링크**. 이름 350쪽마다 질문·이름 링크(겹치는 이름은 영어학원 질문 링크도), 질문 15쪽마다 질문·이름 링크, 모든 숫자 옆에 측정 주 `2026-12-20(52주차)`.
+- **주간 자동 갱신:** `scripts/update-week.yml`(GitHub Actions cron `0 22 * * 0` · `workflow_dispatch` · Secret `GENRANK_API_KEY` · `fetch_genrank.py --fresh` → `build_site.py` → `check_site.py` → 커밋) + `refresh_week.sh` + `crontab.example`. 응답은 `data/fetched.json`·`data/crosscheck.json`에 저장해 두고 화면은 정적으로만 만듭니다.
 - **이름 분류는 이름 문자열 기준**입니다 — 개별 기관 등록 상태를 조회하지 않으며, 최종 확인은 유치원알리미·학원민원서비스에서 하라는 문구를 화면·README·/about/에 명시했습니다.
+
 
 ---
 

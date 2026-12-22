@@ -1,33 +1,36 @@
 {% extends "base.html" %}
 {% block title %}유치원인 척 — AI가 추천한 ‘영어유치원’은 유치원이 아닙니다{% endblock %}
-{% block description %}AI 6곳에 ‘영어유치원’을 물으면 이름 {{ f.eng_names }}곳을 댑니다. 그중 이름에 ‘유치원’이 들어간 곳 {{ f.eng_yuchiwon }}곳 — 교육부는 영어유치원·놀이학교가 유치원이 아니라 학원이라고 밝힙니다. GenRank.com 2026년 52주차 응답에서 계산. 이름 확인·환불 계산.{% endblock %}
+{% block description %}AI 6곳에 ‘영어유치원’을 물으면 1순위로 댄 서강 SLP·ECC·폴리어학원은 같은 주 ‘아이들이 다니기 좋은 영어학원은?’ 질문에도 나옵니다. GenRank.com 2026년 52주차 응답에서 계산. 이름을 넣으면 법적 판정 영수증과 학원법 환불 위험액을 바로 보여 줍니다.{% endblock %}
 {% block page_id %}home{% endblock %}
 
 {% block content %}
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">GenRank.com {{ meta.week_label }} · ‘어린이집 및 유치원’ 질문 {{ f.n_questions }}개 · AI 6곳 응답 {{ f.n_responses }}개</p>
+    <p class="kicker">GenRank.com {{ meta.week_label }} · ‘어린이집 및 유치원’ 15질문 + ‘영어학원’ 3질문 · AI 6곳 · 출처: GenRank.com</p>
     <h1>유치원인 척</h1>
     <p class="hero-sub">영어유치원은 <span class="hl">유치원이 아닙니다</span></p>
-    <p class="lead">AI 6곳에 <b>“원비 합리적인 영어유치원 브랜드 추천해 줘”</b>라고 물으면 이름 <b>{{ f.eng_names }}곳</b>을 부릅니다. 그중 이름에 <b>‘유치원’</b>이 들어간 곳이 <b>{{ f.eng_yuchiwon }}곳</b>, <b>‘어학원’·‘학원’</b>이 <b>{{ f.eng_hagwon }}곳</b>. 교육부는 “영어유치원은 잘못된 표현입니다. 유치원이 아닙니다! ‘학원’입니다”라고 밝힙니다.</p>
+    <p class="lead">AI 6곳에 <b>‘영어유치원’</b>을 물으면 1순위로 <b>서강 SLP·ECC·폴리어학원</b>을 댑니다. 그런데 같은 주에 <b>‘아이들이 다니기 좋은 영어학원은?’</b>이라고 물으면 <b>그 셋이 또 나옵니다</b> — AI에게 ‘영어유치원’은 ‘영어학원’입니다. 교육부는 “영어유치원은 잘못된 표현입니다. 유치원이 아닙니다! ‘학원’입니다”라고 밝힙니다.</p>
     <p class="moment">유치원 원비를 결제하기 전날 밤, AI가 추천해 준 이름을 들고 여는 화면.</p>
   </div>
 </section>
 
 <section class="wrap check" id="check" aria-labelledby="check-title">
-  <h2 id="check-title">AI가 알려 준 이름, 확인해 보세요</h2>
-  <form id="check-form" class="check-form" action="#" method="get" novalidate>
+  <h2 id="check-title">AI가 알려 준 이름, 넣어 보세요 — 영유 판정 영수증</h2>
+  <form id="check-form" class="check-form" action="#check" method="get" novalidate>
     <label for="name-input">AI가 말한 이름 (예: 폴리어학원, RISE 영어유치원, 위즈아일랜드)</label>
     <div class="check-row">
       <input id="name-input" name="n" type="text" list="name-list" placeholder="이름을 그대로 넣어 보세요" autocomplete="off" aria-describedby="check-status">
       <datalist id="name-list">
         {% for r in names_top %}<option value="{{ r.name }}">{{ r.class_label }}</option>{% endfor %}
       </datalist>
-      <button type="submit" class="btn">확인</button>
+      <button type="submit" class="btn">판정 영수증 받기</button>
     </div>
   </form>
   <p class="status" id="check-status" role="status" aria-live="polite"></p>
-  <div id="check-result" class="verdict-panel" hidden></div>
+  <div class="notice" id="load-error" role="alert" hidden>
+    이름 목록을 불러오지 못했어요. 이름 규칙으로 판정은 계속 됩니다. <button type="button" class="btn ghost" id="retry-load">다시 불러오기</button>
+  </div>
+  <div id="check-result" hidden></div>
   <ul class="chips" aria-label="AI가 실제로 댄 이름 예시">
     {% for r in names_top[:8] %}<li><a href="{{ rel }}n/{{ r.slug }}/index.html" data-example="{{ r.name }}">{{ r.name }}</a></li>{% endfor %}
   </ul>
@@ -35,9 +38,23 @@
     질문 원문 {% for q in questions if q.group == 'eng' %}<a href="{{ genrank_q(q.slug) }}" target="_blank" rel="noopener">“{{ q.text }}”</a>{% if not loop.last %} · {% endif %}{% endfor %} · <a href="{{ genrank_c(category.key) }}" target="_blank" rel="noopener">어린이집 및 유치원 카테고리</a></p>
 </section>
 
+<section class="wrap whip" id="whip" aria-labelledby="whip-title">
+  <p class="kicker">이번 주 반전 · GenRank.com {{ meta.week_label }} 같은 주 두 질문 교차 확인</p>
+  <h2 id="whip-title">AI에게 ‘영어유치원’은 ‘영어학원’입니다</h2>
+  <p class="whip-lead">같은 주에 <b>‘영어유치원’</b>을 묻든 <b>‘아이들이 다니기 좋은 영어학원은?’</b>을 묻든, AI 6곳이 댄 이름 <b>{{ x.overlap_young_n }}곳</b>이 겹칩니다 — {{ x.overlap_young_names }}. ‘영어유치원’ 질문 1순위 응답 {{ x.eng_first_n }}개 가운데 {{ x.eng_top3_hits }}개가 <b>ECC·폴리어학원·서강 SLP</b>였고, 이 셋은 ‘아이들이 다니기 좋은 영어학원은?’과 ‘가장 좋은 영어학원은 어디인가요?’ 두 질문에도 모두 나옵니다. 반대로 ‘영어학원’ 질문 3개에서 AI가 댄 이름 <b>{{ x.acad_entities[0] }}·{{ x.acad_entities[1] }}·{{ x.acad_entities[2] }}곳</b> 중 이름에 ‘유치원’이 든 곳은 <b>0곳</b>입니다.</p>
+  <div class="whip-stats">
+    <div><b>{{ x.overlap_young_n }}곳</b><span>‘영어유치원’ 질문 {{ f.eng_names }}곳 ∩ ‘아이들이 다니기 좋은 영어학원은?’ 질문 {{ x.acad_entities[0] }}곳</span></div>
+    <div><b>{{ x.yuchi_word_count }}곳</b><span>‘영어학원’ 질문 3개에 나온 이름 가운데 ‘유치원’이 든 이름</span></div>
+    <div><b>{{ f.eng_pct }}% vs {{ f.forest_pct }}%</b><span>이름에 ‘유치원’이 든 비율 — ‘영어유치원’ 질문 {{ f.eng_names }}곳 vs ‘숲유치원’ 질문 {{ f.forest_names }}곳</span></div>
+    <div><b>0원</b><span>학원법 별표 4 — 1년 원비 1,854만원(교육부 조사 월 154.5만원×12)이 총 교습시간 1/2 지나면 환불액</span></div>
+  </div>
+  <p class="whip-src">출처: GenRank.com {{ meta.week_label }} — <a href="{{ genrank_q(x.q_young.slug) }}" target="_blank" rel="noopener">“{{ x.q_young.text }}”</a> · <a href="{{ genrank_q(x.q_high.slug) }}" target="_blank" rel="noopener">“{{ x.q_high.text }}”</a> · <a href="{{ genrank_q(x.q_mid.slug) }}" target="_blank" rel="noopener">“{{ x.q_mid.text }}”</a> · <a href="{{ genrank_c('services-education-english') }}" target="_blank" rel="noopener">영어학원 카테고리</a> · 원비: 교육부 ‘2024 유아 사교육비 시험조사’(2025-03-13) 월 154만 5천원</p>
+</section>
+
 <section class="wrap mylist" id="mylist" aria-labelledby="mylist-title">
-  <h2 id="mylist-title">내가 담은 이름</h2>
-  <p class="section-lead">이름 페이지에서 <b>[내 목록에 담기]</b>를 누르면 이 브라우저에만 남습니다. 다음 새 측정({{ meta.next_week_start }})에 AI가 부른 횟수가 바뀌었는지 다시 보러 오세요.</p>
+  <h2 id="mylist-title">내가 담은 이름 — 다음 새 측정에 다시 보기</h2>
+  <p class="section-lead">이름 페이지에서 <b>[내 목록에 담기]</b>를 누르면 이 브라우저에만 남습니다. 저장한 호(제{{ meta.week_number }}호)와 비교해 다음 호에 바뀐 횟수를 알려 드립니다.</p>
+  <p class="count-row"><span class="dday" id="dday">다음 새 측정까지 D-{{ dday }}</span> <span class="mylist-meta">이번 호 {{ meta.week_start }} 측정 완료 {{ meta.run_completed_kst }} KST · 다음 측정 {{ meta.next_week_start }} 00:00 KST · 자동 갱신 매주 월요일 07:00 KST (<a href="{{ rel }}about/index.html#refresh">scripts/update-week.yml</a>)</span></p>
   <div id="mylist-body"><p class="fine" id="mylist-empty">아직 담은 이름이 없어요 — 이름 페이지에서 [내 목록에 담기]를 누르면 여기에 쌓입니다.</p></div>
   <p><button type="button" class="btn ghost" id="ics-home" data-ics-title="유치원인 척 새 편 — 내가 담은 이름 다시 보기" data-ics-date="{{ meta.next_week_start }}">다음 새 측정 알림(.ics)</button> <span class="fine">— {{ meta.next_week_start }} 10:00, 이 브라우저에만 저장</span></p>
 </section>
@@ -49,6 +66,7 @@
     <div><span class="stat-num">{{ f.n_names }}</span><span class="stat-label">AI가 이름 댄 곳 (고유)</span></div>
     <div><span class="stat-num">{{ f.eng_yuchiwon }}</span><span class="stat-label">‘유치원’ 이름 (영어유치원 질문)</span></div>
   </div>
+  <p class="fine">‘이름이 오른 횟수’는 GenRank.com API <code>cells_4w</code>({{ meta.four_week_from }}~{{ meta.week_start }} 최근 4주)의 현재 6개 모델 <code>mentions</code> 합입니다. 1순위·응답 원문은 {{ meta.week_start }} 주 응답입니다.</p>
 </section>
 
 <section class="wrap ba" aria-labelledby="ba-title">
@@ -58,7 +76,7 @@
     <article class="ba-col after">
       <p class="ba-label">‘영어유치원’ 질문 {{ f.eng_q }}개 → 이름 {{ f.eng_names }}곳</p>
       <p class="q">“{{ f.eng_qtext[0] }}”</p>
-      <p class="ba-sum">이름에 <b>‘유치원’ {{ f.eng_yuchiwon }}곳</b> · ‘어학원·학원’ {{ f.eng_hagwon }}곳 · 브랜드 {{ f.eng_brand }}곳. ‘영어유치원’이라는 말이 이름에 든 곳 {{ f.eng_word_count }}곳.</p>
+      <p class="ba-sum">이름에 <b>‘유치원’ {{ f.eng_yuchiwon }}곳({{ f.eng_pct }}%)</b> · ‘어학원·학원’ {{ f.eng_hagwon }}곳 · 브랜드 {{ f.eng_brand }}곳. 이름 자체가 ‘영어유치원’인 곳 {{ f.eng_word_count }}곳. 1순위 ‘유치원’ 이름 <b>0곳</b>.</p>
       <ol class="top3">
         {% for r in f.eng_top_recs[:4] %}
         <li><span class="rk">{{ loop.index }}</span><span class="nm"><a href="{{ rel }}n/{{ r.slug }}/index.html">{{ r.name }}</a>{% if r.class == 'name_engyuchi' %}<span class="tag tag-ask">영어유치원</span>{% elif r.class == 'name_nori' %}<span class="tag tag-ask">놀이학교</span>{% elif r.class == 'hagwon' %}<span class="tag tag-zero">학원</span>{% endif %}</span><span class="mt">{{ r.mentions }}번 · <a href="{{ genrank_e(r.eslug) }}" target="_blank" rel="noopener">GenRank</a></span></li>
@@ -69,7 +87,7 @@
     <article class="ba-col">
       <p class="ba-label">‘숲유치원·생태유치원’ 질문 → 이름 {{ f.forest_names }}곳</p>
       <p class="q">“{{ f.forest_qtext[0] }}”</p>
-      <p class="ba-sum">이름에 <b>‘유치원’ {{ f.forest_yuchiwon }}곳</b>({{ f.forest_names }}곳 중) — 세종 솔빛숲유치원, 린덴바움유치원처럼 <b>유치원 이름</b>이 나옵니다. 같은 ‘유치원’이라도 영어유치원 질문과 다릅니다.</p>
+      <p class="ba-sum">이름에 <b>‘유치원’ {{ f.forest_yuchiwon }}곳({{ f.forest_pct }}%)</b> — 세종 솔빛숲유치원, 린덴바움유치원처럼 <b>유치원 이름</b>이 나옵니다. 같은 ‘유치원’이라도 영어유치원 질문({{ f.eng_pct }}%)과 다릅니다.</p>
       <ol class="top3">
         {% for r in f.forest_top_recs[:3] %}
         <li><span class="rk">{{ loop.index }}</span><span class="nm"><a href="{{ rel }}n/{{ r.slug }}/index.html">{{ r.name }}</a></span><span class="mt">{{ r.mentions }}번 · <a href="{{ genrank_e(r.eslug) }}" target="_blank" rel="noopener">GenRank</a></span></li>
@@ -81,43 +99,70 @@
 </section>
 
 <section class="wrap" aria-labelledby="findings-title">
-  <h2 id="findings-title">이번 주 발견</h2>
+  <h2 id="findings-title">이번 주 발견 5건</h2>
   <ol class="findings">
     <li><span class="fnum">01</span><div class="fbody">
-      <h3>‘영어유치원’을 물으니 ‘유치원’을 단 이름이 {{ f.eng_yuchiwon }}곳 나왔다</h3>
-      <p>영어유치원 질문 {{ f.eng_q }}개(“{{ f.eng_qtext[0] }}”, “{{ f.eng_qtext[1] }}”)에서 AI 6곳이 댄 이름은 <b>{{ f.eng_names }}곳</b>(엔티티 {{ f.eng_entities }}개). 그중 이름에 ‘유치원’이 들어간 곳 <b>{{ f.eng_yuchiwon }}곳</b> — 이 가운데 <b>{{ f.eng_word_count }}곳</b>은 이름 자체가 ‘○○ 영어유치원’입니다. 이름을 댄 응답 {{ f.first_stats.eng.answered }}개 중 <b>1순위에 ‘유치원’ 이름은 0곳</b>(ECC·폴리어학원·서강 SLP…). 교육부는 “영어유치원은 잘못된 표현, 유치원이 아닙니다! 학원입니다”라고 밝힙니다. <a href="{{ genrank_q(f.eng_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>
+      <h3>AI에게 ‘영어유치원’은 ‘영어학원’ — 같은 주 두 질문에 이름 {{ x.overlap_young_n }}곳이 겹쳤다</h3>
+      <p>‘영어유치원’ 질문 {{ f.eng_q }}개에서 AI 6곳이 댄 이름 {{ f.eng_names }}곳과, 같은 주 <b>‘아이들이 다니기 좋은 영어학원은?’</b> 질문에서 댄 이름 {{ x.acad_entities[0] }}곳 가운데 <b>{{ x.overlap_young_n }}곳</b>이 겹칩니다 — {{ x.overlap_young_names }}. ‘영어유치원’ 질문 1순위 응답 {{ x.eng_first_n }}개 가운데 {{ x.eng_top3_hits }}개가 ECC·폴리어학원·서강 SLP였고, 이 셋은 ‘가장 좋은 영어학원은 어디인가요?’ 질문에도 나옵니다. ‘영어학원’ 질문 3개(이름 {{ x.acad_entities[0] }}·{{ x.acad_entities[1] }}·{{ x.acad_entities[2] }}곳)에 ‘유치원’ 이름은 <b>0곳</b>입니다. <a href="{{ genrank_q(x.q_young.slug) }}" target="_blank" rel="noopener">GenRank 영어학원 질문</a></p></div></li>
     <li><span class="fnum">02</span><div class="fbody">
-      <h3>‘놀이학교’를 물으니 ‘놀이학교’ 이름이 {{ f.nori_nori }}곳</h3>
-      <p>놀이학교 질문 {{ f.nori_q }}개에서 이름 <b>{{ f.nori_names }}곳</b>(엔티티 {{ f.nori_entities }}개). 이름에 ‘놀이학교’가 들어간 곳 {{ f.nori_nori }}곳(하바 놀이학교, 숲마루놀이학교 등) · 이름을 댄 응답 {{ f.first_stats.nori.answered }}개 중 1순위 ‘놀이학교’ 이름은 0곳. 교육부는 “○○영어유치원 또는 ○○놀이학교 등 유치원 또는 이와 유사한 명칭을 사용하는 것은 위법”이라고 밝혔습니다. <a href="{{ genrank_q(f.nori_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>
+      <h3>‘숲유치원’을 물으면 ‘유치원’ 이름 {{ f.forest_pct }}% · ‘영어유치원’을 물으면 {{ f.eng_pct }}%</h3>
+      <p>“{{ f.forest_qtext[0] }}” 응답에서 AI는 세종 솔빛숲유치원(14번), 린덴바움유치원(6번)처럼 <b>진짜 유치원 이름</b>을 댔습니다 — {{ f.forest_names }}곳 중 ‘유치원’ {{ f.forest_yuchiwon }}곳. 몬테소리·발도르프 질문은 {{ f.mont_names }}곳 중 {{ f.mont_yuchiwon }}곳({{ f.mont_pct }}%). 같은 카테고리에서 AI가 ‘유치원’이라는 말을 아는 이름과 모르는 이름을 가릅니다. <a href="{{ genrank_q(f.forest_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a> · <a href="{{ genrank_q(f.mont_qs[0]) }}" target="_blank" rel="noopener">몬테소리 질문</a></p></div></li>
     <li><span class="fnum">03</span><div class="fbody">
-      <h3>‘국제학교 유치부’를 물으면 ‘유치원’이 0곳 — 전부 학교 이름</h3>
-      <p>“{{ f.intl_qtext[0] }}” 질문에서 AI 6곳이 댄 이름 <b>{{ f.intl_names }}곳</b>은 전부 국제학교·외국인학교(Seoul Foreign School, 송도 채드윅 국제학교, NLCS Jeju…). ‘유치원’ 이름은 0곳입니다. <a href="{{ genrank_q(f.intl_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>
+      <h3>‘영어유치원’ 질문 1순위 ‘유치원’ 이름은 0곳 — ECC·폴리어학원·서강 SLP</h3>
+      <p>영어유치원 질문 {{ f.eng_q }}개에서 AI 6곳이 댄 이름 <b>{{ f.eng_names }}곳</b>(엔티티 {{ f.eng_entities }}개). 이름에 ‘유치원’이 들어간 곳 <b>{{ f.eng_yuchiwon }}곳</b> — 이 가운데 <b>{{ f.eng_word_count }}곳</b>은 이름 자체가 ‘○○ 영어유치원’, 나머지 {{ f.eng_hagwon }}곳은 ‘학원’입니다. 이름을 댄 응답 {{ f.first_stats.eng.answered }}개 중 <b>1순위에 ‘유치원’ 이름은 0곳</b>. <a href="{{ genrank_q(f.eng_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>
     <li><span class="fnum">04</span><div class="fbody">
       <h3>‘어린이집·유치원 브랜드’를 물으면 AI는 “브랜드로 꼽기 어렵다”고 답했다</h3>
       <p>“{{ f.trust_qtext[0] if f.trust_qtext else '가장 믿을 만한 어린이집·유치원 브랜드는?' }}” 질문 응답 {{ f.trust_resp }}개 중 이름을 댄 응답은 <b>{{ f.trust_answered }}개</b> — 그 하나(Google AI 개요)가 댄 5곳은 {{ f.trust_names|join(', ') }}로 <b>모두 영어학원 브랜드</b>였습니다. 응답 자체가 없는 질문 {{ f.n_zero_q }}개는 숫자에서 빠졌습니다. <a href="{{ genrank_q(f.trust_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a></p></div></li>
     <li><span class="fnum">05</span><div class="fbody">
-      <h3>‘숲유치원’ 질문에서는 ‘유치원’ 이름이 {{ f.forest_yuchiwon }}곳 — {{ f.forest_names }}곳 중</h3>
-      <p>“{{ f.forest_qtext[0] }}” 응답에서 AI는 세종 솔빛숲유치원(14번), 린덴바움유치원(6번)처럼 <b>진짜 유치원 이름</b>을 댔습니다. 몬테소리·발도르프 질문도 {{ f.mont_names }}곳 중 ‘유치원’ {{ f.mont_yuchiwon }}곳. 같은 카테고리에서 AI가 ‘유치원’이라는 말을 아는 이름과 모르는 이름을 가릅니다. <a href="{{ genrank_q(f.forest_qs[0]) }}" target="_blank" rel="noopener">GenRank 질문</a> · <a href="{{ genrank_q(f.mont_qs[0]) }}" target="_blank" rel="noopener">몬테소리 질문</a></p></div></li>
+      <h3>‘놀이학교’ 질문 1순위 ‘놀이학교’ 이름 0곳 · ‘국제학교 유치부’엔 ‘유치원’ 0곳</h3>
+      <p>‘놀이학교’ 질문 {{ f.nori_q }}개에서 이름 <b>{{ f.nori_names }}곳</b> 중 이름에 ‘놀이학교’ {{ f.nori_nori }}곳, 1순위 ‘놀이학교’ 이름은 0곳(위즈아일랜드 4, 킨더슐레…). “{{ f.intl_qtext[0] }}” 질문은 이름 {{ f.intl_names }}곳 전부 국제학교·외국인학교(Seoul Foreign School 15, 송도 채드윅 15…). <a href="{{ genrank_q(f.nori_qs[0]) }}" target="_blank" rel="noopener">놀이학교 질문</a> · <a href="{{ genrank_q(f.intl_qs[0]) }}" target="_blank" rel="noopener">국제학교 질문</a></p></div></li>
   </ol>
 </section>
 
 <section class="wrap" aria-labelledby="diff-title">
   <h2 id="diff-title">유치원이 아니면 무엇이 달라지나</h2>
   <ol class="diff-list">
-    <li><b>명칭:</b> 유아교육법 제28조의2 — 유치원이 아니면 ‘유치원’ 또는 이와 비슷한 이름을 쓸 수 없습니다. 어기면 500만원 이하 과태료(제35조). 교육부는 “영어유치원은 잘못된 표현, ‘유아대상 영어학원’으로 불러 달라”고 안내합니다. <a href="{{ official.edu_card }}" target="_blank" rel="noopener">교육부 카드뉴스(2023-02-16)</a></p></li>
+    <li><b>명칭:</b> 유아교육법 제28조의2 — 유치원이 아니면 ‘유치원’ 또는 이와 비슷한 이름을 쓸 수 없습니다. 어기면 500만원 이하 과태료(제35조). 교육부는 “영어유치원은 잘못된 표현, ‘유아대상 영어학원’으로 불러 달라”고 안내합니다. <a href="{{ official.edu_card }}" target="_blank" rel="noopener">교육부 카드뉴스(2023-02-16)</a></li>
     <li><b>지원:</b> 유치원(누리과정 유아학비)·어린이집(보육료) 지원 대상이 아닙니다. 교육부는 명칭 사용으로 “누리과정 지원에서 누락되는 피해”가 생긴다고 밝혔습니다. <a href="{{ official.edu_2017 }}" target="_blank" rel="noopener">교육부 보도자료(2017-12-15)</a></li>
     <li><b>학원법 적용:</b> 교습비는 시·도 조례의 상한 기준을 받고, 명칭·수강료·급식비·재료비는 공개해야 합니다(<a href="{{ official.portal_hagwon }}" target="_blank" rel="noopener">나이스 학원민원서비스</a>·교육청 게시). 환불은 학원법 시행령 제18조·별표 4 기준 — <a href="{{ rel }}refund/index.html">환불 계산기</a>.</li>
+    <li><b>환불 위험:</b> 학원법 시행령 별표 4 — 총 교습시간의 <b>1/2이 지나면 교습비를 돌려받지 못합니다</b>. 교육부 ‘2024 유아 사교육비 시험조사’(2025-03-13)의 영어학원(영어유치원) 월평균 비용 <b>154만 5천원</b>으로 1년(12개월)을 계산하면 <b>1,854만원</b> — 6개월이 지난 뒤 그만두면 환불액이 <b>0원</b>입니다.</li>
     <li><b>2026년 새 규칙:</b> 교육부 ‘영유아 사교육 대응 방안’(2026-04-01) — 레벨테스트 금지(학원법 개정 국회 본회의 통과 2026-03-12), 유해교습행위·과대·허위광고 금지 추진. <a href="{{ official.edu_2026 }}" target="_blank" rel="noopener">교육부 보도자료</a></li>
   </ol>
+</section>
+
+<section class="wrap" id="pages" aria-labelledby="pages-title">
+  <h2 id="pages-title">주소마다 제목·설명·공유 그림이 다릅니다 — 정적 HTML {{ n_pages }}쪽</h2>
+  <p class="section-lead">빌드 때 쪽마다 <code>&lt;title&gt;</code>, <code>&lt;meta name="description"&gt;</code>, <code>og:image</code>, <code>canonical</code>를 그 내용에 맞게 따로 넣습니다. 전체 목록은 <a href="{{ rel }}pages/index.html">주소 지도({{ n_pages }}쪽)</a>와 <a href="{{ rel }}sitemap.xml">sitemap.xml</a>.</p>
+  <div class="table-scroll">
+  <table class="pages-table">
+    <thead><tr><th scope="col">주소</th><th scope="col">그 쪽의 &lt;title&gt;</th><th scope="col">og:image</th></tr></thead>
+    <tbody>
+    {% for p in page_samples %}<tr><td><a href="{{ rel }}{{ p.href }}">{{ p.path }}</a></td><td>{{ p.title }}</td><td class="og">{{ p.og }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">한국어 검색·AI 검색이 읽도록 첫 HTML에 본문 전체가 들어 있고, robots.txt는 전체 허용·noindex는 404 한 쪽뿐입니다. 이름 {{ f.n_names }}쪽·질문 {{ f.n_questions }}쪽·환불·근거·주소 지도.</p>
+</section>
+
+<section class="wrap" id="states" aria-labelledby="states-title">
+  <h2 id="states-title">느린 응답·빈 결과·오류가 나면 이렇게 알려 드립니다</h2>
+  <ul class="state-list">
+    <li><span class="tag tag-ask">느린 응답</span> “찾는 중…” → 1.2초 지나면 “생각보다 오래 걸리고 있어요 — 이름 목록을 불러오는 중입니다…”. <a href="{{ rel }}index.html?sim=slow">3.2초 늦춰 보기 (?sim=slow)</a></li>
+    <li><span class="tag">빈 결과</span> “AI가 댄 이름 {{ f.n_names }}개에서 찾지 못했어요. 그래도 이름 규칙으로 판정합니다”. <a href="{{ rel }}index.html?sim=empty">0건 검색 보기 (?sim=empty)</a></li>
+    <li><span class="tag tag-zero">오류</span> “이름 목록을 불러오지 못했어요. 새로고침하거나 이름을 직접 넣어 확인해 주세요.” + [다시 불러오기]. <a href="{{ rel }}index.html?sim=datafail">목록 실패 보기 (?sim=datafail)</a> · <a href="{{ rel }}index.html?sim=error">오류 보기 (?sim=error)</a></li>
+    <li><span class="tag">빈 입력</span> “이름을 넣어 주세요.” · 환불 계산기: “월 교습비·전체 개월·지난 개월·이번 달 비율을 다시 넣어 주세요”.</li>
+  </ul>
+  <p class="fine">API 오류(빌드 때): <code>fetch_genrank.py</code>가 429/503이면 <code>Retry-After</code>만큼 기다려 최대 5회 다시 보내고, 그래도 실패하면 빌드를 멈추고 이전 호 스냅샷을 그대로 둡니다.</p>
 </section>
 
 <section class="wrap" aria-labelledby="how-title">
   <h2 id="how-title">쓰는 순서</h2>
   <ol class="steps">
-    <li><b>이름을 확인합니다.</b> AI가 알려 준 이름을 위 입력칸에 넣거나, <a href="{{ rel }}names/index.html">AI가 댄 이름 {{ f.n_names }}곳</a>에서 고릅니다.</li>
-    <li><b>판정을 봅니다.</b> 이름에 ‘유치원’·‘놀이학교’가 있어도 유치원이 아니라는 교육부 기준, 이름이 나온 질문과 AI 횟수, GenRank.com 원문 링크.</li>
+    <li><b>이름을 확인합니다.</b> AI가 알려 준 이름을 위 입력칸에 넣으면 <b>영유 판정 영수증</b>이 나옵니다. <a href="{{ rel }}names/index.html">AI가 댄 이름 {{ f.n_names }}곳</a>에서 골라도 됩니다.</li>
+    <li><b>영수증을 봅니다.</b> 판정 도장, AI 6곳이 부른 횟수(최근 4주), ‘영어학원’ 질문에도 나왔는지, 월 원비를 넣은 환불 위험액, GenRank.com 원문 링크.</li>
     <li><b>직접 확인합니다.</b> <a href="{{ official.portal_child }}" target="_blank" rel="noopener">유치원알리미</a>에서 그 이름이 유치원으로 검색되는지, <a href="{{ official.portal_hagwon }}" target="_blank" rel="noopener">학원민원서비스</a>에서 교습비 게시와 등록 정보를 봅니다.</li>
-    <li><b>결제 전 환불을 계산합니다.</b> <a href="{{ rel }}refund/index.html">환불 계산기</a>에서 학원법 시행령 별표 4 기준 반환액을 미리 봅니다. 다음 새 측정 {{ meta.next_week_start }}.</li>
+    <li><b>결제 전 환불을 계산합니다.</b> <a href="{{ rel }}refund/index.html">환불 계산기</a>에서 학원법 시행령 별표 4 기준 반환액을 미리 봅니다. 내 목록에 담고 다음 새 측정 {{ meta.next_week_start }}에 다시 오세요.</li>
   </ol>
 </section>
 {% endblock %}
