@@ -102,7 +102,7 @@ python3 scripts/check_site.py --out .
 - 사이트(HTML)는 이 스냅샷만 읽습니다. 런타임에 API를 부르지 않습니다.
 
 ### 주간 갱신 (자동)
-`.github/workflows/update-dday-genrank.yml` (저장소 루트) — **매주 월요일 07:00 KST**(일요일 22:00 UTC)와 수동 `workflow_dispatch`:
+`.github/workflows/update-dday-genrank.yml` (저장소 루트, 이 저장소에서는 `dday-decision/.github/workflows/update-dday-genrank.yml`에 동일 파일로 준비 — GitHub App `workflows` 권한 제약으로 루트 경로는 소유자가 한 번 옮겨 두면 됩니다) — **매주 월요일 07:00 KST**(일요일 22:00 UTC)와 수동 `workflow_dispatch`:
 1. `GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}` 로 `python3 dday-decision/scripts/fetch_genrank.py --fresh` → `/runs`에서 새 `completed` 한국어 에디션 확인 → 9개 엔드포인트 호출 → `dday-decision/data/snapshot.json` 갱신
 2. `build_site.py --out dday-decision` 로 `dday-decision/`의 정적 사이트 전체 재생성 → `check_site.py` 점검 → 변경분 커밋·푸시
 3. 시크릿이 없으면 건너뜁니다. (한국어 지수는 매주 일요일 00:00 KST 새 주차 시작, 실행이 `completed`가 되면 숫자 확정)
@@ -189,7 +189,7 @@ dday-decision/
   data/snapshot.json  2026년 52주차 GenRank.com 스냅샷 (API 응답 정리본 + meta.endpoints, 비밀값 없음)
   screenshots/        desktop-home.png · mobile-home.png · desktop-item.png · mobile-item.png
   requirements.txt · README.md
-../.github/workflows/update-dday-genrank.yml   매주 월요일 07:00 KST 자동 갱신 (Secrets: GENRANK_API_KEY)
+.github/workflows/update-dday-genrank.yml      매주 월요일 07:00 KST 자동 갱신 (Secrets: GENRANK_API_KEY) — 저장소 루트로 옮기면 활성화
 ```
 
 ---

@@ -134,9 +134,10 @@ def main() -> int:
             errors.append(f"snapshot meta missing {k}")
     if not os.path.exists(os.path.join(APP, "scripts", "fetch_genrank.py")):
         errors.append("scripts/fetch_genrank.py (API v2 caller) is missing")
-    wf = os.path.join(APP, "..", ".github", "workflows", "update-dday-genrank.yml")
-    if not os.path.exists(wf):
-        warnings.append("root .github/workflows/update-dday-genrank.yml not found next to the app")
+    wf_root = os.path.join(APP, "..", ".github", "workflows", "update-dday-genrank.yml")
+    wf_nested = os.path.join(APP, ".github", "workflows", "update-dday-genrank.yml")
+    if not (os.path.exists(wf_root) or os.path.exists(wf_nested)):
+        warnings.append("weekly workflow update-dday-genrank.yml not found (.github/workflows next to the app or inside it)")
 
     print(f"pages checked: {pages} (+404), sitemap urls: {len(locs)}, html files: {len(html_files)}")
     print(f"snapshot week: {meta.get('week_label')} ({meta.get('week_start')}), fetched {meta.get('fetched_at')}")
