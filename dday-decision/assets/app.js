@@ -371,8 +371,8 @@
       ctx.beginPath(); ctx.moveTo(72, y + rowH - 0.5); ctx.lineTo(W - 72, y + rowH - 0.5); ctx.stroke();
     });
     ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(72, H - 108); ctx.lineTo(W - 72, H - 108); ctx.stroke();
-    ctx.fillStyle = muted; ctx.font = '400 22px "Noto Sans KR", sans-serif';
-    ctx.fillText("판정은 GenRank.com 공개 지수로 계산한 참고 의견 · konenne00-debug.github.io/konenne-toolkit/dday-decision", 72, H - 84);
+    ctx.fillStyle = muted; ctx.font = '400 20px "Noto Sans KR", sans-serif';
+    ctx.fillText(fitText(ctx, "판정은 GenRank.com 공개 지수로 계산한 참고 의견 · konenne00-debug.github.io/konenne-toolkit/dday-decision", W - 144), 72, H - 84);
     c.toBlob(function (blob) {
       if (blob) { downloadBlob(blob, "dday-" + state.scenario + "-" + iso(state.date) + ".png"); toast("공유 이미지(PNG)를 내려받았어요"); }
     }, "image/png");
