@@ -215,6 +215,23 @@ def main() -> None:
 
     alias_diff = [{"slug": r["slug"], "name": r["name"], "spoken": r["spoken"]} for r in regions if r["alias_diff"]]
 
+    # 동네 미용실 답변 150개에서 무엇을 말했나 (응답 단위 낱말 포함 횟수) — fetch_genrank.KW_TERMS 순서
+    kw_terms = ["영업시간", "전화", "주차", "가격", "예약", "할인", "후기", "리뷰", "환불", "취소"]
+    kw_resp = [0] * len(kw_terms)
+    kw_dist = [0] * len(kw_terms)
+    for k, rec in regional.items():
+        hit = [False] * len(kw_terms)
+        for res in rec["responses"]:
+            kw = res.get("kw") or []
+            for i in range(len(kw_terms)):
+                if i < len(kw) and kw[i]:
+                    kw_resp[i] += 1
+                    hit[i] = True
+        for i in range(len(kw_terms)):
+            if hit[i]:
+                kw_dist[i] += 1
+    kw_district = [{"term": kw_terms[i], "responses": kw_resp[i], "districts": kw_dist[i]} for i in range(len(kw_terms))]
+
     # ask-back quote examples (canonical question of each local category)
     askback_quotes = []
     for c in local:
@@ -253,6 +270,8 @@ def main() -> None:
             for m in models if m["short"] in ("GPT-6 Luna", "네이버 AI탭")
         },
         "askback_quotes": askback_quotes,
+        "kw_district": kw_district,
+        "kw_total_responses": n_models_total,
     }
 
     endpoints = [

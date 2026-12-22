@@ -74,6 +74,7 @@ def main() -> None:
     regions = snap["regions"]
     national = snap["national"]
     findings = dict(snap["findings"])
+    kw_map = {x["term"]: x["responses"] for x in findings["kw_district"]}
 
     cats_by_key = {c["key"]: c for c in cats}
     local_cats = [c for c in cats if c["is_local"]]
@@ -98,6 +99,7 @@ def main() -> None:
             "top1_models": top1["models"] if top1 else 0,
             "n_entities": rec["n_entities"],
             "n_answered": rec["n_answered"],
+            "qslug": rec["slug"],
         })
     byslug = {d["slug"]: d for d in districts}
     districts_sorted = sorted(districts, key=lambda d: (not d["alias_diff"], d["parent_name"] != "서울특별시", d["name"]))
@@ -200,6 +202,7 @@ def main() -> None:
     render("home.html", {
         "f": findings, "districts": districts, "districts_sorted": districts_sorted, "byslug": byslug,
         "canon": canon_hair, "gangnam": gangnam, "hair": hair, "local_cats": local_cats, "other_cats": other_cats,
+        "kw_map": kw_map,
     }, "index.html", "/", None, "home", {})
 
     # districts list
@@ -213,7 +216,7 @@ def main() -> None:
     render("categories.html", {"local_cats": local_cats, "other_cats": other_cats, "f": findings, "total_q": total_q}, "c/index.html", "/c/", None, "categories", {})
 
     # about
-    render("about.html", {"models": models, "f": findings, "total_q": total_q, "total_resp": total_resp}, "about/index.html", "/about/", None, "about", {})
+    render("about.html", {"models": models, "f": findings, "total_q": total_q, "total_resp": total_resp, "canon": canon_hair, "gangnam": gangnam, "hair": hair}, "about/index.html", "/about/", None, "about", {})
 
     # district pages
     for d in districts:
@@ -230,7 +233,7 @@ def main() -> None:
         )
         render("region.html", {
             "r": r, "rec": rec, "top": rec["top"], "other_districts": others, "hair": hair,
-            "districts": districts, "byslug": byslug,
+            "districts": districts, "byslug": byslug, "f": findings, "kw_map": kw_map,
         }, f"d/{d['slug']}/index.html", f"/d/{d['slug']}/", None, og_name, og_kw)
 
     # category pages

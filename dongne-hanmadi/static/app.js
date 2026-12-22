@@ -57,6 +57,9 @@
             });
           }
           regionIndex = arr;
+          if (!arr.length) {
+            setStatus("pick-status", "동네 목록을 불러오지 못했어요. 새로고침하거나 아래 칩으로 골라 주세요.");
+          }
           return arr;
         });
     }
@@ -364,6 +367,37 @@
         toast("캘린더 파일을 만들지 못했어요.");
       }
     });
+  }
+
+  /* ---------- 상태 시험 (?sim=datafail|slow|empty) ---------- */
+  var sim = "";
+  try { sim = new URLSearchParams(location.search).get("sim") || ""; } catch (e) {}
+  if (sim === "datafail" && document.getElementById("pick-status")) {
+    setStatus("pick-status", "동네 목록을 불러오지 못했어요. 새로고침하거나 아래 칩으로 골라 주세요.");
+  } else if (sim === "empty" && document.getElementById("pick-form")) {
+    var simInput = document.getElementById("region-input");
+    if (simInput) { simInput.value = "없는동네"; form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); }
+  } else if (sim === "slow") {
+    var simGeo = document.getElementById("geo-btn");
+    if (simGeo) {
+      simGeo.addEventListener("click", function (ev) {
+        ev.stopImmediatePropagation();
+        setStatus("pick-status", "위치를 확인하는 중…");
+        setTimeout(function () { setStatus("pick-status", "위치 확인이 늦어요. 직접 동네를 고르세요."); }, 4000);
+      }, true);
+    }
+  }
+
+  /* ---------- 다음 새 측정까지 D-day ---------- */
+  var cd = document.getElementById("countdown");
+  if (cd) {
+    var next = cd.getAttribute("data-next") || "";
+    if (next) {
+      var target = new Date(next + "T00:00:00+09:00");
+      var now = new Date();
+      var days = Math.ceil((target - now) / 86400000);
+      cd.textContent = days > 0 ? "다음 새 측정(새 에디션) " + next + " · D-" + days : "새 측정일(" + next + ")이 지났어요 — 다음 갱신을 기다리는 중입니다.";
+    }
   }
 
   /* ---------- 새 에디션 안내 ---------- */

@@ -83,6 +83,10 @@ def main() -> int:
         if pg.locator("h1").inner_text() != "청량리 미용실 추천해 줘":
             failures.append("region h1 mismatch after search")
         pg.wait_for_timeout(200)
+        print("call30 steps:", pg.locator(".call30 .steps li").count(), "| copy-inline:", pg.locator(".copy-inline").count())
+        pg.locator(".copy-inline").first.click()
+        pg.wait_for_timeout(300)
+        print("copy-inline status:", pg.locator("#page-status").inner_text()[:50])
         pg.screenshot(path=os.path.join(SHOT_DIR, "desktop-region.png"))
         ov = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         print("desktop region overflow:", ov)
@@ -137,6 +141,30 @@ def main() -> int:
         print("saved-line visible on home:", saved_visible)
         if not saved_visible:
             failures.append("saved-line not visible after saving")
+
+        # sim states: datafail / empty / slow
+        pg.goto(BASE + "/index.html?sim=datafail", wait_until="networkidle")
+        pg.wait_for_timeout(200)
+        st_df = pg.locator("#pick-status").inner_text()
+        print("sim=datafail:", st_df[:60])
+        if "불러오지 못했어요" not in st_df:
+            failures.append("sim=datafail message missing")
+        pg.goto(BASE + "/index.html?sim=empty", wait_until="networkidle")
+        pg.wait_for_timeout(400)
+        st_em = pg.locator("#pick-status").inner_text()
+        print("sim=empty:", st_em[:50])
+        if "이번 호에 없어요" not in st_em:
+            failures.append("sim=empty message missing")
+        pg.goto(BASE + "/index.html?sim=slow", wait_until="networkidle")
+        pg.click("#geo-btn")
+        st_sl1 = pg.locator("#pick-status").inner_text()
+        pg.wait_for_timeout(4300)
+        st_sl2 = pg.locator("#pick-status").inner_text()
+        print("sim=slow:", st_sl1[:20], "→", st_sl2[:40])
+        if "늦어요" not in st_sl2:
+            failures.append("sim=slow message missing")
+        cd = pg.locator("#countdown").inner_text()
+        print("countdown:", cd[:50])
 
         # other pages desktop
         for path, shot in [

@@ -1,0 +1,2 @@
+# 동네 한 마디 — 매주 월요일 07:00 KST 자동 갱신 (crontab -e 에 추가)
+# 0 22 * * 0  GENRANK_API_KEY=... bash /path/to/konenne-toolkit/dongne-hanmadi/scripts/refresh_week.sh >> /tmp/dongne-refresh.log 2>&1

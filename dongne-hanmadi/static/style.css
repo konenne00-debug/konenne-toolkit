@@ -150,6 +150,8 @@ td.num, th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 /* ---------- steps ---------- */
 .steps { padding-left: 1.25em; max-width: 48em; }
 .steps li { padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+.copy-inline { font-family: var(--sans); font-size: 12.5px; border: 1px solid var(--rule-strong); background: transparent; color: var(--ink-soft); padding: 1px 8px; cursor: pointer; border-radius: 0; vertical-align: baseline; }
+.copy-inline:hover { border-color: var(--seal); color: var(--seal); }
 
 /* ---------- page heads ---------- */
 .crumb { font-size: 13px; color: var(--muted); padding-top: 18px; }

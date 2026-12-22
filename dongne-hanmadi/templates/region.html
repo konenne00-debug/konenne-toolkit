@@ -14,7 +14,7 @@
   <header class="page-head">
     <p class="kicker">{{ r.parent_name or "" }} {{ r.name }} · 미용실 · GenRank.com {{ meta.week_label }} ({{ meta.week_start }} 측정)</p>
     <h1>{{ rec.text }}</h1>
-    <p class="lead-in">AI에게 말하는 이름은 <b>{{ r.spoken }}</b>{% if r.alias_diff %}<span class="tag tag-diff">‘{{ r.name }}’와 다름</span>{% endif %}. 이 문장을 그대로 복사해 ChatGPT·네이버 AI·Gemini에 붙여 넣으세요.</p>
+    <p class="lead-in">AI에게 말하는 이름은 <b>{{ r.spoken }}</b>{% if r.alias_diff %}<span class="tag tag-diff">‘{{ r.name }}’와 다름</span>{% endif %}. 이 문장을 그대로 복사해 ChatGPT·네이버 AI·Gemini에 붙여 넣으세요. <span class="fine">질문 원문 <a href="{{ genrank_q(rec.slug) }}" target="_blank" rel="noopener">GenRank.com 「{{ rec.text }}」</a> · <a href="{{ genrank_c(hair.key) }}" target="_blank" rel="noopener">미용실 업종</a></span></p>
     <div class="actions">
       <button type="button" class="btn copy-btn" data-copy="{{ rec.text }}">한 줄 복사</button>
       <button type="button" class="btn ghost save-btn" data-save-region="{{ r.slug }}" data-save-name="{{ r.spoken }}">내 동네로 저장</button>
@@ -29,6 +29,15 @@
     <div><span class="stat-num">{{ rec.n_entities }}</span><span class="stat-label">이름이 오른 가게</span></div>
     <div><span class="stat-num">{{ rec.top[0].mentions }}</span><span class="stat-label">1위가 이름이 오른 횟수</span></div>
     <div><span class="stat-num">{{ rec.top[0].models }}/6</span><span class="stat-label">1위를 부른 AI</span></div>
+  </section>
+
+  <section class="call30" aria-labelledby="call30-title">
+    <h2 id="call30-title">전화하기 전 30초</h2>
+    <ol class="steps">
+      <li><b>AI에 한 줄을 붙여 넣습니다.</b> 위 [한 줄 복사] → ChatGPT·네이버 AI·Gemini. 그 답과 이 페이지를 견줘 보세요 — <a href="{{ genrank_q(rec.slug) }}" target="_blank" rel="noopener">GenRank.com 질문 원문</a>.</li>
+      <li><b>1위 이름을 복사해 지도에서 확인합니다.</b> <b>{{ top[0].name }}</b> <button type="button" class="copy-inline" data-copy="{{ top[0].name }}">이름 복사</button> → <a href="{{ naver_map(top[0].name ~ ' ' ~ r.spoken) }}" target="_blank" rel="noopener">네이버 지도</a> · <a href="{{ kakao_map(top[0].name ~ ' ' ~ r.spoken) }}" target="_blank" rel="noopener">카카오맵</a> · <a href="{{ genrank_e(top[0].slug) }}" target="_blank" rel="noopener">GenRank 브랜드</a></li>
+      <li><b>전화로 세 가지를 묻습니다.</b> 이번 호 25개 동네 AI 답변 {{ f.kw_total_responses }}개에서 ‘영업시간’이 나온 답은 <b>{{ kw_map['영업시간'] }}개</b>, ‘전화’는 <b>{{ kw_map['전화'] }}개</b>, ‘환불’·‘취소’는 <b>{{ kw_map['환불'] + kw_map['취소'] }}개</b>였습니다. AI 답만 믿지 말고 <button type="button" class="copy-inline" data-copy="{{ r.spoken }} 미용실 예약 문의: 오늘 예약 가능한 시간이 있나요? 커트 가격과 걸리는 시간, 주차·위치를 알려 주세요.">전화할 말 복사</button> → “오늘 예약 되나요 · 가격과 시간 · 주차·위치”.</li>
+    </ol>
   </section>
 
   <section aria-labelledby="top-title">

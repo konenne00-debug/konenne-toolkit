@@ -16,11 +16,32 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="동네 한 마디 — AI는 동네를 말해야 가게를 말한다">
+  <meta name="twitter:description" content="AI 6곳에 '미용실 추천해 줘'라고만 물으면 동네 업종 128개 질문에서 76번 '어느 지역?'이라고 되묻습니다. 동네 이름 한 마디를 붙이면 6곳이 그 동네 미용실을 부릅니다. GenRank.com 2026년 52주차 응답에서 직접 센 25개 동네 미용실.">
+  <meta name="twitter:image" content="https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/og/home.png">
+  <meta property="og:image:alt" content="동네 한 마디 — AI는 동네를 말해야 가게를 말한다">
   <link rel="icon" href="./static/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/style.css">
+  <style id="tokens">
+    /* 핵심 토큰 — 전체 규칙은 static/style.css (3–17행 색·글꼴 토큰) */
+    :root{--paper:#f3eee0;--ink:#1b1a16;--ink-soft:#4a463b;--muted:#6e6859;--rule:#cfc6af;--rule-strong:#8e8672;--seal:#b33a26;
+      --serif:"Noto Serif KR","Noto Serif CJK KR",serif;--sans:"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;word-break:keep-all}
+    .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+    h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;margin:0}
+    .hero h1{font-weight:900;font-size:clamp(42px,8vw,86px);line-height:1.12;letter-spacing:-.04em}
+    .hl{border-bottom:.11em solid var(--seal)}
+    .ba-grid{display:grid;grid-template-columns:1fr;gap:28px}
+    @media(min-width:880px){.ba-grid{grid-template-columns:1fr 1fr;gap:0 44px}}
+    .findings li{display:grid;grid-template-columns:1fr;gap:0 18px;border-bottom:1px solid var(--rule);padding:16px 0}
+    @media(min-width:720px){.findings li{grid-template-columns:56px 1fr}}
+    .stat-row{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+    @media(min-width:760px){.stat-row{grid-template-columns:repeat(4,1fr)}}
+    .btn{font:500 14.5px/1.3 var(--sans);padding:11px 16px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:0;cursor:pointer}
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,7 +84,7 @@
     <p class="kicker">GenRank.com 2026년 52주차 · 미용실 25개 동네 · 2026-12-20 측정</p>
     <h1>AI는 동네를 말해야<br><span class="hl">가게를 말한다</span></h1>
     <p class="lead">AI 6곳에 <b>“미용실 추천해 줘”</b>라고만 물으면, 동네가 필요한 11개 업종·128개 질문에서 <b>76번</b> “어느 지역?”이라고 되묻습니다. 동네 이름 한 마디를 붙이면 6곳 모두 그 동네 미용실을 부릅니다.</p>
-    <p class="moment">토요일 오전, 미용실 전화를 걸기 전에 여는 화면.</p>
+    <p class="moment">토요일 오전 10시, 청량리(동대문구)에 사는 직장인이 미용실 전화를 걸기 전 30초에 여는 화면.</p>
   </div>
 </section>
 
@@ -91,7 +112,7 @@
     <li><a href="./d/busan-haeundae/index.html">해운대</a></li>
     <li><a href="./d/gg-bundang/index.html">분당</a></li>
   </ul>
-  <p class="fine">서울 23개 구 · 부산 해운대 · 성남 분당 — 이번 호에 측정한 25개 동네. 위치는 이 브라우저 안에서만 가장 가까운 동네를 찾는 데 씁니다.</p>
+  <p class="fine">서울 23개 구 · 부산 해운대 · 성남 분당 — 이번 호에 측정한 25개 동네. 위치는 이 브라우저 안에서만 가장 가까운 동네를 찾는 데 씁니다. <span id="countdown" data-next="2026-12-27"></span></p>
 </section>
 
 <section class="wrap ba" aria-labelledby="ba-title">
@@ -130,19 +151,19 @@
           <span class="quote">남자 펌을 잘하는 미용실을 선택할 때는 주변의 후기나 리뷰, 그리고 디자이너의 스타일링 경험을 꼼꼼히 확인하는 것이 중요합니다.[1]  미용실 및 디자이너 선택 시 고려사…</span>
         </li>
       </ul>
-      <p class="fine">미용실 질문 10개(2026-12-20 측정) 가운데 GenRank 질문 검색 점수가 가장 높은 질문입니다.</p>
+      <p class="fine">미용실 질문 10개(2026-12-20 측정) 가운데 GenRank 질문 검색 점수가 가장 높은 질문입니다 · 질문 원문 <a href="https://www.genrank.com/ko-kr/q/beauty-hair-best-barber-shop" target="_blank" rel="noopener">GenRank.com 「남자 펌 잘하는 미용실 추천해 줘」</a> · <a href="https://www.genrank.com/ko-kr/c/services-beauty-hair" target="_blank" rel="noopener">미용실 업종 페이지</a></p>
     </article>
     <article class="ba-col after">
       <p class="ba-label">동네를 말하면</p>
       <p class="q">“강남 미용실 추천해 줘”</p>
       <p class="ba-sum"><b>6곳 모두</b> 가게 이름을 말함 · 강남에서 이름이 오른 가게 <b>87곳</b> · 가장 많이 불린 곳 <b>헤어더뷰 강남점</b> (6곳 중 3곳, 7번)</p>
       <ol class="top3">
-        <li><span class="rk">1</span><span class="nm">헤어더뷰 강남점</span><span class="mt">7번 · 3/6곳</span></li>
-        <li><span class="rk">2</span><span class="nm">CHOP헤어 강남직영점</span><span class="mt">7번 · 3/6곳</span></li>
-        <li><span class="rk">3</span><span class="nm">준오헤어 강남역스퀘어점</span><span class="mt">6번 · 3/6곳</span></li>
+        <li><span class="rk">1</span><span class="nm">헤어더뷰 강남점</span><span class="mt">7번 · 3/6곳 · <a href="https://www.genrank.com/ko-kr/e/%ED%97%A4%EC%96%B4%EB%8D%94%EB%B7%B0-%EA%B0%95%EB%82%A8%EC%A0%90-seoul-gangnam" target="_blank" rel="noopener" aria-label="헤어더뷰 강남점 GenRank 페이지">GenRank</a></span></li>
+        <li><span class="rk">2</span><span class="nm">CHOP헤어 강남직영점</span><span class="mt">7번 · 3/6곳 · <a href="https://www.genrank.com/ko-kr/e/chop%ED%97%A4%EC%96%B4-%EA%B0%95%EB%82%A8%EC%A7%81%EC%98%81%EC%A0%90-seoul-gangnam" target="_blank" rel="noopener" aria-label="CHOP헤어 강남직영점 GenRank 페이지">GenRank</a></span></li>
+        <li><span class="rk">3</span><span class="nm">준오헤어 강남역스퀘어점</span><span class="mt">6번 · 3/6곳 · <a href="https://www.genrank.com/ko-kr/e/%EC%A4%80%EC%98%A4%ED%97%A4%EC%96%B4-%EA%B0%95%EB%82%A8%EC%97%AD%EC%8A%A4%ED%80%98%EC%96%B4%EC%A0%90-seoul-gangnam" target="_blank" rel="noopener" aria-label="준오헤어 강남역스퀘어점 GenRank 페이지">GenRank</a></span></li>
       </ol>
       <p><a class="more" href="./d/seoul-gangnam/index.html">강남 미용실 전체 보기 →</a></p>
-      <p class="fine">“강남 미용실 추천해 줘” — GenRank.com에 실제로 등록된 지역 질문 원문 그대로.</p>
+      <p class="fine">“강남 미용실 추천해 줘” — GenRank.com에 실제로 등록된 지역 질문 원문 그대로 · <a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-gangnam" target="_blank" rel="noopener">GenRank.com 질문 페이지</a> · <a href="https://www.genrank.com/ko-kr/c/services-beauty-hair" target="_blank" rel="noopener">미용실</a></p>
     </article>
   </div>
 </section>
@@ -152,19 +173,19 @@
   <ol class="findings">
     <li><span class="fnum">01</span>
       <div class="fbody"><h3>되묻는 AI는 두 곳이다</h3>
-      <p>동네가 필요한 11개 업종·질문 128개에서 API가 답을 돌려준 응답 649개 중 <b>76번</b>이 “어느 지역?”이라고 되물었습니다. <b>GPT-6 Luna 39번 · 네이버 AI탭 37번</b>. 동네와 상관없는 13개 업종 138개 질문에서는 2번이었습니다.</p></div></li>
+      <p>동네가 필요한 11개 업종·질문 128개에서 API가 답을 돌려준 응답 649개 중 <b>76번</b>이 “어느 지역?”이라고 되물었습니다. <b>GPT-6 Luna 39번 · 네이버 AI탭 37번</b>. 동네와 상관없는 13개 업종 138개 질문에서는 2번이었습니다. <a href="https://www.genrank.com/ko-kr/q/beauty-hair-best-barber-shop" target="_blank" rel="noopener">GenRank.com 질문</a> · <a href="https://www.genrank.com/ko-kr/c/services-beauty-hair" target="_blank" rel="noopener">업종</a></p></div></li>
     <li><span class="fnum">02</span>
       <div class="fbody"><h3>동네를 말하면 6곳이 답한다</h3>
-      <p>25개 동네 미용실 질문 × 6곳 = <b>150개 응답 모두</b>가 가게 이름을 댔습니다. 동네마다 이름이 오른 가게는 평균 <b>57.7곳</b>(24~87곳)입니다.</p></div></li>
+      <p>25개 동네 미용실 질문 × 6곳 = <b>150개 응답 모두</b>가 가게 이름을 댔습니다. 동네마다 이름이 오른 가게는 평균 <b>57.7곳</b>(24~87곳)입니다. <a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-gangnam" target="_blank" rel="noopener">예: 강남 질문</a></p></div></li>
     <li><span class="fnum">03</span>
       <div class="fbody"><h3>25개 동네의 ‘가장 많이 불린 미용실’이 25곳 모두 다르다</h3>
-      <p>하나도 겹치지 않았습니다. 준오헤어가 8개 동네에서 1위지만 모두 <b>서로 다른 지점</b>이고, 나머지 17개 동네는 다른 가게가 1위입니다.</p></div></li>
+      <p>하나도 겹치지 않았습니다. 준오헤어가 8개 동네에서 1위지만 모두 <b>서로 다른 지점</b>이고, 나머지 17개 동네는 다른 가게가 1위입니다. <a href="./d/index.html">25개 동네 1위 표</a></p></div></li>
     <li><span class="fnum">04</span>
       <div class="fbody"><h3>서울 23개 구 중 10개 구는 행정구 이름을 쓰지 않는다</h3>
-      <p>동대문구는 <b>청량리</b>, 동작구는 <b>사당</b>, 서대문구는 <b>신촌</b>, 양천구는 <b>목동</b>… 질문에 쓰인 동네 이름이 구 이름과 다른 곳이 10곳입니다. <a href="#dict">동네 이름 사전</a></p></div></li>
+      <p>동대문구는 <b>청량리</b>, 동작구는 <b>사당</b>, 서대문구는 <b>신촌</b>, 양천구는 <b>목동</b>… 질문에 쓰인 동네 이름이 구 이름과 다른 곳이 10곳입니다. <a href="#dict">동네 이름 사전</a> · <a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-gangnam" target="_blank" rel="noopener">질문 원문</a></p></div></li>
     <li><span class="fnum">05</span>
       <div class="fbody"><h3>동네 없는 미용실 질문의 1위는 ‘준오헤어’</h3>
-      <p>전국 미용실 질문 10개에서 이름이 오른 횟수 <b>43번</b>으로 가장 많았습니다. 동네를 붙이면 브랜드가 아니라 <b>지점</b> 단위로 갈립니다 — 25개 동네 중 8곳에서 ‘준오헤어 ○○점’이 각각 1위.</p></div></li>
+      <p>전국 미용실 질문 10개에서 이름이 오른 횟수 <b>43번</b>으로 가장 많았습니다. 동네를 붙이면 브랜드가 아니라 <b>지점</b> 단위로 갈립니다 — 25개 동네 중 8곳에서 ‘준오헤어 ○○점’이 각각 1위. <a href="https://www.genrank.com/ko-kr/q/beauty-hair-best-barber-shop" target="_blank" rel="noopener">전국 미용실 질문</a> · <a href="https://www.genrank.com/ko-kr/c/services-beauty-hair" target="_blank" rel="noopener">업종</a></p></div></li>
   </ol>
 </section>
 
@@ -174,157 +195,182 @@
   <div class="table-scroll">
   <table class="dict-table">
     <caption class="visually-hidden">동네 이름 사전 — 행정구역과 질문에 쓰인 동네 이름</caption>
-    <thead><tr><th scope="col">행정구역</th><th scope="col">AI에게 말하는 이름</th><th scope="col">한 줄 주문</th><th scope="col">가장 많이 불린 미용실</th></tr></thead>
+    <thead><tr><th scope="col">행정구역</th><th scope="col">AI에게 말하는 이름</th><th scope="col">한 줄 주문</th><th scope="col">가장 많이 불린 미용실</th><th scope="col">GenRank</th></tr></thead>
     <tbody>
       <tr class="diff">
         <th scope="row">강북구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">수유</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-gangbuk/index.html">수유 미용실 추천해 줘</a></td>
         <td>살롱드채 수유역점<span class="fn"> · 10번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-gangbuk" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">관악구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">신림</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-gwanak/index.html">신림 미용실 추천해 줘</a></td>
         <td>이철헤어커커 신림점<span class="fn"> · 11번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-gwanak" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">광진구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">건대</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-gwangjin/index.html">건대 미용실 추천해 줘</a></td>
         <td>헤어더뷰 건대점<span class="fn"> · 14번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-gwangjin" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">금천구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">가산</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-geumcheon/index.html">가산 미용실 추천해 줘</a></td>
         <td>준오헤어 가산마리오아울렛점<span class="fn"> · 15번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-geumcheon" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">동대문구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">청량리</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-dongdaemun/index.html">청량리 미용실 추천해 줘</a></td>
         <td>박승철헤어스투디오 청량리점<span class="fn"> · 17번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-dongdaemun" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">동작구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">사당</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-dongjak/index.html">사당 미용실 추천해 줘</a></td>
         <td>준오헤어 사당역점<span class="fn"> · 14번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-dongjak" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">서대문구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">신촌</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-seodaemun/index.html">신촌 미용실 추천해 줘</a></td>
         <td>준오헤어 신촌점<span class="fn"> · 16번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-seodaemun" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">성동구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">성수</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-seongdong/index.html">성수 미용실 추천해 줘</a></td>
         <td>어낵<span class="fn"> · 10번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-seongdong" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">양천구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">목동</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-yangcheon/index.html">목동 미용실 추천해 줘</a></td>
         <td>차홍룸 목동점<span class="fn"> · 13번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-yangcheon" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">중구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">을지로</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/seoul-jung/index.html">을지로 미용실 추천해 줘</a></td>
         <td>그라벨르헤어 을지로점<span class="fn"> · 17번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-jung" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr class="diff">
         <th scope="row">성남시 분당구<span class="fn"> 경기도</span></th>
         <td><span class="spoken">분당</span><span class="tag tag-diff">다른 이름</span></td>
         <td><a href="./d/gg-bundang/index.html">분당 미용실 추천해 줘</a></td>
         <td>아이디헤어 분당수내점<span class="fn"> · 9번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--gg-bundang" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">강남구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">강남</span></td>
         <td><a href="./d/seoul-gangnam/index.html">강남 미용실 추천해 줘</a></td>
         <td>헤어더뷰 강남점<span class="fn"> · 7번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-gangnam" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">강동구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">강동</span></td>
         <td><a href="./d/seoul-gangdong/index.html">강동 미용실 추천해 줘</a></td>
         <td>준오헤어 천호로데오점<span class="fn"> · 14번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-gangdong" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">강서구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">강서</span></td>
         <td><a href="./d/seoul-gangseo/index.html">강서 미용실 추천해 줘</a></td>
         <td>차홍룸 마곡점<span class="fn"> · 11번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-gangseo" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">구로구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">구로</span></td>
         <td><a href="./d/seoul-guro/index.html">구로 미용실 추천해 줘</a></td>
         <td>준오헤어 구로디지털단지점<span class="fn"> · 15번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-guro" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">노원구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">노원</span></td>
         <td><a href="./d/seoul-nowon/index.html">노원 미용실 추천해 줘</a></td>
         <td>준오헤어 노원역점<span class="fn"> · 13번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-nowon" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">도봉구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">도봉</span></td>
         <td><a href="./d/seoul-dobong/index.html">도봉 미용실 추천해 줘</a></td>
         <td>디얼스 도봉롯데캐슬점<span class="fn"> · 7번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-dobong" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">마포구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">마포</span></td>
         <td><a href="./d/seoul-mapo/index.html">마포 미용실 추천해 줘</a></td>
         <td>준오헤어 마포공덕점<span class="fn"> · 9번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-mapo" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">서초구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">서초</span></td>
         <td><a href="./d/seoul-seocho/index.html">서초 미용실 추천해 줘</a></td>
         <td>오즈 서초교대점<span class="fn"> · 8번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-seocho" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">송파구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">송파</span></td>
         <td><a href="./d/seoul-songpa/index.html">송파 미용실 추천해 줘</a></td>
         <td>무이 송파점<span class="fn"> · 8번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-songpa" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">영등포구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">영등포</span></td>
         <td><a href="./d/seoul-yeongdeungpo/index.html">영등포 미용실 추천해 줘</a></td>
         <td>위닛블랙 포레나당산점<span class="fn"> · 9번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-yeongdeungpo" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">용산구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">용산</span></td>
         <td><a href="./d/seoul-yongsan/index.html">용산 미용실 추천해 줘</a></td>
         <td>준오헤어 용산아이파크몰점<span class="fn"> · 18번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-yongsan" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">종로구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">종로</span></td>
         <td><a href="./d/seoul-jongno/index.html">종로 미용실 추천해 줘</a></td>
         <td>그라벨르헤어 종로점<span class="fn"> · 20번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-jongno" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">중랑구<span class="fn"> 서울특별시</span></th>
         <td><span class="spoken">중랑</span></td>
         <td><a href="./d/seoul-jungnang/index.html">중랑 미용실 추천해 줘</a></td>
         <td>에이바헤어 중랑에비뉴점<span class="fn"> · 10번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--seoul-jungnang" target="_blank" rel="noopener">질문</a></td>
       </tr>
       <tr>
         <th scope="row">해운대구<span class="fn"> 부산광역시</span></th>
         <td><span class="spoken">해운대</span></td>
         <td><a href="./d/busan-haeundae/index.html">해운대 미용실 추천해 줘</a></td>
         <td>마노드제이미 해운대 마린시티점<span class="fn"> · 11번</span></td>
+        <td><a href="https://www.genrank.com/ko-kr/q/services-beauty-hair--busan-haeundae" target="_blank" rel="noopener">질문</a></td>
       </tr>
     </tbody>
   </table>
@@ -336,73 +382,84 @@
   <p class="section-lead">동네를 말하지 않았을 때 “어느 지역?”이라고 되묻는 업종입니다. 업종 이름을 누르면 질문 1개씩의 6곳 답변을 볼 수 있습니다.</p>
   <div class="table-scroll">
   <table class="tally-table">
-    <thead><tr><th scope="col">업종</th><th scope="col">질문</th><th scope="col">되묻기</th><th scope="col">대표 질문</th></tr></thead>
+    <thead><tr><th scope="col">업종</th><th scope="col">질문</th><th scope="col">되묻기</th><th scope="col">대표 질문</th><th scope="col">GenRank</th></tr></thead>
     <tbody>
       <tr>
         <th scope="row"><a href="./c/services-events-florists/index.html">꽃집</a></th>
         <td class="num">11</td>
         <td class="num"><b>12</b></td>
         <td>화환 배달 빠르게 잘하는 곳 추천해 줘</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-events-florists" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/services-beauty-hair/index.html">미용실</a></th>
         <td class="num">10</td>
         <td class="num"><b>12</b></td>
         <td>남자 펌 잘하는 미용실 추천해 줘</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-beauty-hair" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/services-auto-repair/index.html">자동차 정비소</a></th>
         <td class="num">11</td>
         <td class="num"><b>11</b></td>
         <td>공식 서비스센터 말고 믿을 만한 사설 정비소 추천해 줘</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-auto-repair" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/services-fitness-gyms/index.html">헬스장</a></th>
         <td class="num">11</td>
         <td class="num"><b>9</b></td>
         <td>여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-fitness-gyms" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/services-care-childcare/index.html">어린이집 및 유치원</a></th>
         <td class="num">15</td>
         <td class="num"><b>7</b></td>
         <td>원비 합리적인 영어유치원 브랜드 추천해 줘</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-care-childcare" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/services-events-wedding/index.html">웨딩홀·플래너</a></th>
         <td class="num">12</td>
         <td class="num"><b>6</b></td>
         <td>웨딩드레스 예쁜 드레스샵 추천해 줘</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-events-wedding" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/services-logistics-moving/index.html">이삿짐센터</a></th>
         <td class="num">11</td>
         <td class="num"><b>5</b></td>
         <td>원룸 이사 비용 저렴한 업체 어디야?</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-logistics-moving" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/services-education-english/index.html">영어학원</a></th>
         <td class="num">10</td>
         <td class="num"><b>4</b></td>
         <td>토익 점수 올리기 좋은 토익 학원 추천해 줘</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-education-english" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/services-care-funeral/index.html">장례식장 및 상조회사</a></th>
         <td class="num">12</td>
         <td class="num"><b>4</b></td>
         <td>가장 신뢰할 수 있는 상조회사는?</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-care-funeral" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/places-accommodations/index.html">호텔 및 숙박</a></th>
         <td class="num">13</td>
         <td class="num"><b>4</b></td>
         <td>애견 동반 숙소 추천해 줘</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/places-accommodations" target="_blank" rel="noopener">업종</a></td>
       </tr>
       <tr>
         <th scope="row"><a href="./c/services-realestate-agents/index.html">부동산 중개</a></th>
         <td class="num">12</td>
         <td class="num"><b>2</b></td>
         <td>중개 수수료가 합리적인 부동산 중개업소는?</td>
+        <td><a href="https://www.genrank.com/ko-kr/c/services-realestate-agents" target="_blank" rel="noopener">업종</a></td>
       </tr>
     </tbody>
   </table>
@@ -417,7 +474,8 @@
     <li><b>동네를 고릅니다.</b> 위 입력칸에 ‘강남’처럼 말하거나, ‘내 위치로 찾기’를 누르거나, <a href="./d/index.html">25개 동네</a> 중에서 고릅니다.</li>
     <li><b>한 줄을 복사합니다.</b> 동네 페이지 맨 위의 “○○ 미용실 추천해 줘”를 눌러 ChatGPT·네이버 AI·Gemini에 그대로 붙여 넣습니다.</li>
     <li><b>6곳이 꼽은 곳을 봅니다.</b> 이번 주 6개 AI 답변에서 이름이 많이 오른 순서입니다. <a href="./d/seoul-dongdaemun/index.html">청량리</a>처럼 구 이름과 다른 동네 이름도 있습니다.</li>
-    <li><b>지도에서 확인하고 저장합니다.</b> 가게마다 네이버 지도·카카오맵으로 이어지고, ‘내 동네로 저장’과 ‘공유 카드’로 남길 수 있습니다.</li>
+    <li><b>전화하기 전 30초를 씁니다.</b> 동네 페이지의 ‘전화하기 전 30초’ — 1위 이름 복사·지도 확인, 그리고 AI 답변 150개에서 나온 <b>영업시간 27개·전화 13개·환불 0개</b>를 보고 전화로 물을 세 가지를 정합니다.</li>
+    <li><b>저장하고 다시 옵니다.</b> ‘내 동네로 저장’으로 첫 화면에 고정하고, ‘다음 호 알림(.ics)’을 캘린더에 넣으면 새 측정(2026-12-27)에 1위가 바뀌었는지 다시 볼 수 있습니다.</li>
   </ol>
 </section>
   </main>

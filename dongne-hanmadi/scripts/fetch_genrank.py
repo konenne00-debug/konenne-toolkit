@@ -75,6 +75,9 @@ REGION_SLUGS = [
 
 _LAST_CALL = [0.0]
 
+# 응답 원문에 이 말이 나왔는지 세는 낱말 (지역 미용실 답변 150개에서 무엇을 말했나)
+KW_TERMS = ["영업시간", "전화", "주차", "가격", "예약", "할인", "후기", "리뷰", "환불", "취소"]
+
 
 def _now_iso() -> str:
     return dt.datetime.now(KST).isoformat(timespec="seconds")
@@ -206,6 +209,7 @@ def _trim_national(r: dict, allowed=None) -> dict:
             "quote": _clean(t, 96),
             "ask": _is_askback(t, len(ents)),
             "len": len(t),
+            "kw": [1 if k in t else 0 for k in KW_TERMS],
         })
     return {
         "slug": q["slug"],
@@ -260,6 +264,7 @@ def _trim_regional(r: dict, allowed=None) -> dict:
             "quote": _clean(t, 80),
             "ask": _is_askback(t, len(ents)),
             "len": len(t),
+            "kw": [1 if k in t else 0 for k in KW_TERMS],
         })
     return {
         "slug": q["slug"],
