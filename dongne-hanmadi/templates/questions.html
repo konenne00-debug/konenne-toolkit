@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}질문 대장 {{ total_q }}개 — AI 6곳이 동네를 말하지 않으면 | 동네 한 마디{% endblock %}
+{% block description %}GenRank.com 2026년 52주차 전국 질문 {{ total_q }}개에 대한 AI 6곳 응답. 동네가 필요한 11개 업종에서 {{ ask_total }}번 “어느 지역?”이라고 되물었고, 질문마다 AI별 답변 원문을 볼 수 있습니다.{% endblock %}
+{% block page_id %}questions{% endblock %}
+
+{% block content %}
+<article class="wrap page">
+  <nav class="crumb" aria-label="위치">
+    <a href="{{ rel }}index.html">동네 한 마디</a> <span class="dot">›</span>
+    <span>질문</span>
+  </nav>
+  <header class="page-head">
+    <p class="kicker">전국 질문 {{ total_q }}개 · 24개 업종 · {{ meta.week_label }}</p>
+    <h1>질문 대장</h1>
+    <p class="lead-in">GenRank.com에 실제로 등록된 한국어 질문입니다. 되묻기 표시가 붙은 질문에서는 GPT-6 Luna나 네이버 AI탭이 가게 이름을 하나도 대지 않고 “어느 지역?”이라고 되물었습니다.</p>
+    <p class="fine">태그: <span class="tag tag-ask">되묻기 n</span> = 되물은 AI 수 · <span class="tag tag-ok">n/6곳 답변</span> = 가게 이름을 댄 AI 수</p>
+  </header>
+
+  {% for group in groups %}
+  <section aria-labelledby="qg-{{ loop.index }}" class="qgroup">
+    <h2 id="qg-{{ loop.index }}"><a href="{{ rel }}c/{{ group.cat.key }}/index.html">{{ group.cat.name }}</a>
+      <span class="fn">질문 {{ group.cat.n_questions }}개 · 되묻기 {{ group.cat.n_ask }}번{% if group.cat.is_local %} · 동네가 필요한 업종{% endif %}</span></h2>
+    <ul class="q-list">
+      {% for q in group.qrows %}
+      <li>
+        <a href="{{ rel }}q/{{ q.slug }}/index.html">{{ q.text }}</a>
+        <span class="q-meta">
+          {% if q.n_ask %}<span class="tag tag-ask">되묻기 {{ q.n_ask }}</span>{% endif %}
+          <span class="tag tag-ok">{{ q.n_answered }}/6곳 답변</span>
+          <span class="fn">{{ q.n_entities }}곳</span>
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</article>
+{% endblock %}

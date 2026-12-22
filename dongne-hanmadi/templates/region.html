@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ rec.text }} — AI 6곳이 꼽은 {{ r.spoken }} 미용실 | 동네 한 마디{% endblock %}
+{% block description %}{{ r.parent_name or '' }} {{ r.name }}의 미용실 질문 “{{ rec.text }}”에 GenRank.com 2026년 52주차 응답에서 6개 AI가 이름을 댄 가게 {{ rec.n_entities }}곳. 가장 많이 불린 곳 {{ rec.top[0].name }}. 한 줄 복사·지도·공유 카드.{% endblock %}
+{% block page_id %}region{% endblock %}
+
+{% block content %}
+<article class="wrap page" data-region="{{ r.slug }}">
+  <nav class="crumb" aria-label="위치">
+    <a href="{{ rel }}index.html">동네 한 마디</a> <span class="dot">›</span>
+    <a href="{{ rel }}d/index.html">동네</a> <span class="dot">›</span>
+    <span>{{ r.name }}</span>
+  </nav>
+
+  <header class="page-head">
+    <p class="kicker">{{ r.parent_name or "" }} {{ r.name }} · 미용실 · GenRank.com {{ meta.week_label }} ({{ meta.week_start }} 측정)</p>
+    <h1>{{ rec.text }}</h1>
+    <p class="lead-in">AI에게 말하는 이름은 <b>{{ r.spoken }}</b>{% if r.alias_diff %}<span class="tag tag-diff">‘{{ r.name }}’와 다름</span>{% endif %}. 이 문장을 그대로 복사해 ChatGPT·네이버 AI·Gemini에 붙여 넣으세요.</p>
+    <div class="actions">
+      <button type="button" class="btn copy-btn" data-copy="{{ rec.text }}">한 줄 복사</button>
+      <button type="button" class="btn ghost save-btn" data-save-region="{{ r.slug }}" data-save-name="{{ r.spoken }}">내 동네로 저장</button>
+      <button type="button" class="btn ghost share-btn" data-share-title="{{ rec.text }}" data-share-text="{{ r.spoken }} 미용실 — AI 6곳이 꼽은 곳 {{ rec.n_entities }}곳 (동네 한 마디)">공유</button>
+      <button type="button" class="btn ghost card-btn" data-card-region="{{ r.slug }}">공유 카드</button>
+    </div>
+    <p class="status" id="page-status" role="status" aria-live="polite"></p>
+  </header>
+
+  <section class="stat-row" aria-label="이 질문의 숫자">
+    <div><span class="stat-num">{{ rec.n_answered }}/6</span><span class="stat-label">가게 이름을 말한 AI</span></div>
+    <div><span class="stat-num">{{ rec.n_entities }}</span><span class="stat-label">이름이 오른 가게</span></div>
+    <div><span class="stat-num">{{ rec.top[0].mentions }}</span><span class="stat-label">1위가 이름이 오른 횟수</span></div>
+    <div><span class="stat-num">{{ rec.top[0].models }}/6</span><span class="stat-label">1위를 부른 AI</span></div>
+  </section>
+
+  <section aria-labelledby="top-title">
+    <h2 id="top-title">6곳이 꼽은 {{ r.spoken }} 미용실</h2>
+    <p class="section-lead">최근 4주(2026-11-29~12-20) 6개 AI 답변에서 가게 이름이 <b>오른 횟수</b> 순입니다. GenRank.com 공식 점수와는 다를 수 있으니, 공식 순위와 AI별 답변 원문은 <a href="{{ genrank_q(rec.slug) }}" target="_blank" rel="noopener">GenRank.com 질문 페이지</a>에서 확인하세요.</p>
+    <ol class="shop-list">
+      {% for t in top %}
+      <li class="shop{% if loop.index <= 3 %} shop-top{% endif %}" data-name="{{ t.name }}">
+        <span class="rank">{{ loop.index }}</span>
+        <div class="shop-main">
+          <h3><a href="{{ genrank_e(t.slug) }}" target="_blank" rel="noopener">{{ t.name }}</a></h3>
+          <p class="shop-meta">
+            <span class="c-strong">{{ t.mentions }}번</span> 이름이 오름
+            <span class="dot">·</span> 6곳 중 {{ t.models }}곳
+            {% if t.mr is not none %}<span class="dot">·</span> 평균 {{ t.mr }}위{% endif %}
+          </p>
+          <p class="shop-links">
+            <a href="{{ naver_map(t.name ~ ' ' ~ r.spoken) }}" target="_blank" rel="noopener">네이버 지도</a>
+            <span class="dot">·</span>
+            <a href="{{ kakao_map(t.name ~ ' ' ~ r.spoken) }}" target="_blank" rel="noopener">카카오맵</a>
+            <span class="dot">·</span>
+            <a href="{{ genrank_e(t.slug) }}" target="_blank" rel="noopener">GenRank 브랜드</a>
+          </p>
+        </div>
+        <button type="button" class="pick-btn" data-pick="{{ t.name }}" aria-pressed="false">찜</button>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section aria-labelledby="ai-title">
+    <h2 id="ai-title">AI 6곳은 이렇게 답했습니다</h2>
+    <p class="section-lead">GenRank.com API의 이 질문 응답 원문 앞부분입니다. 각 AI가 처음으로 꼽은 가게와 이름을 댄 가게 수를 함께 적었습니다.</p>
+    <ul class="ai-list">
+      {% for res in rec.responses %}
+      <li{% if res.ask %} class="is-ask"{% endif %}>
+        <p class="ai-head"><b>{{ res.short }}</b>
+          {% if res.ask %}<span class="tag tag-ask">되물음</span>
+          {% elif res.n == 0 %}<span class="tag tag-zero">가게 이름 0곳</span>
+          {% else %}<span class="tag tag-ok">가게 {{ res.n }}곳</span>{% endif %}
+        </p>
+        {% if res.top %}<p class="ai-pick">먼저 꼽은 곳: {{ res.top|join(', ') }}</p>{% endif %}
+        <p class="quote">{{ res.quote }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="fine">원문 전체와 AI별 답변·출처는 <a href="{{ genrank_q(rec.slug) }}" target="_blank" rel="noopener">GenRank.com “{{ rec.text }}” 질문 페이지</a>에 있습니다. 출처: GenRank.com.</p>
+  </section>
+
+  <section aria-labelledby="switch-title">
+    <h2 id="switch-title">동네를 바꾸면</h2>
+    <p class="section-lead">같은 “미용실 추천해 줘” 질문에 동네 이름만 바꾸면 가장 많이 불린 가게가 바뀝니다. 25개 동네가 모두 다른 곳을 1위로 꼽았습니다.</p>
+    <ul class="district-switch">
+      {% for d in other_districts %}
+      <li><a href="{{ rel }}d/{{ d.slug }}/index.html"><span class="sw-name">{{ d.spoken }}</span><span class="sw-top">{{ d.top1 or '—' }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="revisit" aria-labelledby="revisit-title">
+    <h2 id="revisit-title">다음 호에서 다시 보기</h2>
+    <p>GenRank.com 한국어 지수는 매주 일요일 새로 측정됩니다. 다음 에디션은 <b>{{ meta.next_week_start }}</b> 주차입니다. <button type="button" class="btn ghost" id="ics-btn" data-ics-title="{{ r.spoken }} 미용실 — 동네 한 마디 새 편 보기" data-ics-date="{{ meta.next_week_start }}">캘린더에 알림 넣기(.ics)</button></p>
+    <p class="fine">알림은 사용자의 캘린더 앱에만 저장됩니다. 페이지의 ‘내 동네로 저장’은 이 브라우저(localStorage)에만 남습니다.</p>
+  </section>
+</article>
+
+<template id="card-data">{{ {"kind":"district","title": rec.text, "sub": (r.parent_name or '') ~ ' ' ~ r.name, "top": top[:3], "note": "AI 6곳이 꼽은 " ~ r.spoken ~ " 미용실 · " ~ meta.week_label, "url": site_short ~ "/d/" ~ r.slug ~ "/"} | tojson }}</template>
+{% endblock %}

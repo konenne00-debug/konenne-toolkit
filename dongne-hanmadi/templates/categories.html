@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}업종 24곳 — 동네가 필요한 업종과 아닌 업종 | 동네 한 마디{% endblock %}
+{% block description %}GenRank.com 2026년 52주차 전국 질문 24개 업종. 동네가 필요한 11개 업종에서는 AI 6곳 중 2곳이 “어느 지역?”이라고 되묻고, 카드·영화·가전 같은 13개 업종에서는 되묻지 않습니다.{% endblock %}
+{% block page_id %}categories{% endblock %}
+
+{% block content %}
+<article class="wrap page">
+  <nav class="crumb" aria-label="위치">
+    <a href="{{ rel }}index.html">동네 한 마디</a> <span class="dot">›</span>
+    <span>업종</span>
+  </nav>
+  <header class="page-head">
+    <p class="kicker">{{ meta.week_label }} ({{ meta.week_start }} 측정) · 24개 업종 · 전국 질문 {{ total_q }}개</p>
+    <h1>업종 24곳</h1>
+    <p class="lead-in">동네를 말하지 않으면 AI가 “어느 지역?”이라고 되묻는 업종과, 그렇지 않은 업종을 나눠 놓았습니다. 업종을 누르면 질문별 AI 답변과 되묻기 기록을 볼 수 있습니다.</p>
+  </header>
+
+  <section aria-labelledby="local-title">
+    <h2 id="local-title">동네가 필요한 업종 <span class="fn">{{ local_cats|length }}곳 · 되묻기 {{ f.ask_local }}번</span></h2>
+    <ul class="cat-list">
+      {% for c in local_cats %}
+      <li>
+        <a href="{{ rel }}c/{{ c.key }}/index.html">
+          <span class="cat-name">{{ c.name }}</span>
+          <span class="cat-desc">{{ c.desc }}</span>
+          <span class="cat-meta">질문 {{ c.n_questions }}개 · 되묻기 {{ c.n_ask }}번{% if c.n_districts %} · 동네별 {{ c.n_districts }}곳{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="other-title">
+    <h2 id="other-title">동네와 상관없는 업종 <span class="fn">{{ other_cats|length }}곳 · 되묻기 {{ f.ask_other }}번</span></h2>
+    <ul class="cat-list compact">
+      {% for c in other_cats %}
+      <li>
+        <a href="{{ rel }}c/{{ c.key }}/index.html">
+          <span class="cat-name">{{ c.name }}</span>
+          <span class="cat-desc">{{ c.desc }}</span>
+          <span class="cat-meta">질문 {{ c.n_questions }}개 · 되묻기 {{ c.n_ask }}번</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</article>
+{% endblock %}

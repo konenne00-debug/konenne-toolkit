@@ -1,3 +1,66 @@
+# 🏆 GenRank 개발 트랙 출품작 — 동네 한 마디 (v7 · 2026-12-23)
+
+**한 줄:** AI 6곳에 “미용실 추천해 줘”라고만 물으면 동네가 필요한 11개 업종 128개 질문에서 **76번** “어느 지역?”이라고 되묻습니다. **동네 이름 한 마디**를 붙이면 6곳 모두 그 동네 미용실을 부릅니다 — 그 한 줄과 6곳이 실제로 이름을 댄 가게 목록을 25개 동네별로 보여 주는 도구입니다.
+
+- **배포 주소(로그인 없음):** https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/
+- **작품 폴더:** [`dongne-hanmadi/`](./dongne-hanmadi/) — 상세 문서 [dongne-hanmadi/README.md](./dongne-hanmadi/README.md)
+- **데이터:** 출처: GenRank.com 한국어 지수 **2026년 52주차** (2026-12-20 측정 · 방법론 v7.2 · 실행 `completed`) · 사용 API **6개 경로 · 43회 호출** (`GET /runs` · `/models` · `/regions` · `/categories` · `/categories/{key}/questions` · `/questions/results`) · 전국 질문 266개(24개 업종) + 동네 미용실 질문 25개(서울 23개 구 · 해운대 · 분당)
+- **여는 순간:** 토요일 오전, 미용실 전화를 걸기 전에 — “AI에게 뭐라고 물어야 우리 동네 가게를 알려 주지?”
+
+## 실행 방법 (3줄 — 빌드·서버·API 키 없이 바로 열림)
+
+```bash
+cd dongne-hanmadi && python3 -m http.server 8080          # 1) 로컬 실행 → http://localhost:8080/  (배포본: https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/)
+GENRANK_API_KEY="발급받은_키" python3 dongne-hanmadi/scripts/fetch_genrank.py --fresh && python3 dongne-hanmadi/scripts/compute.py   # 2) API v2 6개 경로 43회 → data/fetched.json → data/snapshot.json·regional.json
+python3 dongne-hanmadi/scripts/build_site.py && python3 dongne-hanmadi/scripts/check_site.py   # 3) 정적 320쪽 + OG 320장 + sitemap 재생성 · 내부 링크 7,919개·meta·키 노출 점검
+```
+- 요구 사항: Python 3.12+, `jinja2`, `pillow` — `pip install -r dongne-hanmadi/requirements.txt`.
+- API 키는 환경변수 `GENRANK_API_KEY`로만 읽고 저장소·화면·스냅샷·로그 어디에도 쓰지 않습니다 (`scripts/fetch_genrank.py` `api_get()` 88–90행, `scripts/check_site.py`가 키 패턴 0건 매 빌드 검사).
+- 주간 자동 갱신: `dongne-hanmadi/.github/workflows/update-dongne.yml` (월요일 07:00 KST, Secrets `GENRANK_API_KEY`) + `dongne-hanmadi/scripts/refresh_week.sh`.
+
+## 빈 결과·오류·느린 응답 처리 코드 — `dongne-hanmadi/static/app.js`
+
+```js
+// 동네 검색 0건 (빈 결과) — 108행
+setStatus("pick-status", "‘" + q.trim() + "’ 동네는 이번 호에 없어요. 이번 호 측정 동네 25곳: 해운대, 분당, 도봉, 청량리, 사당, … (서울 23개 구·해운대·분당)");
+// 위치 확인이 늦을 때 — 4초 뒤 slow, 권한 거부(코드 1)·시간 초과(코드 3)는 각각 다른 문구 (122–153행)
+setStatus("pick-status", "위치를 확인하는 중…");
+var slow = setTimeout(function () { setStatus("pick-status", "위치 확인이 늦어요. 직접 동네를 고르세요."); }, 4000);
+// 복사 실패 — 205행
+toast("복사가 안 되면 길게 눌러 선택하세요.", 3500);
+// 새 에디션 — data-week-start가 바뀌면 토스트 / 404.html — "그 동네는 이번 호에 없어요" + 25개 동네 링크
+```
+그 밖에 공유 불가 시 링크 복사 폴백, 찜·저장 실패는 try/catch, JS 없이도 모든 내용이 정적 HTML에 들어 있습니다.
+
+![데스크톱 홈 — 동네 한 마디](./dongne-hanmadi/screenshots/desktop-home.png)
+
+| 동네를 말하기 전 → 후 | 동네 페이지 — “청량리 미용실 추천해 줘” | 모바일 홈 (390px) |
+|---|---|---|
+| ![전/후](./dongne-hanmadi/screenshots/desktop-beforeafter.png) | ![동네](./dongne-hanmadi/screenshots/desktop-region.png) | ![모바일 홈](./dongne-hanmadi/screenshots/mobile-home.png) |
+
+| 모바일 — 동네 페이지 (390px) | 공유 카드 PNG (1080×1350) | 업종 페이지 — 미용실 |
+|---|---|---|
+| ![모바일 동네](./dongne-hanmadi/screenshots/mobile-region.png) | ![카드](./dongne-hanmadi/screenshots/card-sample.png) | ![업종](./dongne-hanmadi/screenshots/desktop-category.png) |
+
+스크린샷은 배포본과 같은 정적 빌드를 1280×900(PC)·390×844(모바일)에서 캡처해 `dongne-hanmadi/screenshots/`에 넣은 파일입니다. 360·390·1280px 모두 가로 넘침 0(`scrollWidth == clientWidth`).
+
+## 이번 주 발견 5건 (모두 빌드 때 GenRank.com API 원본 응답에서 계산 — `dongne-hanmadi/scripts/compute.py`)
+
+| # | 발견 | 숫자 |
+|---|---|---|
+| 01 | 되묻는 AI는 두 곳 — GPT-6 Luna · 네이버 AI탭 | 동네가 필요한 11개 업종·질문 128개, 응답 **649개 중 76번** 되묻기(39 + 37). 동네와 상관없는 13개 업종 138개 질문에서는 **2번** |
+| 02 | 동네를 말하면 6곳이 답한다 | 25개 동네 미용실 질문 × 6곳 = **150/150개 응답**이 가게 이름을 댐 · 동네 평균 **57.7곳**(24~87곳) |
+| 03 | 25개 동네 ‘가장 많이 불린 미용실’이 **25곳 모두 다르다** | 준오헤어는 8개 동네 1위지만 모두 다른 지점, 나머지 17개 동네는 다른 가게 |
+| 04 | 서울 23개 구 중 10개 구는 행정구 이름을 쓰지 않는다 | 동대문구→청량리 · 동작구→사당 · 강북구→수유 · 금천구→가산 · 관악구→신림 · 광진구→건대 · 중구→을지로 · 서대문구→신촌 · 성동구→성수 · 양천구→목동 |
+| 05 | 동네 없는 미용실 질문의 1위는 ‘준오헤어’ | 전국 미용실 질문 10개에서 이름이 오른 횟수 합 **43번** — 동네를 붙이면 브랜드가 아니라 지점 단위로 갈림 |
+
+- **페이지 320쪽:** `/` 첫 화면(내 동네 한 마디 → 전/후 → 발견 5건 → 동네 이름 사전 → 업종별 되묻기 대장) · `/d/` + 25개 동네(질문 한 줄·복사·저장·공유 카드 PNG·.ics·6곳이 꼽은 미용실 12곳·AI 6곳 응답) · `/c/` + 24개 업종 · `/q/` + 266개 질문(되묻기 표시·6곳 응답 원문) · `/about/` 계산법. sitemap 320 · 페이지별 title/meta/og:image 320 · OG 이미지 320장 · 내부 링크 7,919개 모두 존재(`check_site.py`: OK).
+- **계산법·한계:** 되묻기 규칙(`_is_askback()`)과 ‘가장 많이 불린 곳’ 집계는 `/about/`에 공개. 이 값은 GenRank.com 공식 점수·순위가 아닙니다. 동네별 페이지는 이번 호에 미용실 25개 동네만 엽니다.
+
+---
+
+> 아래는 이전 회차(2026-12-22) **D-day 결정표 v6** 기록입니다. `dday-decision/` 폴더와 배포는 그대로 유지됩니다.
+
 # 🏆 GenRank 개발 트랙 출품작 — D-day 결정표 · AI 편향·역전 감시기 (v6)
 
 **한 줄:** 이사·입주 날짜나 강아지를 데려오는 날을 넣으면 그날까지 정해야 할 항목마다 **GenRank.com 한국어 지수(AI 6곳 추천 1~3위)와 ‘지금 정해도 되는지’ 판정(확정·비교·보류)** 을 **D-day 일정표**로 채워 주고, **결정표 바로 아래에는 원본 응답에서 찾은 이번 주 뉴스형 발견 5건과 「AI 믿고 사도 될까? 3초 역전·분열 진단기」** 가 이어지는 **결정 시점 판정기 + AI 편향·역전 감시기**입니다.

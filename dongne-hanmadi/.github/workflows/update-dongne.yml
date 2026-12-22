@@ -1,0 +1,37 @@
+name: 동네 한 마디 — 주간 GenRank.com 갱신
+
+# GenRank.com 한국어 지수는 매주 일요일 00:00 KST 에 새 에디션이 완료됩니다.
+# 월요일 07:00 KST 에 API v2 를 다시 읽어 스냅샷·정적 페이지를 갱신합니다.
+on:
+  schedule:
+    - cron: "0 22 * * 0"   # 일요일 22:00 UTC = 월요일 07:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r dongne-hanmadi/requirements.txt
+      - name: Fetch GenRank.com API v2 (키는 Secret 에서만)
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          python3 dongne-hanmadi/scripts/fetch_genrank.py --fresh
+          python3 dongne-hanmadi/scripts/compute.py
+          python3 dongne-hanmadi/scripts/build_site.py
+          python3 dongne-hanmadi/scripts/check_site.py
+      - name: Commit refreshed snapshot and pages
+        run: |
+          git config user.name "dongne-hanmadi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add dongne-hanmadi/data dongne-hanmadi/d dongne-hanmadi/c dongne-hanmadi/q dongne-hanmadi/about dongne-hanmadi/index.html dongne-hanmadi/sitemap.xml dongne-hanmadi/og
+          git diff --cached --quiet || git commit -m "chore(dongne-hanmadi): weekly GenRank.com refresh"
+          git push

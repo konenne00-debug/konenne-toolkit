@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}동네 한 마디 — AI는 동네를 말해야 가게를 말한다{% endblock %}
+{% block description %}AI 6곳에 '미용실 추천해 줘'라고만 물으면 동네 업종 128개 질문에서 76번 '어느 지역?'이라고 되묻습니다. 동네 이름 한 마디를 붙이면 6곳이 그 동네 미용실을 부릅니다. GenRank.com 2026년 52주차 응답에서 직접 센 25개 동네 미용실.{% endblock %}
+{% block page_id %}home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">GenRank.com {{ meta.week_label }} · 미용실 25개 동네 · {{ meta.week_start }} 측정</p>
+    <h1>AI는 동네를 말해야<br><span class="hl">가게를 말한다</span></h1>
+    <p class="lead">AI 6곳에 <b>“미용실 추천해 줘”</b>라고만 물으면, 동네가 필요한 11개 업종·128개 질문에서 <b>{{ f.ask_local }}번</b> “어느 지역?”이라고 되묻습니다. 동네 이름 한 마디를 붙이면 6곳 모두 그 동네 미용실을 부릅니다.</p>
+    <p class="moment">토요일 오전, 미용실 전화를 걸기 전에 여는 화면.</p>
+  </div>
+</section>
+
+<section class="wrap picker" id="pick" aria-labelledby="pick-title">
+  <h2 id="pick-title">내 동네 한 마디</h2>
+  <form id="pick-form" class="pick-form" action="#" method="get" novalidate>
+    <label for="region-input">사는 동네</label>
+    <div class="pick-row">
+      <input id="region-input" name="r" type="text" list="region-list" placeholder="동네 이름 (예: 강남, 청량리, 마포)" autocomplete="off" aria-describedby="pick-status">
+      <datalist id="region-list">
+        {% for d in districts %}<option value="{{ d.spoken }}">{{ d.name }} · {{ d.spoken }}</option>{% endfor %}
+      </datalist>
+      <button type="submit" class="btn">그 동네 보기</button>
+      <button type="button" class="btn ghost" id="geo-btn">내 위치로 찾기</button>
+    </div>
+  </form>
+  <p class="status" id="pick-status" role="status" aria-live="polite"></p>
+  <p class="saved-line" id="saved-line" hidden></p>
+  <ul class="chips" aria-label="자주 찾는 동네">
+    {% for slug in ["seoul-gangnam","seoul-mapo","seoul-nowon","seoul-songpa","seoul-dongdaemun","seoul-seongdong","busan-haeundae","gg-bundang"] %}
+    {% set d = byslug[slug] %}
+    <li><a href="{{ rel }}d/{{ slug }}/index.html">{{ d.spoken }}</a></li>
+    {% endfor %}
+  </ul>
+  <p class="fine">서울 23개 구 · 부산 해운대 · 성남 분당 — 이번 호에 측정한 25개 동네. 위치는 이 브라우저 안에서만 가장 가까운 동네를 찾는 데 씁니다.</p>
+</section>
+
+<section class="wrap ba" aria-labelledby="ba-title">
+  <h2 id="ba-title">동네를 말하기 전 → 후</h2>
+  <div class="ba-grid">
+    <article class="ba-col before">
+      <p class="ba-label">동네를 말하지 않으면</p>
+      <p class="q">“{{ canon.text }}”</p>
+      <p class="ba-sum"><b>6곳 중 {{ f.hair_no_name }}곳</b>이 가게 이름을 하나도 말하지 않음 · <b>{{ canon.n_ask }}곳</b>이 “어느 지역?”이라고 되묻음</p>
+      <ul class="reply-list">
+        {% for res in canon.responses %}
+        <li{% if res.ask %} class="is-ask"{% elif res.n == 0 %} class="is-zero"{% endif %}>
+          <span class="m">{{ res.short }}</span>
+          {% if res.ask %}<span class="tag tag-ask">되물음</span>
+          {% elif res.n == 0 %}<span class="tag tag-zero">가게 이름 0곳</span>
+          {% else %}<span class="tag tag-ok">가게 {{ res.n }}곳</span>{% endif %}
+          <span class="quote">{{ res.quote }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="fine">미용실 질문 10개(2026-12-20 측정) 가운데 GenRank 질문 검색 점수가 가장 높은 질문입니다.</p>
+    </article>
+    <article class="ba-col after">
+      <p class="ba-label">동네를 말하면</p>
+      <p class="q">“{{ gangnam.text }}”</p>
+      <p class="ba-sum"><b>6곳 모두</b> 가게 이름을 말함 · 강남에서 이름이 오른 가게 <b>{{ gangnam.n_entities }}곳</b> · 가장 많이 불린 곳 <b>{{ gangnam.top[0].name }}</b> (6곳 중 {{ gangnam.top[0].models }}곳, {{ gangnam.top[0].mentions }}번)</p>
+      <ol class="top3">
+        {% for t in gangnam.top[:3] %}
+        <li><span class="rk">{{ loop.index }}</span><span class="nm">{{ t.name }}</span><span class="mt">{{ t.mentions }}번 · {{ t.models }}/6곳</span></li>
+        {% endfor %}
+      </ol>
+      <p><a class="more" href="{{ rel }}d/seoul-gangnam/index.html">강남 미용실 전체 보기 →</a></p>
+      <p class="fine">“강남 미용실 추천해 줘” — GenRank.com에 실제로 등록된 지역 질문 원문 그대로.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="findings-title">
+  <h2 id="findings-title">이번 주 발견</h2>
+  <ol class="findings">
+    <li><span class="fnum">01</span>
+      <div class="fbody"><h3>되묻는 AI는 두 곳이다</h3>
+      <p>동네가 필요한 11개 업종·질문 {{ f.q_local }}개에서 API가 답을 돌려준 응답 {{ f.resp_local }}개 중 <b>{{ f.ask_local }}번</b>이 “어느 지역?”이라고 되물었습니다. <b>GPT-6 Luna {{ f.ask_by_model['GPT-6 Luna'] }}번 · 네이버 AI탭 {{ f.ask_by_model['네이버 AI탭'] }}번</b>. 동네와 상관없는 13개 업종 {{ f.q_other }}개 질문에서는 {{ f.ask_other }}번이었습니다.</p></div></li>
+    <li><span class="fnum">02</span>
+      <div class="fbody"><h3>동네를 말하면 6곳이 답한다</h3>
+      <p>25개 동네 미용실 질문 × 6곳 = <b>{{ f.district_models_total }}개 응답 모두</b>가 가게 이름을 댔습니다. 동네마다 이름이 오른 가게는 평균 <b>{{ f.district_avg_entities }}곳</b>({{ f.district_min_entities }}~{{ f.district_max_entities }}곳)입니다.</p></div></li>
+    <li><span class="fnum">03</span>
+      <div class="fbody"><h3>25개 동네의 ‘가장 많이 불린 미용실’이 25곳 모두 다르다</h3>
+      <p>하나도 겹치지 않았습니다. 준오헤어가 {{ f.juno_top_branches }}개 동네에서 1위지만 모두 <b>서로 다른 지점</b>이고, 나머지 17개 동네는 다른 가게가 1위입니다.</p></div></li>
+    <li><span class="fnum">04</span>
+      <div class="fbody"><h3>서울 23개 구 중 10개 구는 행정구 이름을 쓰지 않는다</h3>
+      <p>동대문구는 <b>청량리</b>, 동작구는 <b>사당</b>, 서대문구는 <b>신촌</b>, 양천구는 <b>목동</b>… 질문에 쓰인 동네 이름이 구 이름과 다른 곳이 10곳입니다. <a href="#dict">동네 이름 사전</a></p></div></li>
+    <li><span class="fnum">05</span>
+      <div class="fbody"><h3>동네 없는 미용실 질문의 1위는 ‘준오헤어’</h3>
+      <p>전국 미용실 질문 10개에서 이름이 오른 횟수 <b>43번</b>으로 가장 많았습니다. 동네를 붙이면 브랜드가 아니라 <b>지점</b> 단위로 갈립니다 — 25개 동네 중 8곳에서 ‘준오헤어 ○○점’이 각각 1위.</p></div></li>
+  </ol>
+</section>
+
+<section class="wrap" id="dict" aria-labelledby="dict-title">
+  <h2 id="dict-title">동네 이름 사전</h2>
+  <p class="section-lead">AI에게 묻는 문장에는 구 이름이 아니라 옆 동네 이름이 들어가기도 합니다. 25개 동네의 질문 원문에서 뽑은 ‘AI에게 말하는 이름’입니다.</p>
+  <div class="table-scroll">
+  <table class="dict-table">
+    <caption class="visually-hidden">동네 이름 사전 — 행정구역과 질문에 쓰인 동네 이름</caption>
+    <thead><tr><th scope="col">행정구역</th><th scope="col">AI에게 말하는 이름</th><th scope="col">한 줄 주문</th><th scope="col">가장 많이 불린 미용실</th></tr></thead>
+    <tbody>
+      {% for d in districts_sorted %}
+      <tr{% if d.alias_diff %} class="diff"{% endif %}>
+        <th scope="row">{{ d.name }}{% if d.parent_name and d.parent_name not in d.name %}<span class="fn"> {{ d.parent_name }}</span>{% endif %}</th>
+        <td><span class="spoken">{{ d.spoken }}</span>{% if d.alias_diff %}<span class="tag tag-diff">다른 이름</span>{% endif %}</td>
+        <td><a href="{{ rel }}d/{{ d.slug }}/index.html">{{ d.spoken }} 미용실 추천해 줘</a></td>
+        <td>{{ d.top1 }}{% if d.top1 %}<span class="fn"> · {{ d.top1_m }}번</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="cat-title">
+  <h2 id="cat-title">업종별 되묻기 대장</h2>
+  <p class="section-lead">동네를 말하지 않았을 때 “어느 지역?”이라고 되묻는 업종입니다. 업종 이름을 누르면 질문 1개씩의 6곳 답변을 볼 수 있습니다.</p>
+  <div class="table-scroll">
+  <table class="tally-table">
+    <thead><tr><th scope="col">업종</th><th scope="col">질문</th><th scope="col">되묻기</th><th scope="col">대표 질문</th></tr></thead>
+    <tbody>
+      {% for c in local_cats %}
+      <tr>
+        <th scope="row"><a href="{{ rel }}c/{{ c.key }}/index.html">{{ c.name }}</a></th>
+        <td class="num">{{ c.n_questions }}</td>
+        <td class="num"><b>{{ c.n_ask }}</b></td>
+        <td>{{ c.canonical_text or "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">동네와 상관없는 {{ f.n_other_cats }}개 업종({{ f.q_other }}개 질문)에서는 되묻기 {{ f.ask_other }}번:
+    {% for c in other_cats %}<a href="{{ rel }}c/{{ c.key }}/index.html">{{ c.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+  </p>
+</section>
+
+<section class="wrap" aria-labelledby="how-title">
+  <h2 id="how-title">쓰는 순서</h2>
+  <ol class="steps">
+    <li><b>동네를 고릅니다.</b> 위 입력칸에 ‘강남’처럼 말하거나, ‘내 위치로 찾기’를 누르거나, <a href="{{ rel }}d/index.html">25개 동네</a> 중에서 고릅니다.</li>
+    <li><b>한 줄을 복사합니다.</b> 동네 페이지 맨 위의 “○○ 미용실 추천해 줘”를 눌러 ChatGPT·네이버 AI·Gemini에 그대로 붙여 넣습니다.</li>
+    <li><b>6곳이 꼽은 곳을 봅니다.</b> 이번 주 6개 AI 답변에서 이름이 많이 오른 순서입니다. <a href="{{ rel }}d/seoul-dongdaemun/index.html">청량리</a>처럼 구 이름과 다른 동네 이름도 있습니다.</li>
+    <li><b>지도에서 확인하고 저장합니다.</b> 가게마다 네이버 지도·카카오맵으로 이어지고, ‘내 동네로 저장’과 ‘공유 카드’로 남길 수 있습니다.</li>
+  </ol>
+</section>
+{% endblock %}

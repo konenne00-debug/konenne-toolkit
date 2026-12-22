@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동네 한 마디 — AI는 동네를 말해야 가게를 말한다</title>
+  <meta name="description" content="AI 6곳에 '미용실 추천해 줘'라고만 물으면 동네 업종 128개 질문에서 76번 '어느 지역?'이라고 되묻습니다. 동네 이름 한 마디를 붙이면 6곳이 그 동네 미용실을 부릅니다. GenRank.com 2026년 52주차 응답에서 직접 센 25개 동네 미용실.">
+  <link rel="canonical" href="https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="동네 한 마디">
+  <meta property="og:title" content="동네 한 마디 — AI는 동네를 말해야 가게를 말한다">
+  <meta property="og:description" content="AI 6곳에 '미용실 추천해 줘'라고만 물으면 동네 업종 128개 질문에서 76번 '어느 지역?'이라고 되묻습니다. 동네 이름 한 마디를 붙이면 6곳이 그 동네 미용실을 부릅니다. GenRank.com 2026년 52주차 응답에서 직접 센 25개 동네 미용실.">
+  <meta property="og:url" content="https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/">
+  <meta property="og:image" content="https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "동네 한 마디",
+    "url": "https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/",
+    "description": "AI는 동네를 말해야 가게를 말한다 — GenRank.com API v2의 2026년 52주차 응답에서 6개 AI가 동네 미용실을 어떻게 부르는지 세어 보여 줍니다.",
+    "inLanguage": "ko",
+    "isBasedOn": "https://www.genrank.com/ko-kr",
+    "dateModified": "2026-12-20"
+  }
+  </script>
+</head>
+<body data-page="home" data-root="./" data-week-start="2026-12-20" data-next-week="2026-12-27">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href="./index.html" aria-label="동네 한 마디 홈">
+        <span class="brand-name">동네 한 마디</span>
+        <span class="brand-sub">AI는 동네를 말해야 가게를 말한다</span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="./d/index.html">동네</a>
+        <a href="./c/index.html">업종</a>
+        <a href="./q/index.html">질문</a>
+        <a href="./about/index.html">계산법</a>
+      </nav>
+      <p class="head-meta">
+        <span class="seal">제52호</span>
+        <span>출처 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a></span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>2026-12-20 측정</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">GenRank.com 2026년 52주차 · 미용실 25개 동네 · 2026-12-20 측정</p>
+    <h1>AI는 동네를 말해야<br><span class="hl">가게를 말한다</span></h1>
+    <p class="lead">AI 6곳에 <b>“미용실 추천해 줘”</b>라고만 물으면, 동네가 필요한 11개 업종·128개 질문에서 <b>76번</b> “어느 지역?”이라고 되묻습니다. 동네 이름 한 마디를 붙이면 6곳 모두 그 동네 미용실을 부릅니다.</p>
+    <p class="moment">토요일 오전, 미용실 전화를 걸기 전에 여는 화면.</p>
+  </div>
+</section>
+
+<section class="wrap picker" id="pick" aria-labelledby="pick-title">
+  <h2 id="pick-title">내 동네 한 마디</h2>
+  <form id="pick-form" class="pick-form" action="#" method="get" novalidate>
+    <label for="region-input">사는 동네</label>
+    <div class="pick-row">
+      <input id="region-input" name="r" type="text" list="region-list" placeholder="동네 이름 (예: 강남, 청량리, 마포)" autocomplete="off" aria-describedby="pick-status">
+      <datalist id="region-list">
+<option value="해운대">해운대구 · 해운대</option><option value="분당">성남시 분당구 · 분당</option><option value="도봉">도봉구 · 도봉</option><option value="청량리">동대문구 · 청량리</option><option value="사당">동작구 · 사당</option><option value="수유">강북구 · 수유</option><option value="강동">강동구 · 강동</option><option value="강남">강남구 · 강남</option><option value="강서">강서구 · 강서</option><option value="가산">금천구 · 가산</option><option value="구로">구로구 · 구로</option><option value="신림">관악구 · 신림</option><option value="건대">광진구 · 건대</option><option value="종로">종로구 · 종로</option><option value="을지로">중구 · 을지로</option><option value="중랑">중랑구 · 중랑</option><option value="마포">마포구 · 마포</option><option value="노원">노원구 · 노원</option><option value="서초">서초구 · 서초</option><option value="신촌">서대문구 · 신촌</option><option value="성수">성동구 · 성수</option><option value="송파">송파구 · 송파</option><option value="목동">양천구 · 목동</option><option value="영등포">영등포구 · 영등포</option><option value="용산">용산구 · 용산</option>      </datalist>
+      <button type="submit" class="btn">그 동네 보기</button>
+      <button type="button" class="btn ghost" id="geo-btn">내 위치로 찾기</button>
+    </div>
+  </form>
+  <p class="status" id="pick-status" role="status" aria-live="polite"></p>
+  <p class="saved-line" id="saved-line" hidden></p>
+  <ul class="chips" aria-label="자주 찾는 동네">
+    <li><a href="./d/seoul-gangnam/index.html">강남</a></li>
+    <li><a href="./d/seoul-mapo/index.html">마포</a></li>
+    <li><a href="./d/seoul-nowon/index.html">노원</a></li>
+    <li><a href="./d/seoul-songpa/index.html">송파</a></li>
+    <li><a href="./d/seoul-dongdaemun/index.html">청량리</a></li>
+    <li><a href="./d/seoul-seongdong/index.html">성수</a></li>
+    <li><a href="./d/busan-haeundae/index.html">해운대</a></li>
+    <li><a href="./d/gg-bundang/index.html">분당</a></li>
+  </ul>
+  <p class="fine">서울 23개 구 · 부산 해운대 · 성남 분당 — 이번 호에 측정한 25개 동네. 위치는 이 브라우저 안에서만 가장 가까운 동네를 찾는 데 씁니다.</p>
+</section>
+
+<section class="wrap ba" aria-labelledby="ba-title">
+  <h2 id="ba-title">동네를 말하기 전 → 후</h2>
+  <div class="ba-grid">
+    <article class="ba-col before">
+      <p class="ba-label">동네를 말하지 않으면</p>
+      <p class="q">“남자 펌 잘하는 미용실 추천해 줘”</p>
+      <p class="ba-sum"><b>6곳 중 3곳</b>이 가게 이름을 하나도 말하지 않음 · <b>2곳</b>이 “어느 지역?”이라고 되묻음</p>
+      <ul class="reply-list">
+        <li>
+          <span class="m">Claude Haiku 5.5</span>
+<span class="tag tag-ok">가게 3곳</span>          <span class="quote">지역을 알려주시면 더 정확하게 찾아드릴 수 있어요. 지금 검색 결과로 확인된 곳은 다음과 같습니다. 대부분 블로그나 미용실 홍보 페이지라서 직접 확인이 필요합니다. 서울…</span>
+        </li>
+        <li>
+          <span class="m">Gemini 3.5 Flash-Lite</span>
+<span class="tag tag-ok">가게 6곳</span>          <span class="quote">남자 펌은 본인의 두상, 모질(직모, 반곱슬, 숱 등), 그리고 원하는 스타일에 따라 잘하는 곳의 기준이 달라질 수 있습니다. 일반적으로 남성 머리(애즈펌, 가르마펌, 스…</span>
+        </li>
+        <li class="is-ask">
+          <span class="m">GPT-6 Luna</span>
+<span class="tag tag-ask">되물음</span>
+          <span class="quote">어느 지역에서 찾으세요? 시·구나 가까운 역을 알려주시면 남자 펌 잘하는 곳을 찾아볼게요. 원하시는 스타일(예: 가르마펌, 쉐도우펌, 다운펌)이나 예산도 있으면 같이 알려…</span>
+        </li>
+        <li>
+          <span class="m">Google AI 개요</span>
+<span class="tag tag-ok">가게 9곳</span>          <span class="quote">서울 주요 상권(강남, 홍대, 청담  1. 남성 전문 및 두상·모질 맞춤 디자인 (강남·청담) 남자 머리만 전문으로 다루거나 두상 보완, 쉐도우펌·가일펌 등 세밀한 남자…</span>
+        </li>
+        <li class="is-ask">
+          <span class="m">네이버 AI탭</span>
+<span class="tag tag-ask">되물음</span>
+          <span class="quote">어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처에서 펌을 잘하는 미용실로 좁혀 볼게요. AI 답변으로 정확하지 않은 정보가 포함될 수 있어요.</span>
+        </li>
+        <li class="is-zero">
+          <span class="m">네이버 AI 브리핑</span>
+<span class="tag tag-zero">가게 이름 0곳</span>
+          <span class="quote">남자 펌을 잘하는 미용실을 선택할 때는 주변의 후기나 리뷰, 그리고 디자이너의 스타일링 경험을 꼼꼼히 확인하는 것이 중요합니다.[1]  미용실 및 디자이너 선택 시 고려사…</span>
+        </li>
+      </ul>
+      <p class="fine">미용실 질문 10개(2026-12-20 측정) 가운데 GenRank 질문 검색 점수가 가장 높은 질문입니다.</p>
+    </article>
+    <article class="ba-col after">
+      <p class="ba-label">동네를 말하면</p>
+      <p class="q">“강남 미용실 추천해 줘”</p>
+      <p class="ba-sum"><b>6곳 모두</b> 가게 이름을 말함 · 강남에서 이름이 오른 가게 <b>87곳</b> · 가장 많이 불린 곳 <b>헤어더뷰 강남점</b> (6곳 중 3곳, 7번)</p>
+      <ol class="top3">
+        <li><span class="rk">1</span><span class="nm">헤어더뷰 강남점</span><span class="mt">7번 · 3/6곳</span></li>
+        <li><span class="rk">2</span><span class="nm">CHOP헤어 강남직영점</span><span class="mt">7번 · 3/6곳</span></li>
+        <li><span class="rk">3</span><span class="nm">준오헤어 강남역스퀘어점</span><span class="mt">6번 · 3/6곳</span></li>
+      </ol>
+      <p><a class="more" href="./d/seoul-gangnam/index.html">강남 미용실 전체 보기 →</a></p>
+      <p class="fine">“강남 미용실 추천해 줘” — GenRank.com에 실제로 등록된 지역 질문 원문 그대로.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="findings-title">
+  <h2 id="findings-title">이번 주 발견</h2>
+  <ol class="findings">
+    <li><span class="fnum">01</span>
+      <div class="fbody"><h3>되묻는 AI는 두 곳이다</h3>
+      <p>동네가 필요한 11개 업종·질문 128개에서 API가 답을 돌려준 응답 649개 중 <b>76번</b>이 “어느 지역?”이라고 되물었습니다. <b>GPT-6 Luna 39번 · 네이버 AI탭 37번</b>. 동네와 상관없는 13개 업종 138개 질문에서는 2번이었습니다.</p></div></li>
+    <li><span class="fnum">02</span>
+      <div class="fbody"><h3>동네를 말하면 6곳이 답한다</h3>
+      <p>25개 동네 미용실 질문 × 6곳 = <b>150개 응답 모두</b>가 가게 이름을 댔습니다. 동네마다 이름이 오른 가게는 평균 <b>57.7곳</b>(24~87곳)입니다.</p></div></li>
+    <li><span class="fnum">03</span>
+      <div class="fbody"><h3>25개 동네의 ‘가장 많이 불린 미용실’이 25곳 모두 다르다</h3>
+      <p>하나도 겹치지 않았습니다. 준오헤어가 8개 동네에서 1위지만 모두 <b>서로 다른 지점</b>이고, 나머지 17개 동네는 다른 가게가 1위입니다.</p></div></li>
+    <li><span class="fnum">04</span>
+      <div class="fbody"><h3>서울 23개 구 중 10개 구는 행정구 이름을 쓰지 않는다</h3>
+      <p>동대문구는 <b>청량리</b>, 동작구는 <b>사당</b>, 서대문구는 <b>신촌</b>, 양천구는 <b>목동</b>… 질문에 쓰인 동네 이름이 구 이름과 다른 곳이 10곳입니다. <a href="#dict">동네 이름 사전</a></p></div></li>
+    <li><span class="fnum">05</span>
+      <div class="fbody"><h3>동네 없는 미용실 질문의 1위는 ‘준오헤어’</h3>
+      <p>전국 미용실 질문 10개에서 이름이 오른 횟수 <b>43번</b>으로 가장 많았습니다. 동네를 붙이면 브랜드가 아니라 <b>지점</b> 단위로 갈립니다 — 25개 동네 중 8곳에서 ‘준오헤어 ○○점’이 각각 1위.</p></div></li>
+  </ol>
+</section>
+
+<section class="wrap" id="dict" aria-labelledby="dict-title">
+  <h2 id="dict-title">동네 이름 사전</h2>
+  <p class="section-lead">AI에게 묻는 문장에는 구 이름이 아니라 옆 동네 이름이 들어가기도 합니다. 25개 동네의 질문 원문에서 뽑은 ‘AI에게 말하는 이름’입니다.</p>
+  <div class="table-scroll">
+  <table class="dict-table">
+    <caption class="visually-hidden">동네 이름 사전 — 행정구역과 질문에 쓰인 동네 이름</caption>
+    <thead><tr><th scope="col">행정구역</th><th scope="col">AI에게 말하는 이름</th><th scope="col">한 줄 주문</th><th scope="col">가장 많이 불린 미용실</th></tr></thead>
+    <tbody>
+      <tr class="diff">
+        <th scope="row">강북구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">수유</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-gangbuk/index.html">수유 미용실 추천해 줘</a></td>
+        <td>살롱드채 수유역점<span class="fn"> · 10번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">관악구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">신림</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-gwanak/index.html">신림 미용실 추천해 줘</a></td>
+        <td>이철헤어커커 신림점<span class="fn"> · 11번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">광진구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">건대</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-gwangjin/index.html">건대 미용실 추천해 줘</a></td>
+        <td>헤어더뷰 건대점<span class="fn"> · 14번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">금천구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">가산</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-geumcheon/index.html">가산 미용실 추천해 줘</a></td>
+        <td>준오헤어 가산마리오아울렛점<span class="fn"> · 15번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">동대문구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">청량리</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-dongdaemun/index.html">청량리 미용실 추천해 줘</a></td>
+        <td>박승철헤어스투디오 청량리점<span class="fn"> · 17번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">동작구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">사당</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-dongjak/index.html">사당 미용실 추천해 줘</a></td>
+        <td>준오헤어 사당역점<span class="fn"> · 14번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">서대문구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">신촌</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-seodaemun/index.html">신촌 미용실 추천해 줘</a></td>
+        <td>준오헤어 신촌점<span class="fn"> · 16번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">성동구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">성수</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-seongdong/index.html">성수 미용실 추천해 줘</a></td>
+        <td>어낵<span class="fn"> · 10번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">양천구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">목동</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-yangcheon/index.html">목동 미용실 추천해 줘</a></td>
+        <td>차홍룸 목동점<span class="fn"> · 13번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">중구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">을지로</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/seoul-jung/index.html">을지로 미용실 추천해 줘</a></td>
+        <td>그라벨르헤어 을지로점<span class="fn"> · 17번</span></td>
+      </tr>
+      <tr class="diff">
+        <th scope="row">성남시 분당구<span class="fn"> 경기도</span></th>
+        <td><span class="spoken">분당</span><span class="tag tag-diff">다른 이름</span></td>
+        <td><a href="./d/gg-bundang/index.html">분당 미용실 추천해 줘</a></td>
+        <td>아이디헤어 분당수내점<span class="fn"> · 9번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">강남구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">강남</span></td>
+        <td><a href="./d/seoul-gangnam/index.html">강남 미용실 추천해 줘</a></td>
+        <td>헤어더뷰 강남점<span class="fn"> · 7번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">강동구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">강동</span></td>
+        <td><a href="./d/seoul-gangdong/index.html">강동 미용실 추천해 줘</a></td>
+        <td>준오헤어 천호로데오점<span class="fn"> · 14번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">강서구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">강서</span></td>
+        <td><a href="./d/seoul-gangseo/index.html">강서 미용실 추천해 줘</a></td>
+        <td>차홍룸 마곡점<span class="fn"> · 11번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">구로구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">구로</span></td>
+        <td><a href="./d/seoul-guro/index.html">구로 미용실 추천해 줘</a></td>
+        <td>준오헤어 구로디지털단지점<span class="fn"> · 15번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">노원구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">노원</span></td>
+        <td><a href="./d/seoul-nowon/index.html">노원 미용실 추천해 줘</a></td>
+        <td>준오헤어 노원역점<span class="fn"> · 13번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">도봉구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">도봉</span></td>
+        <td><a href="./d/seoul-dobong/index.html">도봉 미용실 추천해 줘</a></td>
+        <td>디얼스 도봉롯데캐슬점<span class="fn"> · 7번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">마포구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">마포</span></td>
+        <td><a href="./d/seoul-mapo/index.html">마포 미용실 추천해 줘</a></td>
+        <td>준오헤어 마포공덕점<span class="fn"> · 9번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">서초구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">서초</span></td>
+        <td><a href="./d/seoul-seocho/index.html">서초 미용실 추천해 줘</a></td>
+        <td>오즈 서초교대점<span class="fn"> · 8번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">송파구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">송파</span></td>
+        <td><a href="./d/seoul-songpa/index.html">송파 미용실 추천해 줘</a></td>
+        <td>무이 송파점<span class="fn"> · 8번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">영등포구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">영등포</span></td>
+        <td><a href="./d/seoul-yeongdeungpo/index.html">영등포 미용실 추천해 줘</a></td>
+        <td>위닛블랙 포레나당산점<span class="fn"> · 9번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">용산구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">용산</span></td>
+        <td><a href="./d/seoul-yongsan/index.html">용산 미용실 추천해 줘</a></td>
+        <td>준오헤어 용산아이파크몰점<span class="fn"> · 18번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">종로구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">종로</span></td>
+        <td><a href="./d/seoul-jongno/index.html">종로 미용실 추천해 줘</a></td>
+        <td>그라벨르헤어 종로점<span class="fn"> · 20번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">중랑구<span class="fn"> 서울특별시</span></th>
+        <td><span class="spoken">중랑</span></td>
+        <td><a href="./d/seoul-jungnang/index.html">중랑 미용실 추천해 줘</a></td>
+        <td>에이바헤어 중랑에비뉴점<span class="fn"> · 10번</span></td>
+      </tr>
+      <tr>
+        <th scope="row">해운대구<span class="fn"> 부산광역시</span></th>
+        <td><span class="spoken">해운대</span></td>
+        <td><a href="./d/busan-haeundae/index.html">해운대 미용실 추천해 줘</a></td>
+        <td>마노드제이미 해운대 마린시티점<span class="fn"> · 11번</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="cat-title">
+  <h2 id="cat-title">업종별 되묻기 대장</h2>
+  <p class="section-lead">동네를 말하지 않았을 때 “어느 지역?”이라고 되묻는 업종입니다. 업종 이름을 누르면 질문 1개씩의 6곳 답변을 볼 수 있습니다.</p>
+  <div class="table-scroll">
+  <table class="tally-table">
+    <thead><tr><th scope="col">업종</th><th scope="col">질문</th><th scope="col">되묻기</th><th scope="col">대표 질문</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="./c/services-events-florists/index.html">꽃집</a></th>
+        <td class="num">11</td>
+        <td class="num"><b>12</b></td>
+        <td>화환 배달 빠르게 잘하는 곳 추천해 줘</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/services-beauty-hair/index.html">미용실</a></th>
+        <td class="num">10</td>
+        <td class="num"><b>12</b></td>
+        <td>남자 펌 잘하는 미용실 추천해 줘</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/services-auto-repair/index.html">자동차 정비소</a></th>
+        <td class="num">11</td>
+        <td class="num"><b>11</b></td>
+        <td>공식 서비스센터 말고 믿을 만한 사설 정비소 추천해 줘</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/services-fitness-gyms/index.html">헬스장</a></th>
+        <td class="num">11</td>
+        <td class="num"><b>9</b></td>
+        <td>여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/services-care-childcare/index.html">어린이집 및 유치원</a></th>
+        <td class="num">15</td>
+        <td class="num"><b>7</b></td>
+        <td>원비 합리적인 영어유치원 브랜드 추천해 줘</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/services-events-wedding/index.html">웨딩홀·플래너</a></th>
+        <td class="num">12</td>
+        <td class="num"><b>6</b></td>
+        <td>웨딩드레스 예쁜 드레스샵 추천해 줘</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/services-logistics-moving/index.html">이삿짐센터</a></th>
+        <td class="num">11</td>
+        <td class="num"><b>5</b></td>
+        <td>원룸 이사 비용 저렴한 업체 어디야?</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/services-education-english/index.html">영어학원</a></th>
+        <td class="num">10</td>
+        <td class="num"><b>4</b></td>
+        <td>토익 점수 올리기 좋은 토익 학원 추천해 줘</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/services-care-funeral/index.html">장례식장 및 상조회사</a></th>
+        <td class="num">12</td>
+        <td class="num"><b>4</b></td>
+        <td>가장 신뢰할 수 있는 상조회사는?</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/places-accommodations/index.html">호텔 및 숙박</a></th>
+        <td class="num">13</td>
+        <td class="num"><b>4</b></td>
+        <td>애견 동반 숙소 추천해 줘</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="./c/services-realestate-agents/index.html">부동산 중개</a></th>
+        <td class="num">12</td>
+        <td class="num"><b>2</b></td>
+        <td>중개 수수료가 합리적인 부동산 중개업소는?</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">동네와 상관없는 13개 업종(138개 질문)에서는 되묻기 2번:
+<a href="./c/products-food-coffee/index.html">커피</a> · <a href="./c/services-professional-consulting/index.html">컨설팅 회사</a> · <a href="./c/content-music-kpop/index.html">K-Pop</a> · <a href="./c/content-tv-kdramas/index.html">K-드라마</a> · <a href="./c/products-home-furniture/index.html">가구</a> · <a href="./c/services-legal-personal-injury/index.html">교통사고 변호사</a> · <a href="./c/products-home-appliances-major/index.html">대형 가전</a> · <a href="./c/products-food-snacks/index.html">스낵·과자</a> · <a href="./c/products-fashion-shoes/index.html">신발·스니커즈</a> · <a href="./c/services-financial-creditcards/index.html">신용카드</a> · <a href="./c/products-baby-strollers/index.html">유모차·카시트</a> · <a href="./c/products-health-otc/index.html">일반의약품·상비약</a> · <a href="./c/content-film-korean/index.html">한국 영화</a>  </p>
+</section>
+
+<section class="wrap" aria-labelledby="how-title">
+  <h2 id="how-title">쓰는 순서</h2>
+  <ol class="steps">
+    <li><b>동네를 고릅니다.</b> 위 입력칸에 ‘강남’처럼 말하거나, ‘내 위치로 찾기’를 누르거나, <a href="./d/index.html">25개 동네</a> 중에서 고릅니다.</li>
+    <li><b>한 줄을 복사합니다.</b> 동네 페이지 맨 위의 “○○ 미용실 추천해 줘”를 눌러 ChatGPT·네이버 AI·Gemini에 그대로 붙여 넣습니다.</li>
+    <li><b>6곳이 꼽은 곳을 봅니다.</b> 이번 주 6개 AI 답변에서 이름이 많이 오른 순서입니다. <a href="./d/seoul-dongdaemun/index.html">청량리</a>처럼 구 이름과 다른 동네 이름도 있습니다.</li>
+    <li><b>지도에서 확인하고 저장합니다.</b> 가게마다 네이버 지도·카카오맵으로 이어지고, ‘내 동네로 저장’과 ‘공유 카드’로 남길 수 있습니다.</li>
+  </ol>
+</section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-name">동네 한 마디</p>
+        <p>AI 6곳에 동네 이름을 말하면 그 동네 가게를 부릅니다. GenRank.com API v2의 2026년 52주차 응답에서 동네 미용실 질문 25개와 전국 질문 266개를 직접 세어 만들었습니다.</p>
+        <p class="fine">‘가장 많이 불린 곳’은 최근 4주(2026-11-29~12-20) 6개 AI 답변에서 그 가게 이름이 오른 횟수입니다. GenRank.com 공식 점수·순위가 아니며, 품질·가격의 순위가 아닙니다. GenRank.com과 제휴하거나 보증받은 서비스가 아닙니다.</p>
+      </div>
+      <div>
+        <p class="foot-h">데이터</p>
+        <p>출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> 한국어 지수<br>2026년 52주차 · 2026-12-20 측정 · 방법론 v7.2</p>
+        <p class="fine">GenRank 실행 <code>completed</code> (2026-12-20 01:32 KST) · 다음 에디션 2026-12-27 · 사용 API 6개 경로 (<code>GET /questions/results</code> 등)</p>
+        <p><a href="./about/index.html">계산법과 출처</a> <span class="dot">·</span> <a href="./about/index.html#api">사용한 API 경로 표</a> <span class="dot">·</span> <a href="./about/index.html#limits">한계</a></p>
+      </div>
+      <div>
+        <p class="foot-h">화면 증거</p>
+        <p><a href="./screenshots/desktop-home.png">데스크톱 홈</a> · <a href="./screenshots/mobile-home.png">모바일 홈 390px</a> · <a href="./screenshots/desktop-region.png">동네 페이지</a> · <a href="./screenshots/mobile-region.png">모바일 동네 390px</a></p>
+        <p class="fine">화면 크기 360·390·1280px에서 가로 넘침 0건. 글꼴 Noto Serif KR·Noto Sans KR·IBM Plex Mono (SIL OFL). 지역 중심 좌표 © OpenStreetMap 기여자 (ODbL, Nominatim).</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./static/app.js" defer></script>
+</body>
+</html>

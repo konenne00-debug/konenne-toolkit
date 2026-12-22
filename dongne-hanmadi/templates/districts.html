@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}동네 25곳 — 서울 23개 구 · 해운대 · 분당 | 동네 한 마디{% endblock %}
+{% block description %}이번 호에 측정한 25개 동네. 동네마다 질문에 쓰는 이름(동대문구는 청량리, 동작구는 사당 등)과 6개 AI가 가장 많이 부른 미용실이 다릅니다. GenRank.com 2026년 52주차.{% endblock %}
+{% block page_id %}districts{% endblock %}
+
+{% block content %}
+<article class="wrap page">
+  <nav class="crumb" aria-label="위치">
+    <a href="{{ rel }}index.html">동네 한 마디</a> <span class="dot">›</span>
+    <span>동네</span>
+  </nav>
+  <header class="page-head">
+    <p class="kicker">미용실 25개 동네 · {{ meta.week_label }} ({{ meta.week_start }} 측정)</p>
+    <h1>동네 25곳</h1>
+    <p class="lead-in">동네를 고르면 그 동네 이름이 들어간 질문 한 줄과, 6개 AI가 이름을 댄 미용실 목록이 나옵니다. 괄호 안은 질문 원문에 실제로 쓰인 ‘AI에게 말하는 이름’입니다.</p>
+  </header>
+
+  {% for group, rows in groups %}
+  <section aria-labelledby="g-{{ loop.index }}">
+    <h2 id="g-{{ loop.index }}">{{ group }}</h2>
+    <ul class="district-grid">
+      {% for d in rows %}
+      <li>
+        <a href="{{ rel }}d/{{ d.slug }}/index.html">
+          <span class="dg-name">{{ d.name }}</span>
+          <span class="dg-spoken">“{{ d.spoken }} 미용실 추천해 줘”{% if d.alias_diff %} <span class="tag tag-diff">다른 이름</span>{% endif %}</span>
+          <span class="dg-top">1위 {{ d.top1 or '—' }} <span class="fn">{{ d.top1_m }}번 · {{ d.n_entities }}곳</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</article>
+{% endblock %}

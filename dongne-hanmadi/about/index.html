@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>계산법과 출처 — 동네 한 마디</title>
+  <meta name="description" content="동네 한 마디가 GenRank.com API v2 응답에서 무엇을 어떻게 세는지: 되묻기 판정 규칙, ‘가장 많이 불린 곳’ 집계, 사용한 API 경로 6개, 빈 결과·오류 처리, 한계, 개인정보.">
+  <link rel="canonical" href="https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/about/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="동네 한 마디">
+  <meta property="og:title" content="계산법과 출처 — 동네 한 마디">
+  <meta property="og:description" content="동네 한 마디가 GenRank.com API v2 응답에서 무엇을 어떻게 세는지: 되묻기 판정 규칙, ‘가장 많이 불린 곳’ 집계, 사용한 API 경로 6개, 빈 결과·오류 처리, 한계, 개인정보.">
+  <meta property="og:url" content="https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/about/">
+  <meta property="og:image" content="https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/og/about.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "동네 한 마디",
+    "url": "https://konenne00-debug.github.io/konenne-toolkit/dongne-hanmadi/",
+    "description": "AI는 동네를 말해야 가게를 말한다 — GenRank.com API v2의 2026년 52주차 응답에서 6개 AI가 동네 미용실을 어떻게 부르는지 세어 보여 줍니다.",
+    "inLanguage": "ko",
+    "isBasedOn": "https://www.genrank.com/ko-kr",
+    "dateModified": "2026-12-20"
+  }
+  </script>
+</head>
+<body data-page="about" data-root="../" data-week-start="2026-12-20" data-next-week="2026-12-27">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href="../index.html" aria-label="동네 한 마디 홈">
+        <span class="brand-name">동네 한 마디</span>
+        <span class="brand-sub">AI는 동네를 말해야 가게를 말한다</span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="../d/index.html">동네</a>
+        <a href="../c/index.html">업종</a>
+        <a href="../q/index.html">질문</a>
+        <a href="../about/index.html">계산법</a>
+      </nav>
+      <p class="head-meta">
+        <span class="seal">제52호</span>
+        <span>출처 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a></span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>2026-12-20 측정</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+<article class="wrap page about">
+  <nav class="crumb" aria-label="위치">
+    <a href="../index.html">동네 한 마디</a> <span class="dot">›</span>
+    <span>계산법</span>
+  </nav>
+  <header class="page-head">
+    <p class="kicker">계산법 · 출처 · 한계</p>
+    <h1>이 숫자들은 어디서 왔나</h1>
+    <p class="lead-in">모든 수치는 GenRank.com API v2가 돌려준 2026년 52주차 (2026-12-20 측정) 한국어 응답에서 빌드할 때 직접 셉니다. 지어낸 값이나 코드에 적어 둔 값은 없습니다.</p>
+  </header>
+
+  <section id="what" aria-labelledby="what-title">
+    <h2 id="what-title">무엇을 하는 서비스인가</h2>
+    <p><b>한 사람의 한 순간:</b> 토요일 오전 열 시, 미용실에 전화하기 전 “어디 가지?”를 묻는 사람. ChatGPT나 네이버 AI에 “미용실 추천해 줘”라고만 치면 “어느 지역에서 찾으세요?”라는 대답을 받습니다.</p>
+    <p><b>하는 일:</b> 사는 동네 이름을 붙인 정확한 질문 한 줄(예: “강남 미용실 추천해 줘”)과, 그 질문에 AI 6곳(ChatGPT·네이버 AI 브리핑·Claude·Gemini·구글 AI 개요·네이버 AI탭)이 실제로 이름을 댄 미용실 목록을 보여 줍니다. 목록에서 네이버 지도·카카오맵으로 이어지고, 한 줄 복사·공유 카드·캘린더 알림으로 다시 쓰게 합니다.</p>
+  </section>
+
+  <section id="data" aria-labelledby="data-title">
+    <h2 id="data-title">쓴 데이터</h2>
+    <table class="spec-table">
+      <tbody>
+        <tr><th scope="row">지수</th><td>GenRank.com 한국어 지수 · 2026년 52주차 · 측정 주 2026-12-20 · 방법론 v7.2 · 실행 <code>completed</code> (2026-12-20 01:32 KST)</td></tr>
+        <tr><th scope="row">AI 6곳</th><td>GPT-6 Luna(25%) · 네이버 AI 브리핑(23%) · Claude Haiku 5.5(19%) · Gemini 3.5 Flash-Lite(16%) · Google AI 개요(9%) · 네이버 AI탭(8%)</td></tr>
+        <tr><th scope="row">동네 미용실 질문</th><td>25개 동네 × “○○ 미용실 추천해 줘” = 25개 질문 · 응답 150개(25×6)</td></tr>
+        <tr><th scope="row">전국 질문</th><td>24개 업종 266개 질문 · 응답 1383개. 이 가운데 동네가 필요한 11개 업종이 128개 질문(되묻기 76번), 나머지 13개 업종이 138개 질문(되묻기 2번)</td></tr>
+        <tr><th scope="row">원문</th><td>질문별 응답 원문(<code>responses[].response_text</code>)·이름을 댄 엔티티(<code>entities</code>)·4주 셀(<code>cells_4w</code>)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="rule" aria-labelledby="rule-title">
+    <h2 id="rule-title">‘되묻기’ 판정 규칙</h2>
+    <p>다음 세 가지를 <b>모두</b> 만족하면 이 서비스는 그 응답을 <b>되묻기</b>로 셉니다.</p>
+    <ol>
+      <li>응답에서 이름을 댄 가게가 0곳이다 (<code>entities</code>가 비어 있다).</li>
+      <li>응답 원문이 260자 미만이다.</li>
+      <li>원문에 “어느 지역/동네/도시”, “어디서”, “알려주시면”, “예산”, “차종”, “날짜 알려” 같은 조건 요청 표현이 있다.</li>
+    </ol>
+    <p class="fine">이 판정은 GenRank.com이 붙인 값이 아니라 동네 한 마디의 계산입니다. 코드는 <code>scripts/fetch_genrank.py</code>의 <code>_is_askback()</code>에 있습니다. 판정 예시(실제 응답): “어느 지역에서 배달하시나요? 지역을 알려주시면 빠르게 배송 가능한 화환 업체를 찾아볼게요. AI 답변으로 정확하지 않은 정보가 포함될 수 있어요.” (네이버 AI탭, 꽃집) · “어느 지역에서 찾으세요? 시·구나 가까운 역을 알려주시면 남자 펌 잘하는 곳을 찾아볼게요. 원하시는 스타일(예: 가르마펌, 쉐도우펌, 다운펌)이나 예산도 있으면 같이 알려…” (GPT-6 Luna, 미용실) · “어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처에서 펌을 잘하는 미용실로 좁혀 볼게요. AI 답변으로 정확하지 않은 정보가 포함될 수 있어요.” (네이버 AI탭, 미용실)</p>
+  </section>
+
+  <section id="count" aria-labelledby="count-title">
+    <h2 id="count-title">‘가장 많이 불린 곳’ 집계 규칙</h2>
+    <ol>
+      <li>GenRank.com API <code>GET /questions/{slug}/results</code>의 <code>cells_4w.cells</code>에서 현재 6개 AI 모델의 <code>mentions</code>(최근 4주 창, 2026-11-29~12-20)를 가게별로 더합니다.</li>
+      <li><code>mentions</code>가 많을수록 앞에 두고, 같으면 <code>mean_rank</code> 평균이 낮은 순, 그다음 이름순으로 정합니다.</li>
+      <li>‘6곳 중 n곳’은 그 가게를 <code>mention > 0</code>으로 이름을 댄 현재 6개 AI 모델의 수입니다.</li>
+      <li>‘이름이 오른 가게 n곳’은 <code>mentions &gt; 0</code>인 엔티티 수입니다.</li>
+    </ol>
+    <p class="fine"><b>주의:</b> 이 값은 <b>GenRank.com 공식 점수·순위가 아닙니다</b>. GenRank.com 공식 점수(가중치·순위·신뢰구간 포함)와 AI별 답변·인용 출처는 각 질문·가게 페이지로 링크한 GenRank.com에서 확인하세요. 품질·가격의 순위가 아닙니다.</p>
+  </section>
+
+  <section id="api" aria-labelledby="api-title">
+    <h2 id="api-title">사용한 GenRank.com API 경로</h2>
+    <div class="table-scroll">
+    <table class="spec-table api-table">
+      <thead><tr><th scope="col">경로</th><th scope="col">파라미터</th><th scope="col">어디에 썼나</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /runs</code></td><td><code>language=ko&amp;weeks=4</code></td><td>최신 완료 한국어 에디션(측정 주·run 상태)</td></tr>
+        <tr><td><code>GET /models</code></td><td><code>language=ko</code></td><td>6개 AI 서비스·가중치</td></tr>
+        <tr><td><code>GET /regions</code></td><td><code>language=ko</code></td><td>지역 이름·지역별 공개 업종</td></tr>
+        <tr><td><code>GET /categories</code></td><td><code>language=ko&amp;limit=1000</code></td><td>카테고리 이름</td></tr>
+        <tr><td><code>GET /categories/{key}/questions</code></td><td><code>language=ko</code></td><td>32개 업종의 전국 질문 목록(질문 원문·검색 점수)</td></tr>
+        <tr><td><code>GET /questions/results</code></td><td><code>language=ko&amp;slugs=…(50개씩)</code></td><td>전국 질문 266개 + 동네 미용실 질문 25개 응답 원문·엔티티·4주 셀 → 동네별 집계와 되묻기 판정</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine">호출은 모두 빌드 타임에 <code>scripts/fetch_genrank.py</code>가 <code>Authorization: Bearer $GENRANK_API_KEY</code>로 보냅니다. 키는 환경변수에서만 읽고 저장소·화면·로그에 남기지 않습니다. 브라우저는 GenRank API를 부르지 않습니다. 응답은 캐시에 저장해 두고, 새 측정 주(2026-12-27)가 나오면 <code>--fresh</code>로 다시 읽습니다.</p>
+  </section>
+
+  <section id="run" aria-labelledby="run-title">
+    <h2 id="run-title">실행 방법</h2>
+<pre class="code"><code># 1. 수집 (환경변수 키만 사용)
+GENRANK_API_KEY=... python3 scripts/fetch_genrank.py --fresh
+# 2. 집계·스냅샷
+python3 scripts/compute.py
+# 3. 정적 페이지·OG 이미지 생성
+python3 scripts/build_site.py
+# 4. 점검 (내부 링크·meta·og·키 노출)
+python3 scripts/check_site.py
+# 5. 로컬 미리보기
+python3 -m http.server 8080</code></pre>
+  </section>
+
+  <section id="states" aria-labelledby="states-title">
+    <h2 id="states-title">빈 결과·느린 응답·오류 안내</h2>
+    <ul>
+      <li><b>동네 검색 0건</b> — “그 동네는 이번 호에 없어요. 측정한 25개 동네는 서울 23개 구·해운대·분당입니다.”라고 안내하고 25개 동네 목록을 보여 줍니다(<code>static/app.js</code> <code>pickRegion()</code>).</li>
+      <li><b>위치 확인이 늦을 때</b> — 4초가 지나면 “위치 확인이 늦어요. 직접 동네를 고르세요.”라고 알리고, 거부·실패 사유별 문구를 따로 보여 줍니다(<code>initGeo()</code>).</li>
+      <li><b>복사·공유 실패</b> — “복사가 안 되면 길게 눌러 선택하세요.”라고 하고 질문 원문을 선택 상태로 둡니다.</li>
+      <li><b>이번 호에 없는 동네</b> — 404 페이지에서 25개 동네 목록으로 안내합니다.</li>
+      <li><b>자바스크립트가 없어도</b> 동네·업종·질문 페이지 내용은 정적 HTML에 전부 들어 있습니다.</li>
+    </ul>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">한계</h2>
+    <ul>
+      <li><b>동네별 페이지는 미용실 25개 동네</b>입니다(서울 23개 구·부산 해운대·성남 분당). 다른 업종은 전국 질문의 되묻기 기록과 질문별 답변만 있습니다.</li>
+      <li>“미용실 추천해 줘”는 GenRank.com이 지역 질문으로 등록한 문장이며, 이 서비스가 AI에게 새로 묻지 않습니다.</li>
+      <li>4주 창에는 측정 모델이 바뀐 흔적이 섞일 수 있어 집계는 현재 6개 모델만 셉니다. 응답이 없는 질문(과거에 측정된 질문 등)은 응답 수에서 빠집니다.</li>
+      <li>GenRank.com의 한국어 지수는 품질·판매 순위가 아니며, 이 서비스는 GenRank.com과 제휴하거나 보증받지 않았습니다.</li>
+    </ul>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">개인정보</h2>
+    <p>‘내 위치로 찾기’는 브라우저의 위치 정보를 이 브라우저 안에서 가장 가까운 측정 동네를 고르는 데만 씁니다. 위치를 서버로 보내지 않으며, 이 사이트에는 추적·광고·쿠키가 없습니다. ‘내 동네로 저장’과 ‘찜’은 이 브라우저의 localStorage에만 남고 서버로 보내지 않습니다.</p>
+  </section>
+
+  <section id="credit" aria-labelledby="credit-title">
+    <h2 id="credit-title">출처와 라이선스</h2>
+    <ul>
+      <li>데이터: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> API v2 — 출처: GenRank.com</li>
+      <li>지역 중심 좌표: © OpenStreetMap 기여자 (ODbL 1.0, Nominatim으로 조회)</li>
+      <li>글꼴: Noto Serif KR · Noto Sans KR · IBM Plex Mono (SIL OFL 1.1, Google Fonts)</li>
+      <li>지도 링크: 네이버 지도 · 카카오맵 검색으로 이동</li>
+    </ul>
+  </section>
+</article>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-name">동네 한 마디</p>
+        <p>AI 6곳에 동네 이름을 말하면 그 동네 가게를 부릅니다. GenRank.com API v2의 2026년 52주차 응답에서 동네 미용실 질문 25개와 전국 질문 266개를 직접 세어 만들었습니다.</p>
+        <p class="fine">‘가장 많이 불린 곳’은 최근 4주(2026-11-29~12-20) 6개 AI 답변에서 그 가게 이름이 오른 횟수입니다. GenRank.com 공식 점수·순위가 아니며, 품질·가격의 순위가 아닙니다. GenRank.com과 제휴하거나 보증받은 서비스가 아닙니다.</p>
+      </div>
+      <div>
+        <p class="foot-h">데이터</p>
+        <p>출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> 한국어 지수<br>2026년 52주차 · 2026-12-20 측정 · 방법론 v7.2</p>
+        <p class="fine">GenRank 실행 <code>completed</code> (2026-12-20 01:32 KST) · 다음 에디션 2026-12-27 · 사용 API 6개 경로 (<code>GET /questions/results</code> 등)</p>
+        <p><a href="../about/index.html">계산법과 출처</a> <span class="dot">·</span> <a href="../about/index.html#api">사용한 API 경로 표</a> <span class="dot">·</span> <a href="../about/index.html#limits">한계</a></p>
+      </div>
+      <div>
+        <p class="foot-h">화면 증거</p>
+        <p><a href="../screenshots/desktop-home.png">데스크톱 홈</a> · <a href="../screenshots/mobile-home.png">모바일 홈 390px</a> · <a href="../screenshots/desktop-region.png">동네 페이지</a> · <a href="../screenshots/mobile-region.png">모바일 동네 390px</a></p>
+        <p class="fine">화면 크기 360·390·1280px에서 가로 넘침 0건. 글꼴 Noto Serif KR·Noto Sans KR·IBM Plex Mono (SIL OFL). 지역 중심 좌표 © OpenStreetMap 기여자 (ODbL, Nominatim).</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="../static/app.js" defer></script>
+</body>
+</html>
