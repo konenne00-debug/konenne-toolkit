@@ -1,0 +1,85 @@
+name: update-dday-genrank
+
+# NOTE: 이 파일은 저장소 루트의 `.github/workflows/update-dday-genrank.yml` 로 두어야
+# GitHub Actions 가 매주 월요일 07:00 KST 에 자동 실행합니다.
+# 이 저장소는 연결된 GitHub App 에 `workflows` 권한이 없어 루트 `.github/workflows/` 커밋이
+# 차단되어, 동일한 워크플로 정의를 이 경로에 먼저 커밋했습니다.
+# 저장소 소유자가 이 파일을 루트 `.github/workflows/update-dday-genrank.yml` 로 옮기고
+# Settings → Secrets and variables → Actions 에 `GENRANK_API_KEY` 를 넣으면 자동 갱신이 켜집니다.
+# 로컬/수동 실행: GENRANK_API_KEY=... python3 dday-decision/scripts/fetch_genrank.py --fresh
+
+
+# D-day 결정표 (dday-decision/) — weekly GenRank.com API v2 refresh.
+#
+# The Korean index starts a new edition every Sunday 00:00 KST and its numbers
+# are final once GET /runs reports the run as completed. This workflow calls
+# the real API v2 caller (dday-decision/scripts/fetch_genrank.py), rebuilds the
+# static pages into dday-decision/, checks them for leaked keys, and commits.
+#
+# Schedule: Monday 07:00 KST (Sunday 22:00 UTC).
+# Secret needed: GENRANK_API_KEY (Settings → Secrets and variables → Actions).
+# If the secret is missing the job skips the refresh instead of failing.
+
+on:
+  schedule:
+    - cron: "0 22 * * 0"   # Sunday 22:00 UTC = Monday 07:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-dday-genrank
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r dday-decision/requirements.txt
+
+      - name: Check for GENRANK_API_KEY secret
+        id: check
+        env:
+          HAS_KEY: ${{ secrets.GENRANK_API_KEY != '' }}
+        run: echo "skip=${{ env.HAS_KEY == 'true' && 'false' || 'true' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch GenRank.com API v2 snapshot
+        if: steps.check.outputs.skip == 'false'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python3 dday-decision/scripts/fetch_genrank.py --fresh
+
+      - name: Build static site into dday-decision/
+        if: steps.check.outputs.skip == 'false'
+        run: python3 dday-decision/scripts/build_site.py --out dday-decision
+
+      - name: Check built site (key pattern 0, meta, og:image, sitemap, attribution)
+        if: steps.check.outputs.skip == 'false'
+        run: python3 dday-decision/scripts/check_site.py --out dday-decision
+
+      - name: Commit refreshed snapshot and site
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dday-decision/data/snapshot.json dday-decision/index.html dday-decision/404.html \
+                  dday-decision/move-in dday-decision/puppy-first-week dday-decision/items dday-decision/criteria \
+                  dday-decision/assets dday-decision/og dday-decision/sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore(dday-decision): weekly GenRank.com API v2 snapshot refresh"
+            git push
+          fi
+
+      - name: Skipped (no GENRANK_API_KEY secret)
+        if: steps.check.outputs.skip == 'true'
+        run: echo "GENRANK_API_KEY secret is not set — skipped the weekly GenRank.com refresh."
