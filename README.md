@@ -13,6 +13,8 @@
 |---|---|---|
 | ![모바일 홈](./dday-decision/screenshots/mobile-home.png) | ![데스크톱 품목 페이지](./dday-decision/screenshots/desktop-item.png) | ![모바일 품목 페이지](./dday-decision/screenshots/mobile-item.png) |
 
+- 위 스크린샷은 배포본을 **1440×900(PC)·390×844(모바일)** 으로 캡처한 저장소 내 파일입니다: `dday-decision/screenshots/desktop-home.png` · `mobile-home.png` · `desktop-item.png` · `mobile-item.png` (사이트 푸터에서도 “화면 증거” 링크로 연결). 모바일 390px에서 가로 넘침 0(`scrollWidth == clientWidth`), 타임라인 1열, 판정·신호 칩이 항목 아래에 붙습니다.
+
 ## 실행 방법
 
 ```bash

@@ -15,8 +15,7 @@
       <p class="lead">입주 청소부터 매트리스·인터넷 설치까지, 그날까지 정해야 할 항목마다 AI 서비스 6곳이 추천한 <strong>1~3위 브랜드</strong>와 <strong>‘지금 정해도 되는지’ 판정</strong>을 <span class="nw">D-day</span> 일정표로 채워 드립니다.</p>
       <p class="moment-line"><span class="ml-tag">여는 순간</span> 이사 <b>3주 전 일요일 밤</b>, 입주 청소·인터넷 설치처럼 <b>예약이 먼저 마감되는 항목</b> 앞에서 “지금 1위를 골라도 되는지” 확인할 때 엽니다. — 강아지를 데려오기로 한 <b>금요일 저녁</b>엔 첫 사료·배변패드부터.</p>
       <ul class="hero-points">
-        <li>AI가 실제로 인용한 <b>원문 링크</b>까지</li>
-        <li>캘린더 <b>.ics</b> · 체크리스트 복사 · 공유 이미지</li>
+        <li>AI가 실제로 인용한 <b>원문 링크</b> · 캘린더 <b>.ics</b> · 공유 이미지</li>
         <li>매주 새 에디션(<span data-next-edition>{{ next_edition_text }}</span>) — “이번 주 새 1위”가 바뀌면 같은 결정표에서 다시 확인</li>
       </ul>
     </div>
@@ -63,7 +62,6 @@
         <p class="form-msg" id="form-msg" role="alert" hidden></p>
         <p class="form-note">날짜와 선택은 주소(URL)에만 담기고 어디에도 저장되지 않아요. 정한 항목 체크만 이 브라우저에 남습니다.</p>
       </form>
-    </div>
   </div>
 </section>
 
@@ -96,8 +94,23 @@
         </div>
       </details>
     </div>
+    <p class="findings-line" aria-label="이번 주 발견 요약"><span class="fl-tag">이번 주 발견</span>
+      {% if signals.consensus.most_split and signals.consensus.most_split.item_id %}<a href="{{ root }}/items/{{ signals.consensus.most_split.item_id }}/index.html">‘{{ signals.consensus.most_split.name }}’은 6개 AI 중 {{ signals.consensus.most_split.agree }}곳만 같은 1위</a>{% endif %}
+      {% if signals.volatility.top_surge and signals.volatility.top_surge.item_id %}<span class="sep">·</span> <a href="{{ root }}/items/{{ signals.volatility.top_surge.item_id }}/index.html">{{ signals.volatility.top_surge.name }} {{ signals.volatility.top_surge.before or '10위권 밖' }}{% if signals.volatility.top_surge.before %}위{% endif %}→{{ signals.volatility.top_surge.now }}위</a>{% endif %}
+      {% if signals.sources.most_concentrated %}<span class="sep">·</span> <a href="{{ root }}/items/{{ signals.sources.most_concentrated.item_id }}/index.html">‘{{ signals.sources.most_concentrated.name }}’ 인용 {{ (signals.sources.most_concentrated.top3_share * 100)|round|int }}%가 상위 3개 도메인</a>{% endif %}
+      <span class="sep">·</span> <a href="#signals-title">근거 보기 ↓</a>
+    </p>
   </div>
 </section>
+
+
+<div class="wrap plan-wrap">
+  {% if plan %}
+    {{ plan_block(plan, root) }}
+  {% else %}
+    <p class="data-error" role="alert">결정표 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
+  {% endif %}
+</div>
 
 <section class="wrap signals" aria-labelledby="signals-title" data-signals>
   <header class="signals-head">
@@ -152,14 +165,6 @@
   </div>
   <p class="signals-foot">합의율·변동성·집중도는 GenRank.com이 발표한 점수가 아니라 이 서비스가 공개한 규칙(→ <a href="{{ root }}/criteria/index.html#signals">신호 계산법</a>)으로 원본 응답에서 센 값입니다. 원본 스냅샷: <code>dday-decision/data/snapshot.json</code> · 다시 받기: <code>scripts/fetch_genrank.py</code>.</p>
 </section>
-
-<div class="wrap plan-wrap">
-  {% if plan %}
-    {{ plan_block(plan, root) }}
-  {% else %}
-    <p class="data-error" role="alert">결정표 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
-  {% endif %}
-</div>
 
 <section class="wrap" aria-labelledby="guide-title">
   <details class="data-guide" open>

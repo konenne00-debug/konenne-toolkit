@@ -13,7 +13,7 @@
       <span class="kind">{{ r.v.kind }}</span>
       <a class="gr-link" href="{{ r.v.cat_url }}" target="_blank" rel="noopener">GenRank {{ r.v.cat_name }} 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “{{ r.v.q_text }}”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “{{ r.v.q_text }}” <a class="gr-link" href="{{ r.v.q_url }}" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com {{ r.v.week_label }} AI 추천 1~3위">
       {% for p in r.v.top3 %}
       <li class="pick pick-{{ loop.index }}{% if r.v.taste == 'best' and loop.first %} is-chosen{% endif %}">

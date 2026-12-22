@@ -69,8 +69,7 @@
       <p class="lead">입주 청소부터 매트리스·인터넷 설치까지, 그날까지 정해야 할 항목마다 AI 서비스 6곳이 추천한 <strong>1~3위 브랜드</strong>와 <strong>‘지금 정해도 되는지’ 판정</strong>을 <span class="nw">D-day</span> 일정표로 채워 드립니다.</p>
       <p class="moment-line"><span class="ml-tag">여는 순간</span> 이사 <b>3주 전 일요일 밤</b>, 입주 청소·인터넷 설치처럼 <b>예약이 먼저 마감되는 항목</b> 앞에서 “지금 1위를 골라도 되는지” 확인할 때 엽니다. — 강아지를 데려오기로 한 <b>금요일 저녁</b>엔 첫 사료·배변패드부터.</p>
       <ul class="hero-points">
-        <li>AI가 실제로 인용한 <b>원문 링크</b>까지</li>
-        <li>캘린더 <b>.ics</b> · 체크리스트 복사 · 공유 이미지</li>
+        <li>AI가 실제로 인용한 <b>원문 링크</b> · 캘린더 <b>.ics</b> · 공유 이미지</li>
         <li>매주 새 에디션(<span data-next-edition>12월 27일 (일)</span>) — “이번 주 새 1위”가 바뀌면 같은 결정표에서 다시 확인</li>
       </ul>
     </div>
@@ -117,7 +116,6 @@
         <p class="form-msg" id="form-msg" role="alert" hidden></p>
         <p class="form-note">날짜와 선택은 주소(URL)에만 담기고 어디에도 저장되지 않아요. 정한 항목 체크만 이 브라우저에 남습니다.</p>
       </form>
-    </div>
   </div>
 </section>
 
@@ -156,51 +154,12 @@
         </div>
       </details>
     </div>
+    <p class="findings-line" aria-label="이번 주 발견 요약"><span class="fl-tag">이번 주 발견</span>
+<a href="./items/lighting/index.html">‘조명’은 6개 AI 중 0곳만 같은 1위</a><span class="sep">·</span> <a href="./items/health/index.html">닥터바이 아이즈 5.0 11위→2위</a><span class="sep">·</span> <a href="./items/internet/index.html">‘인터넷 및 IPTV’ 인용 61%가 상위 3개 도메인</a>      <span class="sep">·</span> <a href="#signals-title">근거 보기 ↓</a>
+    </p>
   </div>
 </section>
 
-<section class="wrap signals" aria-labelledby="signals-title" data-signals>
-  <header class="signals-head">
-    <p class="kicker">이 서비스에서만 계산해 얻은 이번 주 발견 3 — 모두 GenRank.com API v2 원본 응답에서 셉니다</p>
-    <h2 id="signals-title" class="sec-title">이번 주, 6개 AI는 서로 얼마나 동의했나</h2>
-    <p class="sec-lead">순위를 다시 보여 주는 데서 멈추지 않고, 응답의 <code>matrix</code>·<code>history</code>·<code>citations</code>를 직접 세어 “지금 정해도 되는지”를 판단할 근거를 세 가지로 뽑았습니다. 카테고리마다 같은 숫자가 품목 행과 근거 페이지에 붙고, 아래 요약은 이번 주 응답 전체를 합쳐 센 것입니다.</p>
-  </header>
-  <div class="sig-grid">
-    <article class="sig-card">
-      <p class="sig-n">① 6개 AI 합의율 · 이견 경고</p>
-      <p class="sig-big">47<span>%</span></p>
-      <p class="sig-lead">카테고리 26개 평균 — 최근 4주 답변에서 6개 AI 서비스 중 몇 곳이 공식 1위를 가장 많이 언급했는지(<code>matrix</code>).</p>
-      <ul class="sig-facts">
-        <li><b>1개</b> 카테고리는 6곳 전원이 같은 1위를 꼽음</li>
-        <li><b>18개</b> 카테고리는 3곳 이하만 동의 → <span class="sig-warn">이견 경고</span></li>
-        <li><b>이번 주 발견</b> — 가장 갈린 곳 <a href="./items/lighting/index.html">조명</a>: 6곳 중 0곳만 <a href="https://www.genrank.com/ko-kr/e/%ED%95%84%EB%A6%BD%EC%8A%A4-%ED%9C%B4" target="_blank" rel="noopener">‘필립스 휴’</a>를 1위로 꼽음, <a href="https://www.genrank.com/ko-kr/e/%EB%A3%A8%EC%9D%B4%EC%8A%A4%ED%8F%B4%EC%84%BC" target="_blank" rel="noopener">‘루이스폴센’</a>를 꼽은 AI가 2곳 <a href="https://www.genrank.com/ko-kr/c/products-home-lighting" target="_blank" rel="noopener">GenRank 카테고리 ↗</a></li>
-      </ul>
-    </article>
-    <article class="sig-card">
-      <p class="sig-n">② 최근 10주 변동성 · 급상승/하락</p>
-      <p class="sig-big">3<span>/26</span></p>
-      <p class="sig-lead">10주 동안 1위가 한 번도 바뀌지 않은 카테고리 수(<code>history</code>). 나머지는 순위가 흔들려 “한 에디션 더 보기” 근거가 됩니다.</p>
-      <ul class="sig-facts">
-        <li><b>3개</b> 카테고리는 이번 주 1위가 교체됨 → 보류 신호</li>
-        <li><b>10개</b> 카테고리는 10주 사이 흔들림이 큼(1위 교체 3회 이상 또는 3위권 새 진입 7회 이상)</li>
-        <li><b>이번 주 발견</b> — 4주 최대 급상승: <a href="./items/health/index.html">반려동물 건강 및 영양제</a>의 <a href="https://www.genrank.com/ko-kr/e/%EB%8B%A5%ED%84%B0%EB%B0%94%EC%9D%B4-%EC%95%84%EC%9D%B4%EC%A6%88-5-0" target="_blank" rel="noopener"><b>닥터바이 아이즈 5.0</b></a> 11위 → 2위 (+9칸) <a href="https://www.genrank.com/ko-kr/c/products-pets-health" target="_blank" rel="noopener">GenRank 카테고리 ↗</a></li>
-        <li><b>이번 주 새 1위</b>:
-<a href="./items/air-purifier/index.html">공기청정기 및 냉난방 가전</a> (Samsung Electronics → LG전자) · <a href="./items/water-purifier/index.html">정수기</a> (코웨이 아이콘 정수기 3 → 코웨이) · <a href="./items/cleaning-supplies/index.html">세제 및 청소용품</a> (커클랜드 울트라 클린 → 자연퐁 스팀워시)          <a href="https://www.genrank.com/ko-kr/c/products-home-air" target="_blank" rel="noopener">GenRank ↗</a></li>
-      </ul>
-    </article>
-    <article class="sig-card">
-      <p class="sig-n">③ 출처 집중도</p>
-      <p class="sig-big">39<span>%</span></p>
-      <p class="sig-lead">카테고리 답변 인용의 평균 — 상위 3개 도메인이 차지하는 비중(<code>citations</code>). 높을수록 AI가 소수 출처만 읽고 추천했습니다.</p>
-      <ul class="sig-facts">
-        <li>전체 인용 2,057건 중 1위 도메인 <b>blog.naver.com</b> 15%</li>
-        <li><b>이번 주 발견</b> — 가장 집중된 곳: <a href="./items/internet/index.html">인터넷 및 IPTV</a> — 상위 3개 도메인이 <b>61%</b> (1위 ajd.co.kr) <a href="https://www.genrank.com/ko-kr/c/services-telecom-internet" target="_blank" rel="noopener">GenRank 카테고리 ↗</a></li>
-        <li>모든 항목 행·근거 페이지에서 수치 옆에 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> 카테고리·브랜드·질문 링크를 붙였습니다</li>
-      </ul>
-    </article>
-  </div>
-  <p class="signals-foot">합의율·변동성·집중도는 GenRank.com이 발표한 점수가 아니라 이 서비스가 공개한 규칙(→ <a href="./criteria/index.html#signals">신호 계산법</a>)으로 원본 응답에서 센 값입니다. 원본 스냅샷: <code>dday-decision/data/snapshot.json</code> · 다시 받기: <code>scripts/fetch_genrank.py</code>.</p>
-</section>
 
 <div class="wrap plan-wrap">
     <section class="plan" id="plan" data-plan data-scenario="move-in" aria-labelledby="plan-title">
@@ -248,7 +207,7 @@
       <span class="kind">업체 예약</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/services-home-cleaning" target="_blank" rel="noopener">GenRank 청소업체 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “입주 청소 비용 합리적인 업체 추천해 줘”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “입주 청소 비용 합리적인 업체 추천해 줘” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-cleaning-transactional-move-in-cleaning" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -316,7 +275,7 @@
       <span class="kind">업체 예약</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/services-home-hvac" target="_blank" rel="noopener">GenRank 냉난방 및 에어컨 설치업체 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “에어컨 이전 설치 비용 합리적인 업체 추천해 줘”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “에어컨 이전 설치 비용 합리적인 업체 추천해 줘” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-hvac-transactional-relocation" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -375,7 +334,7 @@
       <span class="kind">설치 예약</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/services-telecom-internet" target="_blank" rel="noopener">GenRank 인터넷 및 IPTV 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “집 인터넷 설치하려는데 어느 통신사가 좋아?”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “집 인터넷 설치하려는데 어느 통신사가 좋아?” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/telecom-best-general-3" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -429,7 +388,7 @@
       <span class="kind">설치 예약</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/services-home-locksmith" target="_blank" rel="noopener">GenRank 열쇠 및 도어락 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “도어락 교체 비용 저렴한 업체 어디야?”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “도어락 교체 비용 저렴한 업체 어디야?” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-locksmith-transactional-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -483,7 +442,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-mattresses" target="_blank" rel="noopener">GenRank 매트리스 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “가장 좋은 매트리스는?”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “가장 좋은 매트리스는?” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/mattresses-overall-ko" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -551,7 +510,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-bedding" target="_blank" rel="noopener">GenRank 침구 및 타월 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “가장 좋은 침구 브랜드는?”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “가장 좋은 침구 브랜드는?” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/bedding-bed-sheet-brands-ko" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -610,7 +569,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-decor" target="_blank" rel="noopener">GenRank 홈 데코 및 인테리어 소품 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “감성 홈데코 브랜드 추천해 줘”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “감성 홈데코 브랜드 추천해 줘” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-decor-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -664,7 +623,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-tools" target="_blank" rel="noopener">GenRank 공구 및 DIY 장비 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “가정용으로 가장 좋은 전동공구는?”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “가정용으로 가장 좋은 전동공구는?” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/power-tools-home-use-ko" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -723,7 +682,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-vacuums" target="_blank" rel="noopener">GenRank 청소기 및 로봇청소기 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “흡입력 좋은 무선청소기 추천해 줘”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “흡입력 좋은 무선청소기 추천해 줘” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-vacuums-best-cordless-stick" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -782,7 +741,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-storage" target="_blank" rel="noopener">GenRank 수납 및 정리용품 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “틈새 수납장 괜찮은 거 추천해 줘”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “틈새 수납장 괜찮은 거 추천해 줘” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-storage-best-gap-storage" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -850,7 +809,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-air" target="_blank" rel="noopener">GenRank 공기청정기 및 냉난방 가전 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “가정용으로 가장 좋은 공기청정기는?”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “가정용으로 가장 좋은 공기청정기는?” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/air-purifiers-home-use-ko" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -909,7 +868,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-appliances-small" target="_blank" rel="noopener">GenRank 소형 주방가전 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “소형 주방가전 브랜드 추천해 줘”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “소형 주방가전 브랜드 추천해 줘” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-appliances-small-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -968,7 +927,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-water-purifiers" target="_blank" rel="noopener">GenRank 정수기 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “정수기 브랜드 순위 알려줘”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “정수기 브랜드 순위 알려줘” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-water-purifiers-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -1022,7 +981,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-cleaning" target="_blank" rel="noopener">GenRank 세제 및 청소용품 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “캡슐 세탁세제 좋은 거 추천해 줘”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “캡슐 세탁세제 좋은 거 추천해 줘” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-cleaning-best-laundry-detergent" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -1090,7 +1049,7 @@
       <span class="kind">제품 구매</span>
       <a class="gr-link" href="https://www.genrank.com/ko-kr/c/products-home-paper" target="_blank" rel="noopener">GenRank 화장지 및 키친타월 순위 ↗</a>
     </div>
-    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “먼지 안 날리는 두루마리 휴지 추천해 줘”</p>
+    <p class="qline"><span class="qtag">AI에게 묻는 말</span> “먼지 안 날리는 두루마리 휴지 추천해 줘” <a class="gr-link" href="https://www.genrank.com/ko-kr/q/home-paper-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>
     <ol class="picks" aria-label="GenRank.com 2026년 52주차 AI 추천 1~3위">
       <li class="pick pick-1 is-chosen">
         <span class="rk" aria-hidden="true">1</span>
@@ -1145,6 +1104,49 @@
   </p>
 </section>
 </div>
+
+<section class="wrap signals" aria-labelledby="signals-title" data-signals>
+  <header class="signals-head">
+    <p class="kicker">이 서비스에서만 계산해 얻은 이번 주 발견 3 — 모두 GenRank.com API v2 원본 응답에서 셉니다</p>
+    <h2 id="signals-title" class="sec-title">이번 주, 6개 AI는 서로 얼마나 동의했나</h2>
+    <p class="sec-lead">순위를 다시 보여 주는 데서 멈추지 않고, 응답의 <code>matrix</code>·<code>history</code>·<code>citations</code>를 직접 세어 “지금 정해도 되는지”를 판단할 근거를 세 가지로 뽑았습니다. 카테고리마다 같은 숫자가 품목 행과 근거 페이지에 붙고, 아래 요약은 이번 주 응답 전체를 합쳐 센 것입니다.</p>
+  </header>
+  <div class="sig-grid">
+    <article class="sig-card">
+      <p class="sig-n">① 6개 AI 합의율 · 이견 경고</p>
+      <p class="sig-big">47<span>%</span></p>
+      <p class="sig-lead">카테고리 26개 평균 — 최근 4주 답변에서 6개 AI 서비스 중 몇 곳이 공식 1위를 가장 많이 언급했는지(<code>matrix</code>).</p>
+      <ul class="sig-facts">
+        <li><b>1개</b> 카테고리는 6곳 전원이 같은 1위를 꼽음</li>
+        <li><b>18개</b> 카테고리는 3곳 이하만 동의 → <span class="sig-warn">이견 경고</span></li>
+        <li><b>이번 주 발견</b> — 가장 갈린 곳 <a href="./items/lighting/index.html">조명</a>: 6곳 중 0곳만 <a href="https://www.genrank.com/ko-kr/e/%ED%95%84%EB%A6%BD%EC%8A%A4-%ED%9C%B4" target="_blank" rel="noopener">‘필립스 휴’</a>를 1위로 꼽음, <a href="https://www.genrank.com/ko-kr/e/%EB%A3%A8%EC%9D%B4%EC%8A%A4%ED%8F%B4%EC%84%BC" target="_blank" rel="noopener">‘루이스폴센’</a>를 꼽은 AI가 2곳 <a href="https://www.genrank.com/ko-kr/c/products-home-lighting" target="_blank" rel="noopener">GenRank 카테고리 ↗</a></li>
+      </ul>
+    </article>
+    <article class="sig-card">
+      <p class="sig-n">② 최근 10주 변동성 · 급상승/하락</p>
+      <p class="sig-big">3<span>/26</span></p>
+      <p class="sig-lead">10주 동안 1위가 한 번도 바뀌지 않은 카테고리 수(<code>history</code>). 나머지는 순위가 흔들려 “한 에디션 더 보기” 근거가 됩니다.</p>
+      <ul class="sig-facts">
+        <li><b>3개</b> 카테고리는 이번 주 1위가 교체됨 → 보류 신호</li>
+        <li><b>10개</b> 카테고리는 10주 사이 흔들림이 큼(1위 교체 3회 이상 또는 3위권 새 진입 7회 이상)</li>
+        <li><b>이번 주 발견</b> — 4주 최대 급상승: <a href="./items/health/index.html">반려동물 건강 및 영양제</a>의 <a href="https://www.genrank.com/ko-kr/e/%EB%8B%A5%ED%84%B0%EB%B0%94%EC%9D%B4-%EC%95%84%EC%9D%B4%EC%A6%88-5-0" target="_blank" rel="noopener"><b>닥터바이 아이즈 5.0</b></a> 11위 → 2위 (+9칸) <a href="https://www.genrank.com/ko-kr/c/products-pets-health" target="_blank" rel="noopener">GenRank 카테고리 ↗</a></li>
+        <li><b>이번 주 새 1위</b>:
+<a href="./items/air-purifier/index.html">공기청정기 및 냉난방 가전</a> (Samsung Electronics → LG전자) · <a href="./items/water-purifier/index.html">정수기</a> (코웨이 아이콘 정수기 3 → 코웨이) · <a href="./items/cleaning-supplies/index.html">세제 및 청소용품</a> (커클랜드 울트라 클린 → 자연퐁 스팀워시)          <a href="https://www.genrank.com/ko-kr/c/products-home-air" target="_blank" rel="noopener">GenRank ↗</a></li>
+      </ul>
+    </article>
+    <article class="sig-card">
+      <p class="sig-n">③ 출처 집중도</p>
+      <p class="sig-big">39<span>%</span></p>
+      <p class="sig-lead">카테고리 답변 인용의 평균 — 상위 3개 도메인이 차지하는 비중(<code>citations</code>). 높을수록 AI가 소수 출처만 읽고 추천했습니다.</p>
+      <ul class="sig-facts">
+        <li>전체 인용 2,057건 중 1위 도메인 <b>blog.naver.com</b> 15%</li>
+        <li><b>이번 주 발견</b> — 가장 집중된 곳: <a href="./items/internet/index.html">인터넷 및 IPTV</a> — 상위 3개 도메인이 <b>61%</b> (1위 ajd.co.kr) <a href="https://www.genrank.com/ko-kr/c/services-telecom-internet" target="_blank" rel="noopener">GenRank 카테고리 ↗</a></li>
+        <li>모든 항목 행·근거 페이지에서 수치 옆에 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> 카테고리·브랜드·질문 링크를 붙였습니다</li>
+      </ul>
+    </article>
+  </div>
+  <p class="signals-foot">합의율·변동성·집중도는 GenRank.com이 발표한 점수가 아니라 이 서비스가 공개한 규칙(→ <a href="./criteria/index.html#signals">신호 계산법</a>)으로 원본 응답에서 센 값입니다. 원본 스냅샷: <code>dday-decision/data/snapshot.json</code> · 다시 받기: <code>scripts/fetch_genrank.py</code>.</p>
+</section>
 
 <section class="wrap" aria-labelledby="guide-title">
   <details class="data-guide" open>
@@ -1217,12 +1219,13 @@
       <div>
         <p class="foot-h">알림</p>
         <p>이 서비스의 ‘결정 판정’은 GenRank.com이 발표한 점수가 아니라 위 지수 응답으로 계산한 참고 의견입니다. GenRank.com과 제휴하거나 보증받은 서비스가 아니며, 가격·재고·품질의 순위가 아닙니다.</p>
+        <p class="shot-links"><b>화면 증거</b> <a href="./screenshots/desktop-home.png">데스크톱 홈</a> · <a href="./screenshots/mobile-home.png">모바일 홈 390px</a> · <a href="./screenshots/mobile-item.png">모바일 품목 390px</a></p>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./assets/data.js" defer></script>
+  <script src="./assets/data.js" defer onerror="document.documentElement.setAttribute('data-data-error','1')"></script>
   <script src="./assets/app.js" defer></script>
 </body>
 </html>

@@ -170,7 +170,7 @@
         '<div class="row-title"><h3><a href="' + esc(root) + "/items/" + esc(it.id) + '/index.html">' + esc(it.name) + "</a></h3>" +
         '<span class="kind">' + esc(it.kind) + "</span>" +
         '<a class="gr-link" href="' + esc(it.cat_url) + '" target="_blank" rel="noopener">GenRank ' + esc(it.cat_name) + ' 순위 ↗</a></div>' +
-        '<p class="qline"><span class="qtag">AI에게 묻는 말</span> “' + esc(itemQuestionText(it)) + "”</p>" +
+        '<p class="qline"><span class="qtag">AI에게 묻는 말</span> “' + esc(itemQuestionText(it)) + '” <a class="gr-link" href="' + esc(it.q_url) + '" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></p>' +
         '<ol class="picks" aria-label="GenRank.com ' + esc(DATA.meta.week_label) + ' AI 추천 1~3위">' + top3 + "</ol>" +
         valueLine + cites + sigs +
       "</div>" +
@@ -461,9 +461,22 @@
     if (msg) { el.textContent = msg; el.hidden = false; } else { el.hidden = true; el.textContent = ""; }
   }
 
+  function renderError(err) {
+    var msg = '<div class="data-error data-fallback" role="alert"><b>결정표를 그리지 못했어요.</b><br>' +
+      '잠시 후 다시 시도하거나 새로고침해 주세요. 정적 페이지에 들어 있는 기본 결정표는 그대로 볼 수 있고, ' +
+      '원본 지수는 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com 한국어 지수</a>에서 확인할 수 있어요. ' +
+      '<button type="button" class="btn" onclick="location.reload()">새로고침</button></div>';
+    $all("[data-plan]").forEach(function (el) { el.innerHTML = msg; });
+    try { if (window.console && console.warn) console.warn("dday-decision render error", err); } catch (e) {}
+  }
+
   function init() {
+    try { initCore(); } catch (err) { renderError(err); }
+  }
+
+  function initCore() {
     // data missing (data.js failed to load / blocked) -> friendly fallback panel
-    if (!DATA || !DATA.items || !DATA.scenarios) {
+    if (!DATA || !DATA.items || !DATA.scenarios || document.documentElement.getAttribute("data-data-error") === "1") {
       var fb = '<div class="data-error data-fallback" role="alert"><b>결정표 데이터를 불러오지 못했어요.</b><br>' +
         '같은 스냅샷을 정적 페이지에도 그대로 담아 두었으니, 새로고침하거나 잠시 뒤 다시 열어 주세요. ' +
         '계속 비어 있다면 원본 지수 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com 한국어 지수</a>에서 확인할 수 있어요. ' +
@@ -525,10 +538,25 @@
         if (!d) { showFormError("날짜를 골라 주세요. 예: 2027-01-12"); if (di) di.focus(); return; }
         showFormError("");
         state.date = d;
-        syncForm(); render(); syncURL(true);
-        var planEl = $("[data-plan]");
-        if (planEl) planEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        toast("결정표를 만들었어요 — 항목 " + buildPlan().rows.length + "개");
+        syncForm();
+        // show a busy state first; on a slow device this stays visible while the plan renders
+        showFormError("결정표를 만드는 중…");
+        var msgEl = $("#form-msg");
+        if (msgEl) msgEl.classList.add("is-busy");
+        setTimeout(function () {
+          try {
+            render(); syncURL(true);
+            if (msgEl) msgEl.classList.remove("is-busy");
+            showFormError("");
+            var planEl = $("[data-plan]");
+            if (planEl) planEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            toast("결정표를 만들었어요 — 항목 " + buildPlan().rows.length + "개");
+          } catch (err) {
+            if (msgEl) msgEl.classList.remove("is-busy");
+            showFormError("결정표를 만들지 못했어요. 잠시 후 다시 시도하거나 새로고침해 주세요.");
+            renderError(err);
+          }
+        }, 120);
       });
       form.addEventListener("change", function (e) {
         var t = e.target;
@@ -555,6 +583,12 @@
     document.addEventListener("change", onCheckChange);
     document.addEventListener("click", onAction);
   }
+
+  window.addEventListener("error", function (ev) {
+    if (ev && ev.target && ev.target.tagName === "SCRIPT") {
+      document.documentElement.setAttribute("data-data-error", "1");
+    }
+  }, true);
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

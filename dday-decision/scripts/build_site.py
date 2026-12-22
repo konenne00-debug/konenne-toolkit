@@ -339,6 +339,7 @@ def make_plan_view(sc: dict, item_views: dict, today: dt.date, event_date: dt.da
             "cat_url": info["cat_url"],
             "cat_name": info["cat_name"],
             "cat_key": info["cat_key"],
+            "q_url": info["q_url"],
             "week_label": meta["week_label"],
         }
         rows.append(
