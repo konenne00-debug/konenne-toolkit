@@ -124,39 +124,121 @@
 </article>
 {%- endmacro %}
 
-{% block title %}AI 편향·역전 감시기 — 이번 주 AI 추천에서 실제로 벌어진 일 | D-day 결정표 · 출처: GenRank.com{% endblock %}
-{% block description %}GenRank.com {{ meta.week_label }} 한국어 지수 원본 응답(history·matrix·citations)에서 찾은 뉴스형 발견 5건 — '조명' 1위 '필립스 휴'를 6개 AI 중 0곳만 1위로 꼽은 완전 분열, '닥터바이 아이즈 5.0'의 4주 만에 11위→2위 역전, 이번 주 1위 교체 3건, '인터넷 및 IPTV' 인용 61% 쏠림. 브랜드·카테고리나 내 D-day 날짜를 넣으면 3초 역전·분열 진단과 직접 비교·확인 링크가 나옵니다.{% endblock %}
+{% block title %}D-day 결정표 — 이사·입주 날짜로 채우는 AI 추천 살림 결정표 · 이번 주 AI 추천 발견 5건 | 출처: GenRank.com{% endblock %}
+{% block description %}이사·입주 날짜를 넣으면 입주 청소, 인터넷 설치, 매트리스, 침구, 청소기, 정수기 등 살림 항목마다 GenRank.com {{ meta.week_label }} 한국어 지수의 AI 추천 1~3위 브랜드와 ‘지금 정해도 되는지’ 판정을 D-day 일정표로 채워 드립니다. 캘린더(.ics)·체크리스트·공유 이미지 내보내기. 결정표 아래에는 원본 응답에서 찾은 이번 주 AI 추천 발견 5건과 3초 역전·분열 진단기가 이어집니다.{% endblock %}
 {% block page_id %}home{% endblock %}
 {% block scenario_id %}move-in{% endblock %}
 {% block og_image %}/og/home.png{% endblock %}
 
 {% block content %}
-<section class="masthead">
-  <div class="wrap mh-grid">
-    <div class="mh-copy">
-      <p class="kicker">AI 편향·역전 감시기 · GenRank.com 한국어 지수 {{ meta.week_label }} · 출처: GenRank.com</p>
-      <h1>AI가 1위라고 말할 때,<br>6곳 중 몇 곳이 정말 그랬나</h1>
-      <p class="lead">GenRank.com {{ meta.week_label }} 원본 응답 <code>history</code>·<code>matrix</code>·<code>citations</code>를 뒤져 <strong>뉴스가 될 만한 사건 {{ findings.count }}건</strong>을 찾았습니다. 원하는 브랜드·카테고리나 내 D-day 날짜를 넣으면 <strong>3초 역전·분열 진단</strong>과 직접 비교할 공식 링크가 바로 나옵니다.</p>
-      <div class="mh-cta">
-        <a class="btn btn-primary" href="#news-title">이번 주 사건 {{ findings.count }}건 보기 ↓</a>
-        <a class="btn" href="#diag-title">3초 역전·분열 진단기 ↓</a>
-        <a class="btn btn-ghost" href="#dday-title">D-day 결정표 만들기 ↓</a>
-      </div>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">한국어 지수 {{ meta.week_label }} · 출처: GenRank.com · AI 편향·역전 감시기</p>
+      <h1>이사 날짜를 넣으면,<br>살림 결정표가 나옵니다.</h1>
+      <p class="lead">입주 청소부터 매트리스·인터넷 설치까지, 그날까지 정해야 할 항목마다 AI 서비스 6곳이 추천한 <strong>1~3위 브랜드</strong>와 <strong>‘지금 정해도 되는지’ 판정</strong>을 <span class="nw">D-day</span> 일정표로 채워 드립니다. 바로 아래에는 이번 주 원본 응답에서 찾은 <a href="#news-title">실제로 벌어진 일 5건</a>이 이어집니다.</p>
+      <p class="moment-line"><span class="ml-tag">여는 순간</span> 이사 <b>3주 전 일요일 밤</b>, 입주 청소·인터넷 설치처럼 <b>예약이 먼저 마감되는 항목</b> 앞에서 “지금 1위를 골라도 되는지” 확인할 때 엽니다. — 강아지를 데려오기로 한 <b>금요일 저녁</b>엔 첫 사료·배변패드부터.</p>
+      <ul class="hero-points">
+        <li>AI가 실제로 인용한 <b>원문 링크</b> · 캘린더 <b>.ics</b> · 공유 이미지</li>
+        <li>매주 새 에디션(<span data-next-edition>{{ next_edition_text }}</span>) — “이번 주 새 1위”가 바뀌면 같은 결정표에서 다시 확인</li>
+      </ul>
     </div>
-    <dl class="mh-stats" aria-label="이번 주 데이터">
-      <div><dt>측정 주</dt><dd>{{ meta.week_label }} <span>{{ meta.week_start }} 측정 · 방법론 v{{ meta.methodology_version }}</span></dd></div>
-      <div><dt>AI 서비스</dt><dd>6곳 <span>GPT-6 Luna · Naver AI Briefing · Claude Haiku 5.5 · Gemini 3.5 Flash-Lite · Google AI Overviews · Naver AI Tab</span></dd></div>
-      <div><dt>뒤진 원본 응답</dt><dd>카테고리 {{ stats.categories }}개 · 질문 {{ stats.questions }}개 <span>엔드포인트 {{ stats.endpoints }}개 · API 호출 {{ stats.api_calls }}회</span></dd></div>
-      <div><dt>다음 에디션</dt><dd>{{ next_edition_text }} <span>{{ next_week_label }} · 매주 일요일 00:00(KST)</span></dd></div>
-    </dl>
+
+    <div class="builder-wrap">
+      <form class="builder" id="builder" novalidate aria-label="결정표 만들기">
+        <p class="builder-title">내 날짜로 만들기</p>
+        <div class="seg" role="tablist" aria-label="상황 선택">
+          <button type="button" role="tab" class="seg-btn is-on" data-scn-btn="move-in" aria-selected="true">이사·입주</button>
+          <button type="button" role="tab" class="seg-btn" data-scn-btn="puppy" aria-selected="false">강아지 첫 주</button>
+        </div>
+
+        <div class="field">
+          <label for="event-date" data-event-label>{{ scenario.event_label }}</label>
+          <input type="date" id="event-date" name="date" value="{{ plan.event_date.isoformat() }}" required>
+          <p class="hint" data-date-hint>오늘({{ today|full_date }})부터 {{ plan.days_left }}일 남았어요.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>고르는 기준</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="taste" value="best" checked data-variant="taste"><span>제대로 <small>AI 종합 1위</small></span></label>
+            <label class="opt"><input type="radio" name="taste" value="value" data-variant="taste"><span>알뜰 <small>가성비 질문 1순위</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-variant-group="home" data-scn="move-in">
+          <legend>집</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="home" value="oneroom" checked data-variant="home"><span>원룸·투룸</span></label>
+            <label class="opt"><input type="radio" name="home" value="apartment" data-variant="home"><span>아파트</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-variant-group="age" data-scn="puppy" hidden>
+          <legend>나이</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="age" value="puppy" checked data-variant="age"><span>새끼 <small>2~6개월</small></span></label>
+            <label class="opt"><input type="radio" name="age" value="adult" data-variant="age"><span>성견</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-wide">결정표 만들기</button>
+        <p class="form-msg" id="form-msg" role="alert" hidden></p>
+        <p class="form-note">날짜와 선택은 주소(URL)에만 담기고 어디에도 저장되지 않아요. 정한 항목 체크만 이 브라우저에 남습니다.</p>
+      </form>
+    </div>
   </div>
 </section>
+
+<section class="strip" aria-label="이번 주 데이터">
+  <div class="wrap strip-in">
+    <p><span class="strip-k">측정 주</span> <strong>{{ meta.week_label }}</strong> <span class="muted">{{ meta.week_start }} 일요일 측정 · 방법론 v{{ meta.methodology_version }}</span></p>
+    <p><span class="strip-k">AI 서비스</span> <strong>6곳</strong> <span class="muted">GPT-6 Luna · Naver AI Briefing · Claude Haiku 5.5 · Gemini 3.5 Flash-Lite · Google AI Overviews · Naver AI Tab</span></p>
+    <p><span class="strip-k">담은 품목</span> <strong>{{ stats['items'] }}개</strong> <span class="muted">카테고리 {{ stats['categories'] }}개 · 실제 질문 {{ stats['questions'] }}개</span></p>
+    <p><span class="strip-k">다음 갱신</span> <strong>{{ next_edition_text }}</strong> <span class="muted">한국어 지수는 매주 일요일 00:00(KST)부터 새 주차</span></p>
+  </div>
+  <div class="wrap">
+    <div class="api-badge" data-api-badge>
+      <p class="ab-main">
+        <span class="ab-tag">이번 주 GenRank 실행</span>
+        <strong>{{ meta.week_label }} ({{ meta.week_code }})</strong> · {{ meta.run_status }}
+        <span class="dot">·</span> 완료 {{ meta.run_completed_kst }}
+        <span class="dot">·</span> 스냅샷 갱신 <time datetime="{{ meta.fetched_at }}">{{ meta.fetched_at_kst }}</time>
+      </p>
+      <details class="ab-details">
+        <summary>사용 API {{ meta.endpoints|length }}개 엔드포인트 · 호출 {{ meta.total_api_calls }}회 · <code>{{ meta.api_base }}</code> (빌드 타임 GET, language=ko)</summary>
+        <div class="table-scroll">
+          <table class="ledger api-table">
+            <thead><tr><th scope="col">메서드</th><th scope="col">경로</th><th scope="col">파라미터</th><th scope="col" class="num">호출</th><th scope="col">어디에 썼나</th></tr></thead>
+            <tbody>
+              {% for e in meta.endpoints %}
+              <tr><td><code>{{ e.method }}</code></td><td><code>{{ e.path }}</code></td><td><code>{{ e.params }}</code></td><td class="num">{{ e.calls }}</td><td>{{ e.used_for }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    <p class="findings-line" aria-label="이번 주 발견 요약"><span class="fl-tag">이번 주 발견</span>
+      {% for f in findings['items'] %}<a href="#finding-{{ f.id }}">{% if loop.first %}{{ f.tag }} — {{ f.kicker }}{% elif f.id == 'surge' %}{{ f.entity_name }} {{ f.kicker.split('·')[-1]|trim }}{% elif f.id == 'flips' %}{{ f.tag }}{% elif f.id == 'bias' %}{{ f.kicker }}{% else %}{{ f.tag }}{% endif %}</a>{% if not loop.last %}<span class="sep">·</span> {% endif %}{% endfor %}
+      <span class="sep">·</span> <a href="#news-title">사건 {{ findings.count }}건 전문 보기 ↓</a> <span class="sep">·</span> <a href="#diag-title">3초 진단기 ↓</a>
+    </p>
+  </div>
+</section>
+
+<div class="wrap plan-wrap">
+  {% if plan %}
+    {{ plan_block(plan, root) }}
+  {% else %}
+    <p class="data-error" role="alert">결정표 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
+  {% endif %}
+</div>
 
 <section class="wrap news" id="news" aria-labelledby="news-title" data-findings>
   <header class="news-head">
     <p class="kicker">FACT-CHECKED NEWS FINDINGS · 이 서비스가 아니면 알 수 없던 사실</p>
     <h2 class="sec-title" id="news-title">이번 주 AI 추천에서 실제로 벌어진 {{ findings.count }}가지</h2>
-    <p class="sec-lead">평균 합의율 같은 요약 숫자 대신, {{ meta.week_label }} 원본 응답에서 <b>이름과 숫자가 박힌 사건</b>만 골랐습니다. 각 사건의 모든 수치는 <code>rankings</code>·<code>history</code>·<code>matrix</code>·<code>citations</code> 응답에서 빌드 때마다 새로 셉니다. 출처: GenRank.com · {{ meta.week_start }} 측정.</p>
+    <p class="sec-lead">결정표의 순위가 나온 같은 원본 응답에서, 평균 같은 요약 수치 대신 <b>이름과 숫자가 박힌 사건</b>만 골랐습니다. 각 사건의 모든 수치는 {{ meta.week_label }} <code>rankings</code>·<code>history</code>·<code>matrix</code>·<code>citations</code> 응답에서 빌드 때마다 새로 셉니다. 출처: GenRank.com · {{ meta.week_start }} 측정.</p>
   </header>
   <ol class="news-list">
     {% for f in findings['items'] %}
@@ -209,7 +291,7 @@
         </div>
         <button type="submit" class="btn btn-primary">내 D-day 진단</button>
       </div>
-      <p class="hint">그날까지 정해야 할 항목 중 몇 개가 <b>AI 이견 경고</b>·<b>1위 교체</b>·<b>10주 흔들림</b> 상태인지 세어 드립니다. 날짜는 아래 D-day 결정표의 날짜와 따로 움직이며, 어디에도 저장되지 않습니다.</p>
+      <p class="hint">그날까지 정해야 할 항목 중 몇 개가 <b>AI 이견 경고</b>·<b>1위 교체</b>·<b>10주 흔들림</b> 상태인지 세어 드립니다. 날짜는 위 D-day 결정표의 날짜와 따로 움직이며, 어디에도 저장되지 않습니다.</p>
     </form>
   </div>
 
@@ -217,117 +299,6 @@
 
   <div class="diag-result" data-diag-result aria-live="polite">
     {{ diag_card(diag_default, diag_models, root) }}
-  </div>
-</section>
-
-<section class="strip" aria-label="이번 주 데이터">
-  <div class="wrap strip-in">
-    <p><span class="strip-k">측정 주</span> <strong>{{ meta.week_label }}</strong> <span class="muted">{{ meta.week_start }} 일요일 측정 · 방법론 v{{ meta.methodology_version }}</span></p>
-    <p><span class="strip-k">AI 서비스</span> <strong>6곳</strong> <span class="muted">GPT-6 Luna · Naver AI Briefing · Claude Haiku 5.5 · Gemini 3.5 Flash-Lite · Google AI Overviews · Naver AI Tab</span></p>
-    <p><span class="strip-k">담은 품목</span> <strong>{{ stats['items'] }}개</strong> <span class="muted">카테고리 {{ stats['categories'] }}개 · 실제 질문 {{ stats['questions'] }}개</span></p>
-    <p><span class="strip-k">다음 갱신</span> <strong>{{ next_edition_text }}</strong> <span class="muted">한국어 지수는 매주 일요일 00:00(KST)부터 새 주차</span></p>
-  </div>
-  <div class="wrap">
-    <div class="api-badge" data-api-badge>
-      <p class="ab-main">
-        <span class="ab-tag">이번 주 GenRank 실행</span>
-        <strong>{{ meta.week_label }} ({{ meta.week_code }})</strong> · {{ meta.run_status }}
-        <span class="dot">·</span> 완료 {{ meta.run_completed_kst }}
-        <span class="dot">·</span> 스냅샷 갱신 <time datetime="{{ meta.fetched_at }}">{{ meta.fetched_at_kst }}</time>
-      </p>
-      <details class="ab-details">
-        <summary>사용 API {{ meta.endpoints|length }}개 엔드포인트 · 호출 {{ meta.total_api_calls }}회 · <code>{{ meta.api_base }}</code> (빌드 타임 GET, language=ko)</summary>
-        <div class="table-scroll">
-          <table class="ledger api-table">
-            <thead><tr><th scope="col">메서드</th><th scope="col">경로</th><th scope="col">파라미터</th><th scope="col" class="num">호출</th><th scope="col">어디에 썼나</th></tr></thead>
-            <tbody>
-              {% for e in meta.endpoints %}
-              <tr><td><code>{{ e.method }}</code></td><td><code>{{ e.path }}</code></td><td><code>{{ e.params }}</code></td><td class="num">{{ e.calls }}</td><td>{{ e.used_for }}</td></tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="wrap dday-sec" id="dday" aria-labelledby="dday-title">
-  <header class="dday-head">
-    <p class="kicker">D-DAY 결정표 · 이사·입주 16항목 + 강아지 첫 주 10항목</p>
-    <h2 class="sec-title" id="dday-title">날짜를 넣으면, 그날까지 정할 항목과 ‘지금 정해도 되는지’가 나옵니다</h2>
-    <p class="sec-lead">위에서 본 분열·역전·편향 신호가 항목마다 붙습니다. 입주일이나 강아지를 데려오는 날을 넣으면 D-21 · D-14 · D-7 · D-1 일정표로 다시 정리되고, 캘린더(.ics)·체크리스트·공유 이미지로 내보낼 수 있습니다. 여는 순간: <b>이사 3주 전 일요일 밤</b>, 입주 청소·인터넷 설치처럼 예약이 먼저 마감되는 항목 앞에서.</p>
-  </header>
-
-  <div class="dday-grid">
-    <form class="builder" id="builder" novalidate aria-label="결정표 만들기">
-      <p class="builder-title">내 날짜로 만들기</p>
-      <div class="seg" role="tablist" aria-label="상황 선택">
-        <button type="button" role="tab" class="seg-btn is-on" data-scn-btn="move-in" aria-selected="true">이사·입주</button>
-        <button type="button" role="tab" class="seg-btn" data-scn-btn="puppy" aria-selected="false">강아지 첫 주</button>
-      </div>
-
-      <div class="field">
-        <label for="event-date" data-event-label>{{ scenario.event_label }}</label>
-        <input type="date" id="event-date" name="date" value="{{ plan.event_date.isoformat() }}" required>
-        <p class="hint" data-date-hint>오늘({{ today|full_date }})부터 {{ plan.days_left }}일 남았어요.</p>
-      </div>
-
-      <fieldset class="field">
-        <legend>고르는 기준</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="taste" value="best" checked data-variant="taste"><span>제대로 <small>AI 종합 1위</small></span></label>
-          <label class="opt"><input type="radio" name="taste" value="value" data-variant="taste"><span>알뜰 <small>가성비 질문 1순위</small></span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="field" data-variant-group="home" data-scn="move-in">
-        <legend>집</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="home" value="oneroom" checked data-variant="home"><span>원룸·투룸</span></label>
-          <label class="opt"><input type="radio" name="home" value="apartment" data-variant="home"><span>아파트</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="field" data-variant-group="age" data-scn="puppy" hidden>
-        <legend>나이</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="age" value="puppy" checked data-variant="age"><span>새끼 <small>2~6개월</small></span></label>
-          <label class="opt"><input type="radio" name="age" value="adult" data-variant="age"><span>성견</span></label>
-        </div>
-      </fieldset>
-
-      <button type="submit" class="btn btn-primary btn-wide">결정표 만들기</button>
-      <p class="form-msg" id="form-msg" role="alert" hidden></p>
-      <p class="form-note">날짜와 선택은 주소(URL)에만 담기고 어디에도 저장되지 않아요. 정한 항목 체크만 이 브라우저에 남습니다.</p>
-    </form>
-
-    <aside class="dday-side">
-      <h3 class="dday-side-h">바로가기</h3>
-      <a class="link-card" href="{{ root }}/move-in/index.html">
-        <span class="kicker">이사·입주</span>
-        <strong>이사·입주 D-day 결정표 전체 보기</strong>
-        <span>16개 항목 · 입주 청소·인터넷·에어컨·매트리스·침구·청소기·정수기…</span>
-      </a>
-      <a class="link-card" href="{{ root }}/puppy-first-week/index.html">
-        <span class="kicker">강아지 첫 주</span>
-        <strong>강아지 데려오는 날 결정표 전체 보기</strong>
-        <span>10개 항목 · 첫 사료·배변패드·장난감·하네스·영양제·동물병원…</span>
-      </a>
-      <a class="link-card" href="{{ root }}/items/index.html">
-        <span class="kicker">품목 사전</span>
-        <strong>{{ total_items }}개 품목의 근거를 한 곳에서</strong>
-        <span>공식 카테고리 순위 · 10주 흔들림 · AI별 답변 · 인용 원문</span>
-      </a>
-    </aside>
-  </div>
-
-  <div class="plan-wrap">
-    {% if plan %}
-      {{ plan_block(plan, root) }}
-    {% else %}
-      <p class="data-error" role="alert">결정표 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
-    {% endif %}
   </div>
 </section>
 
@@ -419,6 +390,23 @@
       <p><b>.ics</b>로 캘린더에 넣고, 체크리스트를 메모에 복사하고, 공유 이미지를 가족 단톡에 보내세요. 항목을 ‘정함’으로 체크하면 진행률이 남습니다.</p>
     </li>
   </ol>
-  <p class="attr-line">화면 증거: <a href="{{ root }}/screenshots/desktop-home.png">데스크톱 홈 1440px</a> · <a href="{{ root }}/screenshots/mobile-home.png">모바일 홈 390px</a> · <a href="{{ root }}/screenshots/desktop-item.png">데스크톱 품목</a> · <a href="{{ root }}/screenshots/mobile-item.png">모바일 품목 390px</a></p>
+  <div class="how-links">
+    <a class="link-card" href="{{ root }}/move-in/index.html">
+      <span class="kicker">이사·입주</span>
+      <strong>이사·입주 D-day 결정표 전체 보기</strong>
+      <span>16개 항목 · 입주 청소·인터넷·에어컨·매트리스·침구·청소기·정수기…</span>
+    </a>
+    <a class="link-card" href="{{ root }}/puppy-first-week/index.html">
+      <span class="kicker">강아지 첫 주</span>
+      <strong>강아지 데려오는 날 결정표 전체 보기</strong>
+      <span>10개 항목 · 첫 사료·배변패드·장난감·하네스·영양제·동물병원…</span>
+    </a>
+    <a class="link-card" href="{{ root }}/items/index.html">
+      <span class="kicker">품목 사전</span>
+      <strong>{{ total_items }}개 품목의 근거를 한 곳에서</strong>
+      <span>공식 카테고리 순위 · 10주 흔들림 · AI별 답변 · 인용 원문</span>
+    </a>
+  </div>
+  <p class="attr-line">화면 증거: <a href="{{ root }}/screenshots/desktop-home.png">데스크톱 홈 1440px</a> · <a href="{{ root }}/screenshots/mobile-home.png">모바일 홈 390px</a> · <a href="{{ root }}/screenshots/desktop-findings.png">뉴스 발견</a> · <a href="{{ root }}/screenshots/desktop-diag.png">진단기</a> · <a href="{{ root }}/screenshots/mobile-item.png">모바일 품목 390px</a></p>
 </section>
 {% endblock %}

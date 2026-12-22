@@ -1,15 +1,47 @@
-# 🏆 GenRank 개발 트랙 출품작 — AI 편향·역전 감시기 · D-day 결정표 (v5)
+# 🏆 GenRank 개발 트랙 출품작 — D-day 결정표 · AI 편향·역전 감시기 (v6)
 
-**한 줄:** GenRank.com 2026년 52주차 원본 응답(`history`·`matrix`·`citations`)에서 **이 서비스가 아니면 알 수 없던 뉴스형 사실 5건**을 찾아 헤드라인으로 쓰고, **「AI 믿고 사도 될까? 3초 역전·분열 진단기」**와 **D-day 결정표(이사·입주 16항목 + 강아지 첫 주 10항목)**로 이어 주는 **AI 편향·역전 감시기**입니다.
+**한 줄:** 이사·입주 날짜나 강아지를 데려오는 날을 넣으면 그날까지 정해야 할 항목마다 **GenRank.com 한국어 지수(AI 6곳 추천 1~3위)와 ‘지금 정해도 되는지’ 판정(확정·비교·보류)** 을 **D-day 일정표**로 채워 주고, **결정표 바로 아래에는 원본 응답에서 찾은 이번 주 뉴스형 발견 5건과 「AI 믿고 사도 될까? 3초 역전·분열 진단기」** 가 이어지는 **결정 시점 판정기 + AI 편향·역전 감시기**입니다.
 
 - **배포 주소(로그인 없음):** https://konenne00-debug.github.io/konenne-toolkit/dday-decision/
 - **작품 폴더:** [`dday-decision/`](./dday-decision/) — 상세 문서 [dday-decision/README.md](./dday-decision/README.md) · 시연 영상 https://youtu.be/7c0PvTaczeo
 - **데이터:** 출처: GenRank.com 한국어 지수 **2026년 52주차** (2026-12-20 측정 · 방법론 v7.2) · 실행 상태 `completed`(2026-12-20 01:32 KST) · 스냅샷 갱신 2026-12-22 13:51 KST · 사용 API 9개 엔드포인트 · 180회 호출
-- **여는 순간:** “이 브랜드, AI가 1위라는데 진짜 사도 되나?” 싶은 밤 — 브랜드·카테고리 이름을 넣고 3초 진단을 열 때 / **이사 3주 전 일요일 밤**, 입주 청소·인터넷 설치처럼 예약이 먼저 마감되는 항목 앞에서.
+- **여는 순간:** **이사 3주 전 일요일 밤**, 입주 청소·인터넷 설치처럼 예약이 먼저 마감되는 항목 앞에서 “지금 1위를 골라도 되는지” 확인할 때 / 강아지를 데려오기로 한 **금요일 저녁**, 첫 사료·배변패드부터 살 때.
 
-![데스크톱 홈 — 이번 주 사건 5건](./dday-decision/screenshots/desktop-home.png)
+## 실행 방법 (3줄 — 빌드·서버·API 키 없이 바로 열림)
 
-| 데스크톱 — 뉴스 발견 | 데스크톱 — 3초 진단기 | 모바일 홈 (390px) |
+```bash
+cd dday-decision && python3 -m http.server 8080          # 1) 로컬 실행 → http://localhost:8080/  (배포본: https://konenne00-debug.github.io/konenne-toolkit/dday-decision/)
+GENRANK_API_KEY="발급받은_키" python3 dday-decision/scripts/fetch_genrank.py --fresh   # 2) GenRank.com API v2 9개 엔드포인트 → dday-decision/data/snapshot.json (2.05초 간격·429/503 재시도 4회)
+python3 dday-decision/scripts/build_site.py --out dday-decision && python3 dday-decision/scripts/check_site.py --out dday-decision  # 3) 정적 31쪽+뉴스 발견+진단 데이터 재생성·점검
+```
+- 요구 사항: Python 3.12+, `jinja2`, `pillow`(OG 이미지, 없어도 빌드됨) — `pip install -r dday-decision/requirements.txt`.
+- API 키는 환경변수 `GENRANK_API_KEY`로만 읽고 저장소·화면·스냅샷 어디에도 쓰지 않습니다(`check_site.py`가 키 패턴 0건 매 빌드 검사).
+- 주간 자동 갱신: `dday-decision/.github/workflows/update-dday-genrank.yml` (매주 월요일 07:00 KST, Secrets `GENRANK_API_KEY`).
+
+## 빈 결과·오류·느린 응답 처리 코드 — `dday-decision/static/app.js`의 `statusRegion`
+
+진단기 전용 상태 영역 `#diag-status`(`role="status" aria-live="polite"`) 하나에 **빈 결과(empty)·오류(error)·계산 중(busy→0.9초 뒤 slow)·복수 후보(info)** 를 모두 씁니다. 실제 코드(요지):
+
+```js
+var statusRegion = (function () {
+  var el = null, slowTimer = null;
+  function node() { return el || (el = $("[data-status-region]")); }
+  function set(kind, msg) { var n = node(); if (!n) return; n.setAttribute("data-kind", kind || ""); n.textContent = msg || ""; n.hidden = !msg; }
+  function begin(msg) { clearTimeout(slowTimer); set("busy", msg || "진단 결과를 계산하는 중…");
+    slowTimer = setTimeout(function () { var n = node(); if (n && n.getAttribute("data-kind") === "busy") set("slow", "생각보다 오래 걸리고 있어요. 화면이 멈춘 것은 아니니 조금만 기다려 주세요."); }, 900); }
+  function end() { clearTimeout(slowTimer); set("", ""); }
+  return { set: set, begin: begin, end: end, node: node };
+})();
+// 검색 0건(빈 결과):  if (total === 0) { statusRegion.set("empty", "검색 결과 0건 — ‘" + query + "’에 해당하는 브랜드·카테고리가 없어요…"); return; }
+// 느린 응답:          statusRegion.begin("진단 결과를 계산하는 중…");  setTimeout(run, 120);   // 0.9초 안에 안 끝나면 slow
+// 오류:              catch (err) { statusRegion.set("error", "진단을 그리지 못했어요. 새로고침하거나 다른 이름으로 다시 검색해 주세요."); }
+// 데이터 없음:        if (!diagReady()) statusRegion.set("error", "진단 데이터(data.js)를 불러오지 못했어요…");
+```
+그 밖에 결정표 폼의 날짜 오류·빈 결과는 `#form-msg(role="alert")`, `data.js` 실패는 폴백 패널([다시 불러오기]), 새 주차 미반영은 상단 노란 띠, API 429/503은 `fetch_genrank.py`의 `Retry-After` 최대 4회 재시도(실패 시 빌드 중단)가 각각 처리합니다.
+
+![데스크톱 홈 — 첫 화면 D-day 빌더와 결정표](./dday-decision/screenshots/desktop-home.png)
+
+| 데스크톱 — 뉴스 발견 5건 | 데스크톱 — 3초 진단기 | 모바일 홈 (390px) |
 |---|---|---|
 | ![데스크톱 발견](./dday-decision/screenshots/desktop-findings.png) | ![데스크톱 진단기](./dday-decision/screenshots/desktop-diag.png) | ![모바일 홈](./dday-decision/screenshots/mobile-home.png) |
 
@@ -21,7 +53,11 @@
 
 ---
 
-## v5 핵심 — 홈 첫 화면 = 「이번 주 AI 추천에서 실제로 벌어진 5가지」 (Fact-verified News Findings)
+## v6 구성 — 첫 화면은 D-day 결정표(즉시 입력) → 결정표 바로 아래 뉴스 발견 5건 → 3초 진단기
+
+홈은 **① 히어로(왼쪽 설명 + 오른쪽 ‘내 날짜로 만들기’ 폼) → ② 이번 주 데이터 띠·API 배지 → ③ 기본 D-day 결정표(15항목, 정적 HTML) → ④ 「이번 주 AI 추천에서 실제로 벌어진 5가지」 → ⑤ 3초 역전·분열 진단기 → ⑥ 보조 지표(26개 카테고리 평균) → ⑦ 오류 안내 → ⑧ 사용법·링크** 순서입니다. 첫 화면에서 날짜를 넣고 [결정표 만들기]를 누르면 그 자리에서 판정·신호 칩이 붙은 결정표가 나옵니다(v4에서 사용자와 문제 8.3·핵심 기능 9.2를 받은 구조 그대로). 그 아래에 v5에서 데이터의 새 쓰임 6.5(새 사실 2.5/5)를 받은 뉴스 발견 카드가 이어집니다.
+
+## 결정표 아래 — 「이번 주 AI 추천에서 실제로 벌어진 5가지」 (Fact-verified News Findings)
 
 평균 합의율 같은 요약 수치를 내리지 않고, **2026년 52주차 원본 응답에서 찾은 이름·숫자가 박힌 사건**을 첫 화면에 헤드라인으로 박았습니다. 모든 계산은 `dday-decision/scripts/compute.py`의 `compute_findings()`가 빌드 때마다 원본 응답에서 새로 셉니다(하드코딩 없음 — 다음 주 에디션은 같은 규칙으로 새 사건을 고름).
 
@@ -35,7 +71,7 @@
 
 한 줄 더: 최근 10주 동안 1위 자리가 가장 많이 뒤집힌 카테고리는 **매트리스·소형 주방가전(각 6회)**. 계산법 전문은 `/criteria/#findings`.
 
-## v5 핵심 — 「AI 믿고 사도 될까? 3초 역전·분열 진단기」
+## 이어서 — 「AI 믿고 사도 될까? 3초 역전·분열 진단기」
 
 홈 두 번째 블록. 브랜드·카테고리 이름(카테고리 26개 + 브랜드 208개, `<datalist>` 자동완성)을 넣거나 ‘내 D-day 날짜’를 고르면 한 카드에 세 단계가 나옵니다.
 
@@ -45,7 +81,7 @@
 - **내 D-day 날짜로 진단**: 이사·입주 16항목 / 강아지 첫 주 10항목 중 ‘이견 경고’·‘흔들림’·‘보류’ 항목 수와 가장 위험한 항목 5개를 세고, 그 날짜로 D-day 결정표를 여는 링크를 만듭니다.
 - 데이터: `assets/data.js`의 `window.DDAY.diag`(모델 6 · 카테고리 26 · 브랜드 208) — 전부 `data/snapshot.json`에서 빌드 때 생성.
 
-## v5 레이아웃·반응형 규칙 표 (1440px 데스크톱 / 390px 모바일)
+## 레이아웃·반응형 규칙 표 (1440px 데스크톱 / 390px 모바일)
 
 | 영역 | 1440px 데스크톱 | 390px 모바일 | CSS 규칙 (`dday-decision/static/style.css`) |
 |---|---|---|---|
@@ -60,7 +96,7 @@
 
 미디어쿼리 3개(`max-width:980px` → 2단을 1단으로, `max-width:680px` → 390px 모바일 세부, `print`)만으로 동작하며, 390px에서 `document.documentElement.scrollWidth - clientWidth == 0`을 QA로 확인했습니다(홈·진단 결과·품목 페이지).
 
-## v5 오류·빈 결과·느린 응답 처리 (`statusRegion`)
+## 오류·빈 결과·느린 응답 처리 (`statusRegion`)
 
 `dday-decision/static/app.js`에 진단기 전용 상태 영역 **`statusRegion`**을 두고, 모든 비정상 경로를 `#diag-status`(`role="status" aria-live="polite"`)에 씁니다.
 

@@ -908,7 +908,7 @@ def main() -> int:
 
     # ------------------------------------------------------------- OG images
     og_specs = [
-        {"path": "og/home.png", "kicker": "AI 편향·역전 감시기 · 출처: GenRank.com", "title": "AI가 1위라고 말할 때,\n6곳 중 몇 곳이 정말 그랬나", "sub": f"{meta['week_label']} 원본 응답에서 찾은 사건 {findings['count']}건 · 3초 역전·분열 진단기 · D-day 결정표", "stamp": None, "week": meta["week_label"]},
+        {"path": "og/home.png", "kicker": "AI 추천 1~3위 + 이번 주 발견 5건 · 출처: GenRank.com", "title": "이사 날짜를 넣으면,\n살림 결정표가 나옵니다.", "sub": f"{meta['week_label']} · 결정표 바로 아래 이번 주 사건 {findings['count']}건 · 3초 역전·분열 진단기", "stamp": None, "week": meta["week_label"]},
         {"path": "og/move-in.png", "kicker": "이사·입주 D-day · 출처: GenRank.com", "title": "이사·입주 D-day 결정표", "sub": "16개 항목 · 입주 청소·인터넷·매트리스·침구·청소기·정수기…", "stamp": None, "week": meta["week_label"]},
         {"path": "og/puppy.png", "kicker": "강아지 첫 주 · 출처: GenRank.com", "title": "강아지 데려오는 날\n첫 주 결정표", "sub": "10개 항목 · 첫 사료·배변패드·장난감·하네스·영양제·동물병원…", "stamp": None, "week": meta["week_label"]},
         {"path": "og/items.png", "kicker": "품목 사전 · 출처: GenRank.com", "title": f"{len(item_views)}개 품목의 근거를\n한 곳에서", "sub": "공식 카테고리 순위 · 10주 흔들림 · AI별 답변 · 인용 원문", "stamp": None, "week": meta["week_label"]},
