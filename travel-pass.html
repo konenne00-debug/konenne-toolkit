@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오사카 주유패스 본전 계산기 — 명소 체크로 이득·손해 바로 계산 | 코넨네 툴킷</title>
-<meta name="description" content="방문할 오사카 명소를 체크하면 단품 요금 합계와 주유패스 가격(1일 3,500엔·2일 5,000엔)을 비교해 이득·손해와 차액을 바로 보여 줍니다. 지하철·버스 요금과 클룩 원화 가격까지 함께 계산하는 무료 계산기.">
+<title>오사카 주유패스 본전 계산기 — 클룩·마이리얼트립 할인코드·여행 패스 특가 | 코넨네 툴킷</title>
+<meta name="description" content="방문할 오사카 명소를 체크하면 단품 요금 합계와 주유패스 가격(1일 3,500엔·2일 5,000엔)을 비교해 이득·손해와 차액을 바로 보여 줍니다. 2026.12.23 확인 기준 클룩 할인코드·마이리얼트립 할인코드와 여행 패스 특가, 지하철·버스 요금·클룩 원화 가격까지 함께 계산하는 무료 계산기.">
 <link rel="canonical" href="https://konenne00-debug.github.io/konenne-toolkit/travel-pass.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="코넨네스튜디오">
@@ -12,21 +12,106 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="코넨네 툴킷">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="오사카 주유패스 본전 계산기 — 사도 본전 뽑을까?">
-<meta property="og:description" content="갈 곳을 체크하면 단품 합계와 패스 가격을 비교해 이득·손해를 계산합니다. 2026년 12월 공식 요금 기준.">
+<meta property="og:title" content="오사카 주유패스 본전 계산기 — 클룩·마이리얼트립 할인코드·여행 패스 특가">
+<meta property="og:description" content="클룩·마이리얼트립 12월 할인코드와 여행 패스 특가를 한눈에. 갈 곳을 체크하면 단품 합계와 패스 가격을 비교해 이득·손해를 계산합니다.">
 <meta property="og:url" content="https://konenne00-debug.github.io/konenne-toolkit/travel-pass.html">
 <meta property="og:image" content="https://konenne00-debug.github.io/konenne-toolkit/assets/og-travel.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="오사카 주유패스 본전 계산기">
-<meta name="twitter:description" content="갈 곳을 체크하면 단품 합계와 패스 가격을 비교해 이득·손해를 계산합니다.">
+<meta name="twitter:title" content="오사카 주유패스 본전 계산기 · 클룩·마이리얼트립 할인코드">
+<meta name="twitter:description" content="클룩·마이리얼트립 할인코드와 여행 패스 특가, 갈 곳을 체크하면 단품 합계와 패스 가격을 비교해 이득·손해를 계산합니다.">
 <meta name="twitter:image" content="https://konenne00-debug.github.io/konenne-toolkit/assets/og-travel.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+/* ------------------------------------------------- 할인코드·쿠폰 모음 (#coupons) */
+#coupons { padding-top: 26px; }
+.cp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line-strong); }
+.cp-head .eyebrow { margin-bottom: 8px; }
+.cp-title { word-break: keep-all; }
+.cp-title em { font-style: normal; color: var(--accent); }
+.cp-lead { margin-top: 8px; max-width: 46em; font-size: 13px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+.cp-stamp { flex: none; text-align: right; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+.cp-stamp b { display: block; color: var(--ink-soft); font-weight: 600; }
+
+.cp-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 14px; }
+.cp-jump-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin-right: 2px; white-space: nowrap; }
+.cp-jump a { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease; }
+.cp-jump a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cp-jump a::after { content: "↓"; margin-left: 4px; font-size: 10px; color: var(--accent); }
+
+.cp-board { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); border: 1px solid var(--line-strong); background: #fff; }
+.cp-col { padding: 16px 16px 18px; min-width: 0; }
+.cp-col + .cp-col { border-left: 1px solid var(--line-strong); }
+.cp-col-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.cp-col-head strong { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+.cp-col-head span { font-size: 11px; color: var(--muted); text-align: right; }
+.cp-group-label { margin: 12px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
+.cp-group-label:first-of-type { margin-top: 0; }
+
+.cp-card { border: 1px solid var(--line); background: var(--paper); padding: 11px 12px 10px; }
+.cp-card + .cp-card { margin-top: 6px; }
+.cp-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.cp-kind { font-size: 10.5px; font-weight: 500; letter-spacing: 0.03em; color: var(--accent); }
+.cp-until { flex: none; font-size: 10.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cp-name { margin-top: 2px; font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
+.cp-cond { margin-top: 2px; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+.cp-code { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border: 1px dashed var(--accent); background: #fff; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+.cp-copy { flex: none; min-height: 40px; padding: 6px 12px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease, border-color 0.15s ease; }
+.cp-copy:hover { background: #26262c; }
+.cp-copy.is-copied { background: var(--positive); border-color: var(--positive); }
+.cp-go { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 12px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 0.15s ease; }
+.cp-go:hover { background: #bd4a31; }
+.cp-card--benefit { background: var(--paper-2); }
+.cp-benefit-list { margin: 6px 0 0; padding: 0; list-style: none; font-size: 11.5px; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
+.cp-benefit-list li { position: relative; padding-left: 9px; }
+.cp-benefit-list li + li { margin-top: 2px; }
+.cp-benefit-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 3px; height: 3px; background: var(--accent); }
+.cp-benefit-list b { font-weight: 600; color: var(--ink); }
+.cp-go--ghost { background: #fff; color: var(--accent); }
+.cp-go--ghost:hover { background: var(--accent-soft); }
+
+.cp-foot { margin-top: 10px; font-size: 11.5px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+.cp-foot b { color: var(--ink-soft); font-weight: 600; }
+#coupons .affiliate-note { margin-top: 8px; }
+
+#coupons-toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 14px); z-index: 80; max-width: calc(100vw - 32px); padding: 10px 18px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; box-shadow: 0 8px 24px rgba(22, 22, 26, 0.22); }
+#coupons-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+#picks [id] { scroll-margin-top: 78px; }
+.pick-main:target, .pick:target { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.cp-extra { margin-top: 10px; }
+.cp-extra-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: start; }
+.cp-extra-grid .cp-card + .cp-card { margin-top: 0; }
+
+@media (max-width: 980px) {
+  .cp-board { grid-template-columns: minmax(0, 1fr); }
+  .cp-extra-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cp-col + .cp-col { border-left: 0; border-top: 1px solid var(--line-strong); }
+}
+@media (max-width: 760px) {
+  #coupons { padding-top: 18px; }
+  .cp-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cp-stamp { text-align: left; }
+  .cp-col { padding: 14px 14px 16px; }
+  .cp-extra-grid { grid-template-columns: 1fr; }
+  .cp-extra-grid .cp-card + .cp-card { margin-top: 6px; }
+  .cp-row { gap: 5px; }
+  .cp-code { flex: 1 1 100%; }
+  .cp-copy, .cp-go { flex: 1 1 auto; justify-content: center; min-height: 38px; }
+}
+@media (max-width: 420px) {
+  .cp-jump a { font-size: 11.5px; padding: 4px 10px; }
+  .cp-col-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .cp-col-head span { text-align: left; }
+}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,6 +150,11 @@
           "@type": "Question",
           "name": "패스 사용일은 언제부터 시작되나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "자정이 아니라 오전 3시부터 다음 날 오전 2시 59분까지를 하루로 봅니다. 0시에서 3시 사이에 사용을 시작하면 그날 하루를 그대로 쓴 것이 되니, 오전 3시 이후에 시작하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "클룩·마이리얼트립 할인코드는 어디서 확인하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 23일 확인 기준으로 이 페이지 상단의 ‘클룩·마이리얼트립 실시간 할인코드 & 쿠폰 모음’에 정리했습니다. 클룩은 전 상품 2,000원(5만 원 이상)·3,000원(10만 원 이상)·7,000원(20만 원 이상) 코드와 도쿄·상하이 디즈니, 유럽 투어, 렌터카 전용 코드가 12월 31일까지이며, 마이리얼트립은 해외 투어·티켓 2,000~6,000원, 해외 숙소 1,000~3,000원 코드가 12월 31일까지입니다. 선착순 예산 소진 시 조기 종료될 수 있습니다." }
         }
       ]
     }
@@ -91,6 +181,262 @@
 
 <main id="main">
 
+  <section class="wrap coupons" id="coupons" aria-labelledby="coupons-title">
+    <div class="cp-head">
+      <div>
+        <p class="eyebrow">LIVE COUPONS · 2026.12.23 확인</p>
+        <h2 class="h2 cp-title" id="coupons-title">클룩 · 마이리얼트립 <em>실시간 할인코드 &amp; 쿠폰 모음</em></h2>
+        <p class="cp-lead">지금 결제 화면에 넣으면 바로 할인되는 12월 공식 할인코드만 골랐어요. 코드를 복사해 조건에 맞는 제휴 링크로 이동하고, 배너·카드사 혜택은 코드 없이 바로 받으세요.</p>
+      </div>
+      <p class="cp-stamp">2026.12.23 확인 기준 · 결제 시 적용 조건이 달라질 수 있어요</p>
+    </div>
+
+    <nav class="cp-jump" aria-label="도시·테마 빠른 이동">
+      <span class="cp-jump-label">도시·테마 빠른 이동</span>
+      <a href="#pick-shanghai">상하이 디즈니</a>
+      <a href="#pick-kansai">간사이/오사카</a>
+      <a href="#pick-tokyo">도쿄/팀랩</a>
+      <a href="#pick-taipei">타이베이</a>
+      <a href="#pick-vietnam">베트남</a>
+      <a href="#pick-europe">유럽 패스</a>
+    </nav>
+
+    <div class="cp-board">
+      <div class="cp-col">
+        <div class="cp-col-head"><strong>클룩 Klook 할인코드</strong><span>10개 코드 · 대부분 2026.12.31까지</span></div>
+
+        <p class="cp-group-label">① 금액별 전 상품 코드</p>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 전 상품</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">전 상품 7,000원 할인</h3>
+          <p class="cp-cond">20만 원 이상 결제 시 · 일부 상품 제외 · 1회 결제에 쿠폰 1장</p>
+          <div class="cp-row">
+            <code class="cp-code">클룩할인267000</code>
+            <button type="button" class="cp-copy" data-copy="클룩할인267000" aria-label="클룩 할인코드 클룩할인267000 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 전 상품</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">전 상품 3,000원 할인</h3>
+          <p class="cp-cond">10만 원 이상 결제 시 · 일부 상품 제외 · 1회 결제에 쿠폰 1장</p>
+          <div class="cp-row">
+            <code class="cp-code">클룩할인263000</code>
+            <button type="button" class="cp-copy" data-copy="클룩할인263000" aria-label="클룩 할인코드 클룩할인263000 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 전 상품</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">전 상품 2,000원 할인</h3>
+          <p class="cp-cond">5만 원 이상 결제 시 · 일부 상품 제외 · 1회 결제에 쿠폰 1장</p>
+          <div class="cp-row">
+            <code class="cp-code">클룩할인262000</code>
+            <button type="button" class="cp-copy" data-copy="클룩할인262000" aria-label="클룩 할인코드 클룩할인262000 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 2026 총결산 세일</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">총결산 세일 10,000원 할인</h3>
+          <p class="cp-cond">30만 원 이상 · 전 상품 · 다른 쿠폰과 중복 불가 · 예산 소진 시 조기 종료</p>
+          <div class="cp-row">
+            <code class="cp-code">총결산세일1만원할인</code>
+            <button type="button" class="cp-copy" data-copy="총결산세일1만원할인" aria-label="클룩 할인코드 총결산세일1만원할인 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 2026 총결산 세일</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">총결산 세일 30,000원 할인</h3>
+          <p class="cp-cond">50만 원 이상 · 전 상품 · 다른 쿠폰과 중복 불가 · 예산 소진 시 조기 종료</p>
+          <div class="cp-row">
+            <code class="cp-code">총결산세일3만원할인</code>
+            <button type="button" class="cp-copy" data-copy="총결산세일3만원할인" aria-label="클룩 할인코드 총결산세일3만원할인 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+
+        <p class="cp-group-label">② 지역·테마 전용 코드</p>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 도쿄 디즈니랜드</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">도쿄 디즈니랜드 10% 할인</h3>
+          <p class="cp-cond">최소 금액 없음 · 최대 15,000원 · 계정당 1회</p>
+          <div class="cp-row">
+            <code class="cp-code">KLKTKDLDEC</code>
+            <button type="button" class="cp-copy" data-copy="KLKTKDLDEC" aria-label="클룩 할인코드 KLKTKDLDEC 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F695-tokyo-disney-resort-1-day-pass-tokyo" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 상하이 디즈니랜드</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">상하이 디즈니랜드 15% 할인</h3>
+          <p class="cp-cond">8만 원 이상 · 최대 30,000원 · 일부 상품 제외</p>
+          <div class="cp-row">
+            <code class="cp-code">KLKSHDLDEC</code>
+            <button type="button" class="cp-copy" data-copy="KLKSHDLDEC" aria-label="클룩 할인코드 KLKSHDLDEC 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F2128-disney-resort-shang-hai%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 유럽 투어</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">유럽 투어 20% 할인</h3>
+          <p class="cp-cond">최소 금액 없음 · 최대 10,000원 · 계정당 1회 · 한국어 투어 예약 시 무료 eSIM 쿠폰(최대 5,000원) 자동 지급</p>
+          <div class="cp-row">
+            <code class="cp-code">KLKEUTOUR20%</code>
+            <button type="button" class="cp-copy" data-copy="KLKEUTOUR20%" aria-label="클룩 할인코드 KLKEUTOUR20% 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 일본 렌터카</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">일본 렌터카 20,000원 할인</h3>
+          <p class="cp-cond">25만 원 이상 · 2026.12.31까지 반납 예약 · 계정당 1회</p>
+          <div class="cp-row">
+            <code class="cp-code">KLKJPCAR20000</code>
+            <button type="button" class="cp-copy" data-copy="KLKJPCAR20000" aria-label="클룩 할인코드 KLKJPCAR20000 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">클룩 · 미국 렌터카</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">미국 렌터카 10% 할인</h3>
+          <p class="cp-cond">40만 원 이상 · 최대 50,000원 · 2026.12.31까지 픽업·반납 · 계정당 1회</p>
+          <div class="cp-row">
+            <code class="cp-code">KLKUSCAR10%</code>
+            <button type="button" class="cp-copy" data-copy="KLKUSCAR10%" aria-label="클룩 할인코드 KLKUSCAR10% 복사">복사</button>
+            <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="cp-col">
+        <div class="cp-col-head"><strong>마이리얼트립 할인코드</strong><span>5개 코드 · 2026.12.01~12.31</span></div>
+
+        <p class="cp-group-label">① 해외 투어·티켓 할인코드</p>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">마이리얼트립 · 해외 투어·티켓</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">해외 투어·티켓 6,000원 할인</h3>
+          <p class="cp-cond">20만 원 이상 · 등록 후 7일 이내 사용 · 회원 ID당 1회 · 일부 상품 제외</p>
+          <div class="cp-row">
+            <code class="cp-code">LPTOUR6000</code>
+            <button type="button" class="cp-copy" data-copy="LPTOUR6000" aria-label="마이리얼트립 할인코드 LPTOUR6000 복사">복사</button>
+            <a class="cp-go" href="https://myrealt.rip/1H9SK35" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">마이리얼트립 · 해외 투어·티켓</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">해외 투어·티켓 3,000원 할인</h3>
+          <p class="cp-cond">15만 원 이상 · 등록 후 7일 이내 사용 · 회원 ID당 1회 · 일부 상품 제외</p>
+          <div class="cp-row">
+            <code class="cp-code">LPTOUR3000</code>
+            <button type="button" class="cp-copy" data-copy="LPTOUR3000" aria-label="마이리얼트립 할인코드 LPTOUR3000 복사">복사</button>
+            <a class="cp-go" href="https://myrealt.rip/1H9SK35" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">마이리얼트립 · 해외 투어·티켓</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">해외 투어·티켓 2,000원 할인</h3>
+          <p class="cp-cond">5만 원 이상 · 등록 후 7일 이내 사용 · 회원 ID당 1회 · 일부 상품 제외</p>
+          <div class="cp-row">
+            <code class="cp-code">LPTOUR2000</code>
+            <button type="button" class="cp-copy" data-copy="LPTOUR2000" aria-label="마이리얼트립 할인코드 LPTOUR2000 복사">복사</button>
+            <a class="cp-go" href="https://myrealt.rip/1H9SK35" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+
+        <p class="cp-group-label">② 해외 숙소 할인코드</p>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">마이리얼트립 · 해외 숙소</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">해외 숙소 3,000원 할인</h3>
+          <p class="cp-cond">15만 원 이상 · 등록 후 7일 이내 사용 · 회원 ID당 1회 · 일부 상품 제외</p>
+          <div class="cp-row">
+            <code class="cp-code">LPSTAY3000</code>
+            <button type="button" class="cp-copy" data-copy="LPSTAY3000" aria-label="마이리얼트립 할인코드 LPSTAY3000 복사">복사</button>
+            <a class="cp-go" href="https://myrealt.rip/1H9SK35" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+        <article class="cp-card">
+          <div class="cp-card-top"><span class="cp-kind">마이리얼트립 · 해외 숙소</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">해외 숙소 1,000원 할인</h3>
+          <p class="cp-cond">5만 원 이상 · 등록 후 7일 이내 사용 · 회원 ID당 1회 · 일부 상품 제외</p>
+          <div class="cp-row">
+            <code class="cp-code">LPSTAY1000</code>
+            <button type="button" class="cp-copy" data-copy="LPSTAY1000" aria-label="마이리얼트립 할인코드 LPSTAY1000 복사">복사</button>
+            <a class="cp-go" href="https://myrealt.rip/1H9SK35" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+          </div>
+        </article>
+
+        <p class="cp-group-label">③ 코드 없이 자동 적용되는 결제 혜택</p>
+        <article class="cp-card cp-card--benefit">
+          <div class="cp-card-top"><span class="cp-kind">마이리얼트립 · 카카오페이 · 퀵계좌이체</span><span class="cp-until">~2026.12.24</span></div>
+          <h3 class="cp-name">결제수단 즉시할인 (최대 12만 원)</h3>
+          <ul class="cp-benefit-list">
+            <li><b>카카오페이 × 삼성·NH농협카드</b> — 10만 원↑ 4천 원 ~ 300만 원↑ 12만 원 즉시할인 (계정당 1회)</li>
+            <li><b>카카오페이 머니</b> — 6만 원↑ 1천 원 ~ 180만 원↑ 3만 원 즉시할인</li>
+            <li><b>퀵계좌이체</b> — 1% 즉시할인 (최대 2만 원)</li>
+            <li>매일 0시 선착순 · 항공권·해외 렌터카·여행자보험 제외</li>
+          </ul>
+          <div class="cp-row">
+            <a class="cp-go cp-go--ghost" href="https://myrealt.rip/1H9SK35" target="_blank" rel="sponsored nofollow noopener">공식 혜택 받기 →</a>
+          </div>
+        </article>
+        <article class="cp-card cp-card--benefit">
+          <div class="cp-card-top"><span class="cp-kind">마이리얼트립 · 현대카드 · 유니온페이</span><span class="cp-until">~2026.12.31</span></div>
+          <h3 class="cp-name">현대카드 M포인트 · 유니온페이 할인</h3>
+          <ul class="cp-benefit-list">
+            <li><b>현대카드</b> — 15만 원 이상 결제 시 M포인트 5% 사용 (최대 1만 포인트)</li>
+            <li><b>유니온페이 프리미엄</b> — 17만 원 이상 10% 할인쿠폰 (기간 내 1회)</li>
+          </ul>
+          <div class="cp-row">
+            <a class="cp-go cp-go--ghost" href="https://myrealt.rip/1H9SK35" target="_blank" rel="sponsored nofollow noopener">공식 혜택 받기 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="cp-extra">
+      <p class="cp-group-label">추가 혜택 — 앱 첫 구매 코드 · Klook 공식 쿠폰함</p>
+      <div class="cp-extra-grid">
+          <article class="cp-card">
+            <div class="cp-card-top"><span class="cp-kind">클룩 · 앱 첫 구매</span><span class="cp-until">상시</span></div>
+            <h3 class="cp-name">앱 첫 구매 5% 할인</h3>
+            <p class="cp-cond">최대 10,000원 · 앱 전용 · 특가·단독 상품 제외 · 계정당 1회</p>
+            <div class="cp-row">
+              <code class="cp-code">BETTERONAPP</code>
+              <button type="button" class="cp-copy" data-copy="BETTERONAPP" aria-label="클룩 할인코드 BETTERONAPP 복사">복사</button>
+              <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+            </div>
+          </article>
+          <article class="cp-card">
+            <div class="cp-card-top"><span class="cp-kind">클룩 · 앱 첫 숙소 예약</span><span class="cp-until">상시</span></div>
+            <h3 class="cp-name">앱 첫 숙소 예약 5% 할인</h3>
+            <p class="cp-cond">앱 전용 · 첫 숙소 예약 · 일부 호텔 제외</p>
+            <div class="cp-row">
+              <code class="cp-code">HOTELONAPP</code>
+              <button type="button" class="cp-copy" data-copy="HOTELONAPP" aria-label="클룩 할인코드 HOTELONAPP 복사">복사</button>
+              <a class="cp-go" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">적용하러 가기 →</a>
+            </div>
+          </article>
+          <article class="cp-card cp-card--benefit">
+            <div class="cp-card-top"><span class="cp-kind">클룩 · 공식 쿠폰함 · 카드사 제휴</span><span class="cp-until">카드사별 ~2026.12.31</span></div>
+            <h3 class="cp-name">공식 쿠폰함 · 카드사 제휴 할인</h3>
+            <ul class="cp-benefit-list">
+              <li><b>KB국민·유니온페이·우리카드 등</b> 결제 수단별 할인 (카드사마다 최소 금액·결제 통화가 달라요)</li>
+              <li><b>상시 쿠폰팩·기획전</b>은 클룩 공식 프로모션 페이지에서 한 번에 확인</li>
+            </ul>
+            <div class="cp-row">
+              <a class="cp-go cp-go--ghost" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fdeals%2F" target="_blank" rel="sponsored nofollow noopener">공식 혜택 받기 →</a>
+            </div>
+          </article>
+      </div>
+    </div>
+
+    <p class="cp-foot"><b>사용 방법</b> — 코드를 복사한 뒤 클룩은 ‘프로필(앱 MY클룩) → 쿠폰’ 또는 결제 화면 ‘할인 수단 → 클룩 쿠폰코드’에, 마이리얼트립은 ‘프로필 → 쿠폰’에서 등록하세요. 쿠폰·코드는 1건당 1장만 적용되며 선착순 예산이 소진되면 기간 전에 종료될 수 있어요. 마이리얼트립 코드는 등록 후 7일 안에, 클룩 앱 코드(BETTERONAPP·HOTELONAPP)는 클룩 앱 결제에서만 사용할 수 있어요.</p>
+    <p class="affiliate-note">위 할인코드·혜택은 2026년 12월 23일 기준으로 클룩 공식 프로모션(klook.com/ko/deals)과 제휴 공지, 마이리얼트립 공식 쿠폰·결제 혜택 안내를 확인해 정리했습니다. 이 영역의 ‘적용하러 가기 →’·‘공식 혜택 받기 →’ 버튼은 클룩(Klook) 제휴 파트너 및 마이리얼트립 마케팅 파트너 활동의 일환으로 예약·구매 시 일정액의 수수료를 제공받습니다. 구매자에게 추가되는 금액은 없습니다.</p>
+  </section>
+
   <section class="picks wrap" id="picks" aria-labelledby="picks-title">
     <div class="picks-head">
       <div>
@@ -110,7 +456,7 @@
       <a href="https://www.amazon.com/dp/B0HX337THH" target="_blank" rel="noopener"><span class="qc-tag qc-tag--book">전자책</span>아마존 KDP 4권</a>
     </nav>
 
-    <a class="pick-main" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F11366-swiss-travel-rail-pass" target="_blank" rel="sponsored nofollow noopener">
+    <a class="pick-main" id="pick-europe" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F11366-swiss-travel-rail-pass" target="_blank" rel="sponsored nofollow noopener">
       <span class="pm-copy">
         <span class="pm-tag">여행 8호 · 클룩 제휴 · 지금 가장 많이 보는</span>
         <span class="pm-title">스위스 트래블 패스</span>
@@ -131,7 +477,7 @@
         </span>
         <span class="pk-price"><b>101,700원~</b><span class="pk-go">패스 보기 →</span></span>
       </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F2128-disney-resort-shang-hai%2F" target="_blank" rel="sponsored nofollow noopener">
+      <a class="pick" id="pick-shanghai" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F2128-disney-resort-shang-hai%2F" target="_blank" rel="sponsored nofollow noopener">
         <span class="pk-copy">
           <span class="pk-tag">여행 19호 · 클룩 제휴 · 상하이 디즈니 1일 티켓</span>
           <span class="pk-title">상하이 디즈니랜드 1일 입장권</span>
@@ -139,7 +485,7 @@
         </span>
         <span class="pk-price"><b>77,500원~</b><span class="pk-go">티켓 보기 →</span></span>
       </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1659-taipei-101-taipei%2F" target="_blank" rel="sponsored nofollow noopener">
+      <a class="pick" id="pick-taipei" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1659-taipei-101-taipei%2F" target="_blank" rel="sponsored nofollow noopener">
         <span class="pk-copy">
           <span class="pk-tag">여행 18호 · 클룩 제휴 · 타이베이 101 전망대</span>
           <span class="pk-title">타이베이 101 전망대 89층 티켓</span>
@@ -155,7 +501,7 @@
         </span>
         <span class="pk-price"><b>121,000원</b><span class="pk-go">티켓 보기 →</span></span>
       </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1329-kansai-railway-pass-lite%2F" target="_blank" rel="sponsored nofollow noopener">
+      <a class="pick" id="pick-kansai" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1329-kansai-railway-pass-lite%2F" target="_blank" rel="sponsored nofollow noopener">
         <span class="pk-copy">
           <span class="pk-tag">여행 17호 · 클룩 제휴 · 간사이 레일웨이 패스</span>
           <span class="pk-title">간사이 레일웨이 패스 라이트 (구 쓰루패스)</span>
@@ -219,7 +565,7 @@
         </span>
         <span class="pk-price"><b>180,200원~</b><span class="pk-go">패스 7 보기 →</span></span>
       </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F25300-teamlab-planets-toyosu-tokyo-ticket%2F" target="_blank" rel="sponsored nofollow noopener">
+      <a class="pick" id="pick-tokyo" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F25300-teamlab-planets-toyosu-tokyo-ticket%2F" target="_blank" rel="sponsored nofollow noopener">
         <span class="pk-copy">
           <span class="pk-tag">여행 13호 · 클룩 제휴 · 도쿄 팀랩 비교</span>
           <span class="pk-title">팀랩 플래닛 도쿄 vs 팀랩 보더리스</span>
@@ -291,7 +637,7 @@
         </span>
         <span class="pk-price"><b>1일 69,300원~</b><span class="pk-go">클룩에서 보기 →</span></span>
       </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F11328-sunset-cocktail-dinner-the-emperor-cruise-nha-trang" target="_blank" rel="sponsored nofollow noopener">
+      <a class="pick" id="pick-vietnam" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F11328-sunset-cocktail-dinner-the-emperor-cruise-nha-trang" target="_blank" rel="sponsored nofollow noopener">
         <span class="pk-copy">
           <span class="pk-tag">여행 5호 · 클룩 제휴</span>
           <span class="pk-title">나트랑 엠퍼러 선셋 디너 크루즈</span>
@@ -422,9 +768,9 @@
     <nav class="crumbs" aria-label="현재 위치">
       <a href="index.html">코넨네 툴킷</a><span>/</span>여행 패스 계산기
     </nav>
-    <p class="eyebrow">TOOL 01 — 오사카 주유패스</p>
-    <h1 class="display">그 패스, 사도<br>본전 뽑을까?</h1>
-    <p class="lead">이번 여행에 갈 곳만 체크해 보세요. 단품으로 따로 사는 값과 패스 가격을 나란히 놓고, 차액이 얼마인지 바로 계산합니다.</p>
+    <p class="eyebrow">TOOL 01 — 오사카 주유패스 · 여행 패스 특가</p>
+    <h1 class="display">여행 패스 특가, 사도<br>본전 뽑을까?</h1>
+    <p class="lead">이번 여행에 갈 곳만 체크해 보세요. 클룩 할인코드·마이리얼트립 할인코드로 여행 패스 특가를 챙겨 사는 값과 단품으로 따로 사는 값을 나란히 놓고, 차액이 얼마인지 바로 계산합니다.</p>
     <p class="meta-line"><span>요금 확인 2026년 12월 17일</span><span>오사카 주유패스 공식 사이트·클룩 판매가 기준</span><span>성인 1인</span></p>
   </div>
 
@@ -855,6 +1201,10 @@
         <summary>패스로 간사이공항 전철도 탈 수 있나요?</summary>
         <p class="a">일반 1일·2일권으로는 안 됩니다. 공항 이동까지 패스로 해결하려면 간사이공항판 28시간권(5,300엔)을 봐야 하는데, 간사이공항에서 난바 방향 편도 1회만 포함이고 반대 방향은 포함되지 않습니다.</p>
       </details>
+      <details>
+        <summary>클룩·마이리얼트립 할인코드는 어디서 확인하나요?</summary>
+        <p class="a">2026년 12월 23일 확인 기준으로 이 페이지 상단의 ‘클룩·마이리얼트립 실시간 할인코드 &amp; 쿠폰 모음’에 정리했습니다. 클룩은 전 상품 2,000원(5만 원 이상)·3,000원(10만 원 이상)·7,000원(20만 원 이상) 코드와 도쿄·상하이 디즈니, 유럽 투어, 렌터카 전용 코드가 12월 31일까지이며, 마이리얼트립은 해외 투어·티켓 2,000~6,000원, 해외 숙소 1,000~3,000원 코드가 12월 31일까지입니다. 선착순 예산 소진 시 조기 종료될 수 있습니다.</p>
+      </details>
     </div>
   </section>
 
@@ -1039,5 +1389,59 @@
   </div>
 </footer>
 <script src="assets/travel.js" defer></script>
+<div id="coupons-toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  var toast = document.getElementById("coupons-toast");
+  var timer = null;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("is-on");
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove("is-on"); }, 1800);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".cp-copy"));
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.getAttribute("data-copy") || "";
+      copyText(code, function (ok) {
+        if (!ok) {
+          showToast("복사가 안 되면 코드를 길게 눌러 직접 복사해 주세요");
+          return;
+        }
+        btn.textContent = "복사됨 ✓";
+        btn.classList.add("is-copied");
+        showToast("복사됨! 결제 화면에서 붙여넣어 주세요");
+        setTimeout(function () {
+          btn.textContent = "복사";
+          btn.classList.remove("is-copied");
+        }, 1600);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
