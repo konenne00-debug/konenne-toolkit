@@ -134,9 +134,6 @@ def main() -> None:
     start = jan1 - dt.timedelta(days=(jan1.weekday() + 1) % 7)
     meta["week_number"] = (d0 - start).days // 7 + 1
     meta["week_label"] = f"{d0.year}년 {meta['week_number']}주차"
-    meta["four_week_from"] = (d0 - dt.timedelta(days=21)).isoformat()
-    _today = dt.datetime.now(KST).date()
-    meta["dday"] = max(0, (dt.date.fromisoformat(meta["next_week_start"]) - _today).days)
 
     models = fetched["models"]
     category = fetched["category"]
@@ -271,11 +268,6 @@ def main() -> None:
     f["first_eng_nori_answered"] = first_stats["eng"]["answered"] + first_stats["nori"]["answered"]
     f["first_eng_nori_schoolname"] = first_stats["eng"]["yuchi"] + first_stats["nori"]["nori"]
     f["contrast"] = {"ink_paper": 15.02, "seal_paper": 5.1, "ink_soft_paper": 8.12, "muted_paper": 4.78}
-    f["eng_pct"] = round(100 * f["eng_yuchiwon"] / f["eng_names"]) if f["eng_names"] else 0
-    f["forest_pct"] = round(100 * f["forest_yuchiwon"] / f["forest_names"]) if f["forest_names"] else 0
-    f["mont_pct"] = round(100 * f["mont_yuchiwon"] / f["mont_names"]) if f["mont_names"] else 0
-    f["refund_year"] = 1545000 * 12  # 교육부 2024 유아 사교육비 시험조사 — 영어학원(영어유치원) 월평균 154만 5천원 × 12
-    f["refund_year_label"] = f"{f['refund_year']:,}"
 
     for g in ["eng", "nori", "intl", "forest", "mont", "trust", "other"]:
         f[g + "_qs"] = [q["slug"] for q in qs_of(g)]
@@ -297,67 +289,13 @@ def main() -> None:
             "top_names": [t["name"] for q in qs for t in q["top"][:6]][:8],
         })
 
-    # ---------- 영어학원 카테고리 교차 확인 (같은 주) ----------
-    with open(os.path.join(DATA_DIR, "crosscheck.json"), "r", encoding="utf-8") as fh:
-        xraw = json.load(fh)
-    xqs = xraw["questions"]
-    nymap = {r["name"].lower(): r for r in names_list}
-    union: dict[str, dict] = {}
-    for qi, q in enumerate(xqs):
-        for t in q["top"]:
-            r = nymap.get(t["name"].lower())
-            if r is not None:
-                union.setdefault(r["name"], {})[qi] = [t["mentions"], t["models"]]
-    for nm, d in union.items():
-        nymap[nm.lower()]["x"] = {"yc": d.get(0), "hr": d.get(1), "sc": d.get(2)}
-    young = xqs[0]
-    overlap_young = []
-    for t in young["top"]:
-        r = nymap.get(t["name"].lower())
-        if r is not None:
-            overlap_young.append({"name": r["name"], "slug": r["slug"], "mentions": t["mentions"], "models": t["models"],
-                                  "our_mentions": r["mentions"], "our_class": r["class_label"]})
-    eng_first = [r["top"][0] for q in qs_of("eng") for r in q["responses"] if r["top"]]
-    top3 = [r["name"] for r in f["eng_top_recs"][:3]]
-    top3_hits = sum(1 for n in eng_first if any(t.lower() in n.lower() for t in top3))
-    acad_names = [t["name"] for q in xqs for t in q["top"]]
-    x = {
-        "week": xraw["week_start"],
-        "category": xraw["category"],
-        "route": xraw["route"],
-        "questions": xqs,
-        "q_young": {"slug": young["slug"], "text": young["text"], "n_entities": young["n_entities"]},
-        "q_high": {"slug": xqs[1]["slug"], "text": xqs[1]["text"], "n_entities": xqs[1]["n_entities"]},
-        "q_mid": {"slug": xqs[2]["slug"], "text": xqs[2]["text"], "n_entities": xqs[2]["n_entities"]},
-        "acad_entities": [q["n_entities"] for q in xqs],
-        "acad_answered": [q["n_answered"] for q in xqs],
-        "overlap_young": overlap_young,
-        "overlap_young_n": len(overlap_young),
-        "overlap_young_names": ", ".join(o["name"] for o in overlap_young),
-        "union_n": len(union),
-        "union_names": sorted(union.keys()),
-        "yuchi_word_count": len({n for n in acad_names if ("유치원" in n or "놀이학교" in n)}),
-        "eng_first_n": len(eng_first),
-        "eng_top3": top3,
-        "eng_top3_hits": top3_hits,
-        "eng_top3_in_academy": [t for t in top3 if any(t.lower() in u.lower() for u in union)],
-    }
-    x_slugs = {"yc": young["slug"], "hr": xqs[1]["slug"], "sc": xqs[2]["slug"]}
-    x_texts = {"yc": young["text"], "hr": xqs[1]["text"], "sc": xqs[2]["text"]}
-
-
     # ---------- Jinja ------------------------------------------------------
     env = Environment(loader=FileSystemLoader(TPL_DIR), autoescape=select_autoescape(["html", "xml"]),
                       trim_blocks=True, lstrip_blocks=True)
-    with open(os.path.join(APP_DIR, "static", "style.css"), "r", encoding="utf-8") as fh:
-        CSS_TEXT = fh.read()
-    N_PAGES = 1 + 1 + len(names_list) + 1 + len(questions) + 1 + 1 + 1  # 홈·이름 목록·이름·질문 목록·질문·환불·근거·주소 지도
     env.globals.update({
         "site_base": SITE_BASE, "site_short": SITE_SHORT, "genrank_q": genrank_q, "genrank_c": genrank_c,
         "genrank_e": genrank_e, "naver_map": naver_map, "kakao_map": kakao_map, "official": OFFICIAL,
         "CLASS_LABEL": CLASS_LABEL, "GROUP_LABEL": GROUP_LABEL,
-        "css": CSS_TEXT, "x": x, "x_slugs": x_slugs, "x_texts": x_texts,
-        "n_pages": N_PAGES, "dday": meta["dday"],
     })
 
     import make_og  # noqa: E402
@@ -383,10 +321,8 @@ def main() -> None:
     og("about", kicker="계산법 · 공식 자료 · 한계", title="이 판정의 근거", sub="유아교육법 제28조의2 · 교육부 카드뉴스 · 유치원알리미", footer=f"출처: GenRank.com · {SITE_SHORT}/about/")
 
     pages = []
-    page_rows = []
-    import html as _htmlmod
 
-    def render(tpl, ctx, out_path, canonical_path, og_name, index=True):
+    def render(tpl, ctx, out_path, canonical_path, og_name):
         out_file = os.path.join(APP_DIR, out_path)
         os.makedirs(os.path.dirname(out_file), exist_ok=True)
         depth = out_path.count("/")
@@ -398,17 +334,11 @@ def main() -> None:
         with open(out_file, "w", encoding="utf-8") as fh:
             fh.write(html)
         pages.append(canonical_path)
-        if index:
-            mt = re.search(r"<title>(.*?)</title>", html, re.S)
-            md = re.search(r'<meta name="description" content="([^"]*)"', html)
-            mo = re.search(r'<meta property="og:image" content="([^"]*)"', html)
-            page_rows.append({
-                "path": canonical_path,
-                "href": canonical_path.lstrip("/") + ("index.html" if canonical_path.endswith("/") else ""),
-                "title": _htmlmod.unescape(mt.group(1)).strip() if mt else "",
-                "desc": _htmlmod.unescape(md.group(1)).strip() if md else "",
-                "og": (mo.group(1) if mo else "").replace(SITE_BASE + "/", ""),
-            })
+
+    # home
+    render("home.html", {"f": f, "groups": group_summary, "names_top": names_list[:24], "questions": questions,
+                         "category": category, "q_by_slug": {q["slug"]: q for q in questions}},
+           "index.html", "/", "home")
 
     # names list
     render("names.html", {"f": f, "by_class": by_class, "names_list": names_list, "classes": CLASS_ORDER},
@@ -451,19 +381,6 @@ def main() -> None:
     render("about.html", {"f": f, "models": models, "category": category, "questions": questions},
            "about/index.html", "/about/", "about")
 
-    # home — 쪽별 제목·공유 그림 표본(검색 노출 근거)을 넣어 마지막에 만든다
-    def _find(path_prefix):
-        return next((p for p in page_rows if p["path"].startswith(path_prefix)), None)
-
-    sample_prefixes = ["/names/", "/n/rise-영어유치원/", "/n/폴리어학원/", "/n/서강-slp/", "/q/care-childcare-transactional-english-kindergarten/", "/refund/", "/about/"]
-    page_samples = [p for p in (_find(pre) for pre in sample_prefixes) if p]
-    render("home.html", {"f": f, "groups": group_summary, "names_top": names_list[:24], "questions": questions,
-                         "category": category, "q_by_slug": {q["slug"]: q for q in questions},
-                         "page_samples": page_samples},
-           "index.html", "/", "home")
-    page_rows.sort(key=lambda p: p["path"])
-    render("pages.html", {"f": f, "page_rows": page_rows}, "pages/index.html", "/pages/", "about")
-
     # 404
     with open(os.path.join(APP_DIR, "404.html"), "w", encoding="utf-8") as fh:
         fh.write(f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -490,11 +407,10 @@ def main() -> None:
 
     # browser index (names + questions)
     idx = [{"n": r["name"], "s": r["slug"], "c": r["class"], "l": r["class_label"], "m": r["mentions"], "e": r.get("eslug", ""),
-            "a": r.get("x"), "w": meta["week_start"],
             "q": [{"s": x["slug"], "t": x["text"], "m": x["mentions"], "d": x["models"]} for x in r["qs"]]} for r in names_list]
     with open(os.path.join(DATA_DIR, "names_index.json"), "w", encoding="utf-8") as fh:
         json.dump(idx, fh, ensure_ascii=False, separators=(",", ":"))
-    site = {"meta": meta, "findings": f, "groups": group_summary, "category": category, "crosscheck": x,
+    site = {"meta": meta, "findings": f, "groups": group_summary, "category": category,
             "questions": [{"slug": q["slug"], "text": q["text"], "group": q["group"], "group_label": q["group_label"],
                            "n_answered": q["n_answered"], "n_ask": q["n_ask"], "n_entities": q["n_entities"]} for q in questions]}
     with open(os.path.join(DATA_DIR, "site.json"), "w", encoding="utf-8") as fh:
