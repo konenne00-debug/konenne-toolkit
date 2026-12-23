@@ -1410,10 +1410,11 @@ label.adm-check input { width: 20px; height: 20px; accent-color: var(--amber); f
 
 @media (max-width: 639px) {
   .cm-avatar { width: 36px; height: 36px; border-radius: 8px; }
-  .prof-avatar-box { width: 100%; flex-direction: row; align-items: flex-start; gap: 10px; }
-  .prof-avatar { width: 80px; height: 80px; }
-  .prof-avatar-btns { flex: 1 1 0; }
-  .prof-avatar-note { flex-basis: 100%; }
+  .prof-avatar-box { width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .prof-avatar { width: 76px; height: 76px; flex: 0 0 auto; }
+  .prof-avatar-btns { flex: 1 1 180px; min-width: 0; }
+  .prof-avatar-btns .btn { flex: 1 1 auto; white-space: nowrap; }
+  .prof-avatar-note { flex: 1 1 100%; }
   .pf-big { width: 132px; height: 132px; }
   .chat-login-card .btn { width: 100%; }
 }
@@ -5946,6 +5947,7 @@ label.adm-check input { width: 20px; height: 20px; accent-color: var(--amber); f
 
   function setProfState(t) { var el = $('profState'); if (el) el.textContent = t || ''; }
   function chatAvatarNote(t) { var el = $('profAvatarNote'); if (el) el.textContent = t || ''; }
+  function avatarNoteDef() { var c = chatCfg(); return '정사각 크롭 · ' + c.avatarMaxDim + '×' + c.avatarMaxDim + ' · WebP(≤' + Math.round(c.avatarMaxBytes / 1024) + 'KB) 자동 압축'; }
 
   function charSave() {
     if (!auth.session) return Promise.resolve(false);
@@ -5990,6 +5992,7 @@ label.adm-check input { width: 20px; height: 20px; accent-color: var(--amber); f
     auth.formId = found.id;
     loadDraftFromCur();
     charCacheSave();
+    chatAvatarNote(avatarNoteDef());
     renderChatShell();
     toast('🎭 「' + found.nickname + '」(으)로 전환했다');
   }
@@ -5999,6 +6002,7 @@ label.adm-check input { width: 20px; height: 20px; accent-color: var(--amber); f
     auth.draft = { nickname: '', trait: 'human', bio: '', avatar_url: '' };
     var row = $('profUrlRow'); if (row) row.hidden = true;
     var panel = $('chatProfile'); if (panel) panel.open = true;
+    chatAvatarNote(avatarNoteDef());
     renderProfilePanel();
     var n = $('profNick'); if (n) { try { n.focus(); } catch (e) {} }
     toast('새 캐릭터를 입력하고 [새 캐릭터 저장]을 눌러라');
@@ -6009,6 +6013,7 @@ label.adm-check input { width: 20px; height: 20px; accent-color: var(--amber); f
     auth.draft = { nickname: NPC_JAESIK.nickname, trait: NPC_JAESIK.trait, bio: NPC_JAESIK.bio, avatar_url: '' };
     var row = $('profUrlRow'); if (row) row.hidden = true;
     var panel = $('chatProfile'); if (panel) panel.open = true;
+    chatAvatarNote(avatarNoteDef());
     renderProfilePanel();
     toast('🧔 공식 NPC 이재식 템플릿을 채웠다 — 인장을 올리고 [새 캐릭터 저장]을 누르라');
   }
