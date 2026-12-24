@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/numberboard.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,329 +64,378 @@
 
 <main id="main">
 
-  <section class="picks wrap" id="picks" aria-labelledby="picks-title">
-    <div class="picks-head">
-      <div>
-        <p class="eyebrow">TODAY'S PICKS · 2026.12.23 기준</p>
-        <h2 class="h2 picks-title" id="picks-title">오늘 바로 눌러 볼 <em>여행 패스·투어</em></h2>
-      </div>
-      <p class="picks-lead">여행 패스·투어 27개, 겨울 꿀템, 전자책을 맨 앞에 모았습니다. <a href="travel-pass.html">여행 패스 계산기 →</a></p>
+  <section class="nb wrap" id="picks" aria-labelledby="picks-title" data-mode="top5">
+    <div class="nb-head">
+      <p class="eyebrow">1-SECOND DIRECT · 번호표 01~42</p>
+      <h2 class="h2 nb-title" id="picks-title">번호 하나로 <em>바로 예약·구매</em></h2>
+      <p class="nb-lead">Top 5 먼저 · 검색하면 42개 전체에서 찾아 예약·구매 페이지로 바로 넘어갑니다.</p>
     </div>
 
-    <nav class="quickcta" aria-label="겨울 꿀템·전자책 바로가기">
-      <a href="https://link.coupang.com/a/jBE83DVBDw" target="_blank" rel="sponsored nofollow noopener"><span class="qc-tag">꿀템</span>리보아 담요 <b>42,600원</b></a>
-      <a href="https://naver.me/5Yo3DCIF" target="_blank" rel="sponsored nofollow noopener"><span class="qc-tag">꿀템</span>오아 가습기 <b>82,000원</b></a>
-      <a href="https://naver.me/52afXDuV" target="_blank" rel="sponsored nofollow noopener"><span class="qc-tag">꿀템</span>신일 온풍기 <b>139,000원</b></a>
-      <a href="https://link.coupang.com/a/jA8p2JLw8y" target="_blank" rel="sponsored nofollow noopener"><span class="qc-tag">꿀템</span>홈플래닛 히터 <b>49,990원</b></a>
-      <a href="https://payhip.com/konennestudio" target="_blank" rel="noopener"><span class="qc-tag qc-tag--book">전자책</span>컬러링북 <b>$4.99~</b></a>
-      <a href="https://payhip.com/b/AgPBw" target="_blank" rel="noopener"><span class="qc-tag qc-tag--book">템플릿</span>프리랜서 정산·AI <b>$9.99</b></a>
-      <a href="https://www.amazon.com/dp/B0HX337THH" target="_blank" rel="noopener"><span class="qc-tag qc-tag--book">전자책</span>아마존 KDP 4권</a>
+    <form class="nb-search" role="search" action="#picks">
+      <input class="nb-input" id="nb-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="번호·상품명 검색 (예: 1, 상하이, 디즈니, 가습기)" aria-label="번호 또는 상품명 검색">
+      <button type="button" class="nb-clear" aria-label="검색어 지우기">✕</button>
+    </form>
+
+    <div class="nb-tabs" role="tablist" aria-label="상품 분류">
+      <button type="button" class="nb-tab" role="tab" aria-selected="true" data-tab="all">전체 <span class="nb-cnt">42</span></button>
+      <button type="button" class="nb-tab" role="tab" aria-selected="false" data-tab="travel">여행 투어·패스 <span class="nb-cnt">24</span></button>
+      <button type="button" class="nb-tab" role="tab" aria-selected="false" data-tab="deal">여행·겨울 꿀템 <span class="nb-cnt">18</span></button>
+    </div>
+
+    <p class="nb-count" id="nb-count" aria-live="polite">Top 5 · 번호를 누르면 바로 열려요</p>
+
+    <div class="nb-list" id="nb-list">
+      <a class="nb-card" id="pick-shanghai-independence" data-n="01" data-cat="travel" data-key="상하이 임시정부 독립운동 투어 성인 85,000원 마이리얼트립 여행 22호 상하이 임시정부 독립운동 유적지탐방 지식가이드 투어 한국어" href="https://myrealt.rip/1KsFB31" target="_blank" rel="sponsored nofollow noopener" aria-label="01번 상하이 임시정부 독립운동 투어 · 성인 85,000원 · 바로 예약">
+        <span class="nb-no" aria-hidden="true">01</span>
+        <span class="nb-copy">
+          <span class="nb-name">상하이 임시정부 독립운동 투어</span>
+          <span class="nb-meta"><span class="nb-src">여행 22호 · 마이리얼트립</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">성인 85,000원</b><span class="nb-dot" aria-hidden="true">·</span>한국어 가이드 · 09:30~17:30 · 월·수 휴무 · 최소 4명 · 후기 49(4.5)</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-otaru" data-n="02" data-cat="travel" data-key="삿포로&amp;오타루 5코스 일일 투어 성인 72,417원 마이리얼트립 여행 21호 삿포로 오타루 홋카이도 5코스 일일 투어" href="https://myrealt.rip/1KfBP7e" target="_blank" rel="sponsored nofollow noopener" aria-label="02번 삿포로&amp;오타루 5코스 일일 투어 · 성인 72,417원 · 바로 예약">
+        <span class="nb-no" aria-hidden="true">02</span>
+        <span class="nb-copy">
+          <span class="nb-name">삿포로&amp;오타루 5코스 일일 투어</span>
+          <span class="nb-meta"><span class="nb-src">여행 21호 · 마이리얼트립</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">성인 72,417원</b><span class="nb-dot" aria-hidden="true">·</span>늦은출발·1명도출발 · 오타루 자유 3시간 30분 · 운하 라이트업 · 평점 4.8</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-sapporo" data-n="03" data-cat="travel" data-key="삿포로 비에이·닝구르 버스투어 99,000원~ 마이리얼트립 여행 20호 삿포로 비에이 닝구르테라스 버스투어 흰그림자투어 홋카이도" href="https://myrealt.rip/1KL5Vaa" target="_blank" rel="sponsored nofollow noopener" aria-label="03번 삿포로 비에이·닝구르 버스투어 · 99,000원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">03</span>
+        <span class="nb-copy">
+          <span class="nb-name">삿포로 비에이·닝구르 버스투어</span>
+          <span class="nb-meta"><span class="nb-src">여행 20호 · 마이리얼트립</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">99,000원~</b><span class="nb-dot" aria-hidden="true">·</span>흰그림자투어 · 닝구르테라스 라이트업 50분 · 09:30~20:00 · 평점 4.7</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-shanghai-dpa" data-n="04" data-cat="travel" data-key="상하이 디즈니 DPA (프리미엄 패스) 101,700원~ 클룩 여행 19호 상하이 디즈니랜드 Disney DPA 프리미엄 패스" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F226376-shanghai-disneyland-disney-premier-access%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="04번 상하이 디즈니 DPA (프리미엄 패스) · 101,700원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">04</span>
+        <span class="nb-copy">
+          <span class="nb-name">상하이 디즈니 DPA (프리미엄 패스)</span>
+          <span class="nb-meta"><span class="nb-src">여행 19호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">101,700원~</b><span class="nb-dot" aria-hidden="true">·</span>DPA 3개 101,700원부터 · 6개 191,300원부터 · 주토피아는 6개부터 · 평점 4.8</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-shanghai" data-n="05" data-cat="travel" data-key="상하이 디즈니 1일 입장권 77,500원~ 클룩 여행 19·16호 상하이 디즈니랜드 Disney 1일 티켓 입장권 겨울 축제 무비자" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F2128-disney-resort-shang-hai%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="05번 상하이 디즈니 1일 입장권 · 77,500원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">05</span>
+        <span class="nb-copy">
+          <span class="nb-name">상하이 디즈니 1일 입장권</span>
+          <span class="nb-meta"><span class="nb-src">여행 19·16호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">77,500원~</b><span class="nb-dot" aria-hidden="true">·</span>10% 할인 77,500원부터 · 무료 취소 87,100원~ · 날짜별 87,500~130,300원 · 겨울 축제</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-taipei" data-n="06" data-cat="travel" data-key="타이베이 101 전망대 (89층·460) 19,800원~ 클룩 여행 18호 타이베이 101 전망대 89층 스카이라인 460" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1659-taipei-101-taipei%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="06번 타이베이 101 전망대 (89층·460) · 19,800원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">06</span>
+        <span class="nb-copy">
+          <span class="nb-name">타이베이 101 전망대 (89층·460)</span>
+          <span class="nb-meta"><span class="nb-src">여행 18호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">19,800원~</b><span class="nb-dot" aria-hidden="true">·</span>89층 19,800원~ · 스카이라인 460 121,000원 · 88층 댐퍼 · 평점 4.7</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-kansai" data-n="07" data-cat="travel" data-key="간사이 레일웨이 패스 라이트 39,000원~ 클룩 여행 17호 간사이 오사카 교토 고베 나라 히메지 와카야마 레일웨이 패스 라이트 쓰루패스" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1329-kansai-railway-pass-lite%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="07번 간사이 레일웨이 패스 라이트 · 39,000원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">07</span>
+        <span class="nb-copy">
+          <span class="nb-name">간사이 레일웨이 패스 라이트</span>
+          <span class="nb-meta"><span class="nb-src">여행 17호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">39,000원~</b><span class="nb-dot" aria-hidden="true">·</span>2일 39,000원 · 3일 48,800원 · 오사카·교토·고베·나라·히메지·와카야마 · 평점 4.8</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-kansai-wide" data-n="08" data-cat="travel" data-key="JR 간사이 와이드 패스 5일 97,900원 클룩 여행 17호 JR 서일본 간사이 와이드 패스 5일 오사카" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F3277-5-day-kansai-wide-area-jr-pass%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="08번 JR 간사이 와이드 패스 5일 · 97,900원 · 바로 예약">
+        <span class="nb-no" aria-hidden="true">08</span>
+        <span class="nb-copy">
+          <span class="nb-name">JR 간사이 와이드 패스 5일</span>
+          <span class="nb-meta"><span class="nb-src">여행 17호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">97,900원</b><span class="nb-dot" aria-hidden="true">·</span>하루 19,580원 · JR 특급·신쾌속 무제한 · 오카야마·아마노하시다테·시라하마 · 평점 4.8</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-hokkaido-jr" data-n="09" data-cat="travel" data-key="홋카이도 JR 패스·노보리베쓰 182,600원 / 83,000원 클룩 여행 15호 홋카이도 JR 패스 삿포로 노보리베쓰 후라노 레일패스 5일 4일" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F3067-jr-hokkaido-rail-pass-jr-pass%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="09번 홋카이도 JR 패스·노보리베쓰 · 182,600원 / 83,000원 · 바로 예약">
+        <span class="nb-no" aria-hidden="true">09</span>
+        <span class="nb-copy">
+          <span class="nb-name">홋카이도 JR 패스·노보리베쓰</span>
+          <span class="nb-meta"><span class="nb-src">여행 15호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">182,600원 / 83,000원</b><span class="nb-dot" aria-hidden="true">·</span>5일 홋카이도 전역 182,600원 · 노보리베쓰 4일 83,000원 · 4.9점</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-usj-express" data-n="10" data-cat="travel" data-key="USJ 익스프레스 패스 4·7 122,500원~ 클룩 여행 14호 USJ 익스프레스 패스 유니버설 스튜디오 오사카 4 7 트램카 미니언" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F3407-universal-studios-japan-express-pass-osaka%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="10번 USJ 익스프레스 패스 4·7 · 122,500원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">10</span>
+        <span class="nb-copy">
+          <span class="nb-name">USJ 익스프레스 패스 4·7</span>
+          <span class="nb-meta"><span class="nb-src">여행 14호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">122,500원~</b><span class="nb-dot" aria-hidden="true">·</span>패스 4 122,500원 · 패스 7 180,200원 · 슈퍼 닌텐도 월드 확약 · 입장권 별도</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-tokyo" data-n="11" data-cat="travel" data-key="팀랩 플래닛 도쿄 43,200원 클룩 여행 13호 팀랩 플래닛 도쿄 teamlab planets 토요스" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F25300-teamlab-planets-toyosu-tokyo-ticket%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="11번 팀랩 플래닛 도쿄 · 43,200원 · 바로 예약">
+        <span class="nb-no" aria-hidden="true">11</span>
+        <span class="nb-copy">
+          <span class="nb-name">팀랩 플래닛 도쿄</span>
+          <span class="nb-meta"><span class="nb-src">여행 13호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">43,200원</b><span class="nb-dot" aria-hidden="true">·</span>08:00~22:00 · 팀랩 보더리스보다 3,100원 비쌈 · 취소 불가</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-teamlab-borderless" data-n="12" data-cat="travel" data-key="팀랩 보더리스 입장 패스 40,100원 클룩 여행 13호 팀랩 보더리스 도쿄 teamlab borderless 아자부다이" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F20707-teamlab-borderless-admission-ticket-tokyo%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="12번 팀랩 보더리스 입장 패스 · 40,100원 · 바로 예약">
+        <span class="nb-no" aria-hidden="true">12</span>
+        <span class="nb-copy">
+          <span class="nb-name">팀랩 보더리스 입장 패스</span>
+          <span class="nb-meta"><span class="nb-src">여행 13호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">40,100원</b><span class="nb-dot" aria-hidden="true">·</span>아자부다이 힐즈 · 08:30~21:00 · 일반가 43,200→40,100원 · 변경 가능</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-shibuya-sky" data-n="13" data-cat="travel" data-key="시부야 스카이 전망대 22,000원 클룩 여행 12호 시부야 스카이 도쿄 전망대" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F70672-shibuya-sky-tokyo%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="13번 시부야 스카이 전망대 · 22,000원 · 바로 예약">
+        <span class="nb-no" aria-hidden="true">13</span>
+        <span class="nb-copy">
+          <span class="nb-name">시부야 스카이 전망대</span>
+          <span class="nb-meta"><span class="nb-src">여행 12호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">22,000원</b><span class="nb-dot" aria-hidden="true">·</span>229m 옥상 루프탑 · 10:00~22:30 · 롯폰기 힐즈보다 10,200원 비쌈</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-roppongi" data-n="14" data-cat="travel" data-key="롯폰기 힐즈 도쿄 시티뷰 11,800원~ 클룩 여행 12호 롯폰기 힐즈 도쿄 시티뷰 전망대 도쿄 타워" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F15762-roppongi-hills-observatory-deck-tokyo%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="14번 롯폰기 힐즈 도쿄 시티뷰 · 11,800원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">14</span>
+        <span class="nb-copy">
+          <span class="nb-name">롯폰기 힐즈 도쿄 시티뷰</span>
+          <span class="nb-meta"><span class="nb-src">여행 12호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">11,800원~</b><span class="nb-dot" aria-hidden="true">·</span>52층 실내 · 도쿄 타워 정면 뷰 · 연말 캠페인 19% 할인</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-tokyo-disney" data-n="15" data-cat="travel" data-key="도쿄 디즈니 1일 패스포트 74,200원~ 클룩 여행 11호 도쿄 디즈니랜드 디즈니씨 1일 패스포트 랜드 씨" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F695-tokyo-disney-resort-1-day-pass-tokyo" target="_blank" rel="sponsored nofollow noopener" aria-label="15번 도쿄 디즈니 1일 패스포트 · 74,200원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">15</span>
+        <span class="nb-copy">
+          <span class="nb-name">도쿄 디즈니 1일 패스포트</span>
+          <span class="nb-meta"><span class="nb-src">여행 11호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">74,200원~</b><span class="nb-dot" aria-hidden="true">·</span>12/25 103,300원 vs 1/6 74,200원 · 15일 전 무료 취소 · 스마트폰 QR</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-europe" data-n="16" data-cat="travel" data-key="스위스 트래블 패스 3일 389,900원~ 클룩 여행 10·8호 스위스 트래블 패스 유레일 기차 유럽 3일 4일 8일 15일" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F11366-swiss-travel-rail-pass" target="_blank" rel="sponsored nofollow noopener" aria-label="16번 스위스 트래블 패스 · 3일 389,900원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">16</span>
+        <span class="nb-copy">
+          <span class="nb-name">스위스 트래블 패스</span>
+          <span class="nb-meta"><span class="nb-src">여행 10·8호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">3일 389,900원~</b><span class="nb-dot" aria-hidden="true">·</span>기차·버스·유람선 무제한 · 박물관 500곳 무료 · 융프라우요흐 25% · 3~15일</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-jungfraujoch" data-n="17" data-cat="travel" data-key="융프라우요흐 티켓 성인 324,100원~ 클룩 여행 9호 융프라우요흐 그린델발트 융프라우 유럽의 지붕 스위스 아이거" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F84853-jungfraujoch-top-europe-train-ticket-interlaken" target="_blank" rel="sponsored nofollow noopener" aria-label="17번 융프라우요흐 티켓 · 성인 324,100원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">17</span>
+        <span class="nb-copy">
+          <span class="nb-name">융프라우요흐 티켓</span>
+          <span class="nb-meta"><span class="nb-src">여행 9호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">성인 324,100원~</b><span class="nb-dot" aria-hidden="true">·</span>그린델발트 출발 · 유럽의 지붕 3,454m · 아이거 익스프레스 · 패스 소지자 25%</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-jungfrau-pass" data-n="18" data-cat="travel" data-key="융프라우 트래블 패스 3~8일 겨울 3일 257,200원~ 클룩 여행 9호 융프라우 트래블 패스 지역 패스 그린델발트 인터라켄 스위스" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F117235-jungfrau-travel-pass" target="_blank" rel="sponsored nofollow noopener" aria-label="18번 융프라우 트래블 패스 3~8일 · 겨울 3일 257,200원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">18</span>
+        <span class="nb-copy">
+          <span class="nb-name">융프라우 트래블 패스 3~8일</span>
+          <span class="nb-meta"><span class="nb-src">여행 9호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">겨울 3일 257,200원~</b><span class="nb-dot" aria-hidden="true">·</span>인터라켄~그린델발트·라우터브루넨·뮈렌 무제한 · 융프라우요흐 연결권 50%</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-usj-studio" data-n="19" data-cat="travel" data-key="USJ 스튜디오 패스 1일 69,300원~ 클룩 여행 7호 USJ 스튜디오 패스 유니버설 스튜디오 재팬 오사카 입장권" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F46604-universal-studios-japan-e-ticket-osaka-qr-code-direct-entry" target="_blank" rel="sponsored nofollow noopener" aria-label="19번 USJ 스튜디오 패스 · 1일 69,300원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">19</span>
+        <span class="nb-copy">
+          <span class="nb-name">USJ 스튜디오 패스</span>
+          <span class="nb-meta"><span class="nb-src">여행 7호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">1일 69,300원~</b><span class="nb-dot" aria-hidden="true">·</span>오사카 · QR 바로 입장 · 후기 4.8(92.2K)</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-bali" data-n="20" data-cat="travel" data-key="클룩 발리 패스 62,900원~ 클룩 여행 6호 클룩 발리 패스 인도네시아 워터봄 바투르산 래프팅" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F68512-bali-pass" target="_blank" rel="sponsored nofollow noopener" aria-label="20번 클룩 발리 패스 · 62,900원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">20</span>
+        <span class="nb-copy">
+          <span class="nb-name">클룩 발리 패스</span>
+          <span class="nb-meta"><span class="nb-src">여행 6호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">62,900원~</b><span class="nb-dot" aria-hidden="true">·</span>30일 유효 · 워터봄·바투르산 일출·래프팅</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-vietnam" data-n="21" data-cat="travel" data-key="나트랑 엠퍼러 선셋 디너 크루즈 1인 107,700원 클룩 여행 5호 나트랑 엠퍼러 선셋 디너 크루즈 베트남" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F11328-sunset-cocktail-dinner-the-emperor-cruise-nha-trang" target="_blank" rel="sponsored nofollow noopener" aria-label="21번 나트랑 엠퍼러 선셋 디너 크루즈 · 1인 107,700원 · 바로 예약">
+        <span class="nb-no" aria-hidden="true">21</span>
+        <span class="nb-copy">
+          <span class="nb-name">나트랑 엠퍼러 선셋 디너 크루즈</span>
+          <span class="nb-meta"><span class="nb-src">여행 5호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">1인 107,700원</b><span class="nb-dot" aria-hidden="true">·</span>5코스 해산물 · 호텔 왕복 픽업 · 후기 4.7</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-fukuoka" data-n="22" data-cat="travel" data-key="후쿠오카 유후인·벳푸 버스투어 52,900원~ 마이리얼트립 여행 4호 후쿠오카 유후인 벳푸 버스투어 일본" href="https://myrealt.rip/1H9SK35" target="_blank" rel="sponsored nofollow noopener" aria-label="22번 후쿠오카 유후인·벳푸 버스투어 · 52,900원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">22</span>
+        <span class="nb-copy">
+          <span class="nb-name">후쿠오카 유후인·벳푸 버스투어</span>
+          <span class="nb-meta"><span class="nb-src">여행 4호 · 마이리얼트립</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">52,900원~</b><span class="nb-dot" aria-hidden="true">·</span>한국인 가이드 · 입장료 포함 · 후기 4.9</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-tokyo-subway" data-n="23" data-cat="travel" data-key="도쿄 지하철 티켓 24·48·72h 8,300원~ 클룩 여행 3호 도쿄 지하철 티켓 패스 subway ticket 24 48 72" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;aff_adid=1679619&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1552-subway-ticket-tokyo%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="23번 도쿄 지하철 티켓 24·48·72h · 8,300원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">23</span>
+        <span class="nb-copy">
+          <span class="nb-name">도쿄 지하철 티켓 24·48·72h</span>
+          <span class="nb-meta"><span class="nb-src">여행 3호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">8,300원~</b><span class="nb-dot" aria-hidden="true">·</span>24·48·72시간 무제한 · 후기 4.8(90.5K)</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <a class="nb-card" id="pick-osaka-pass" data-n="24" data-cat="travel" data-key="오사카 주유패스 1일 28,200원~ 클룩 여행 1호 오사카 주유패스 amazing pass 간사이" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;aff_adid=1677424&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F82312-amazing-pass-osaka%2F" target="_blank" rel="sponsored nofollow noopener" aria-label="24번 오사카 주유패스 · 1일 28,200원~ · 바로 예약">
+        <span class="nb-no" aria-hidden="true">24</span>
+        <span class="nb-copy">
+          <span class="nb-name">오사카 주유패스</span>
+          <span class="nb-meta"><span class="nb-src">여행 1호 · 클룩</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">1일 28,200원~</b><span class="nb-dot" aria-hidden="true">·</span>지하철·버스 무제한 · 명소 약 40곳 · 후기 4.7(22.6K)</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">바로 예약 →</span>
+      </a>
+      <div class="nb-sep" id="deals" role="presentation"><span>❄️ 여행·겨울 꿀템</span><span>25–42 · 쿠팡·네이버</span></div>
+      <a class="nb-card" id="deal-25" data-n="25" data-cat="deal" data-key="제이에스티나 하트 목걸이 49,000원 쿠팡 쿠팡 25호 제이에스티나 DOUBLE HEART 목걸이 쇼핑백 메시지카드" href="https://link.coupang.com/a/jGDXR57cui" target="_blank" rel="sponsored nofollow noopener" aria-label="25번 제이에스티나 하트 목걸이 · 49,000원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">25</span>
+        <span class="nb-copy">
+          <span class="nb-name">제이에스티나 하트 목걸이</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 25호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">49,000원</b><span class="nb-dot" aria-hidden="true">·</span>정가 108,000원·54% 할인 · 925 실버·큐빅 · 쇼핑백+카드 · 로켓배송</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-26" data-n="26" data-cat="deal" data-key="크리스마스 트리 풀세트 9,990원 쿠팡 쿠팡 24호 크리스마스 트리 풀세트 오너먼트 150cm" href="https://link.coupang.com/a/jGdUHbpVhA" target="_blank" rel="sponsored nofollow noopener" aria-label="26번 크리스마스 트리 풀세트 · 9,990원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">26</span>
+        <span class="nb-copy">
+          <span class="nb-name">크리스마스 트리 풀세트</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 24호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">9,990원</b><span class="nb-dot" aria-hidden="true">·</span>정가 37,900원·73% 할인 · 150cm · 오너먼트·별토퍼·스커트 4종 · 평점 4.7</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-27" data-n="27" data-cat="deal" data-key="에버랜드 종일권 (~2027.1.31) 30,000원 쿠팡 쿠팡 23호 에버랜드 종일권 이용권 캐리비안베이" href="https://link.coupang.com/a/jE45BgIqoS" target="_blank" rel="sponsored nofollow noopener" aria-label="27번 에버랜드 종일권 (~2027.1.31) · 30,000원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">27</span>
+        <span class="nb-copy">
+          <span class="nb-name">에버랜드 종일권 (~2027.1.31)</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 23호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">30,000원</b><span class="nb-dot" aria-hidden="true">·</span>45% 할인 · 캐리비안베이 윈터 스파 1회 포함 · 36개월 미만 무료</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-28" data-n="28" data-cat="deal" data-key="서울랜드 종일파크이용권 20,900원 쿠팡 쿠팡 23호 과천 서울랜드 종일파크이용권" href="https://link.coupang.com/a/jE44LZUscC" target="_blank" rel="sponsored nofollow noopener" aria-label="28번 서울랜드 종일파크이용권 · 20,900원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">28</span>
+        <span class="nb-copy">
+          <span class="nb-name">서울랜드 종일파크이용권</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 23호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">20,900원</b><span class="nb-dot" aria-hidden="true">·</span>60% 할인 · 12/14~2027.1.31 · AFTER6 9,900원(~12/27) · 상품평 157</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-29" data-n="29" data-cat="deal" data-key="쿠쿠 인스퓨어 공기청정기 276,000원 쿠팡 쿠팡 22호 쿠쿠 인스퓨어 W8300 공기청정기 AC-28W20FWS" href="https://link.coupang.com/a/jE0GtJ7cuO" target="_blank" rel="sponsored nofollow noopener" aria-label="29번 쿠쿠 인스퓨어 공기청정기 · 276,000원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">29</span>
+        <span class="nb-copy">
+          <span class="nb-name">쿠쿠 인스퓨어 공기청정기</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 22호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">276,000원</b><span class="nb-dot" aria-hidden="true">·</span>W8300 96.8㎡ · 29평형 · 리뷰 2,302·평점 5.0 · 2등급·85W</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-30" data-n="30" data-cat="deal" data-key="LG 퓨리케어 360도 Hit 354,570원 쿠팡 쿠팡 22호 LG전자 퓨리케어 360도 Hit 공기청정기 AS186HWWA" href="https://link.coupang.com/a/jE0EAxUCUS" target="_blank" rel="sponsored nofollow noopener" aria-label="30번 LG 퓨리케어 360도 Hit · 354,570원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">30</span>
+        <span class="nb-copy">
+          <span class="nb-name">LG 퓨리케어 360도 Hit</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 22호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">354,570원</b><span class="nb-dot" aria-hidden="true">·</span>62㎡ · 19평형 · 리뷰 2,477·평점 4.8 · 2등급·41W · ThinQ</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-31" data-n="31" data-cat="deal" data-key="틴도우 물걸레 로봇청소기 124,060원 쿠팡 쿠팡 21호 틴도우 스마트 물걸레 로봇청소기 BR151" href="https://link.coupang.com/a/jEnOwcVbcy" target="_blank" rel="sponsored nofollow noopener" aria-label="31번 틴도우 물걸레 로봇청소기 · 124,060원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">31</span>
+        <span class="nb-copy">
+          <span class="nb-name">틴도우 물걸레 로봇청소기</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 21호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">124,060원</b><span class="nb-dot" aria-hidden="true">·</span>BR151 · 46% 할인 · 리뷰 3,805·평점 5.0 · 음성안내·1년 보증</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-32" data-n="32" data-cat="deal" data-key="프리티케어 로봇청소기 C2 115,800원 쿠팡 쿠팡 21호 프리티케어 로봇청소기 C2" href="https://link.coupang.com/a/jEnQqn7sWG" target="_blank" rel="sponsored nofollow noopener" aria-label="32번 프리티케어 로봇청소기 C2 · 115,800원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">32</span>
+        <span class="nb-copy">
+          <span class="nb-name">프리티케어 로봇청소기 C2</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 21호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">115,800원</b><span class="nb-dot" aria-hidden="true">·</span>와우할인 42% · 리뷰 2,602·평점 4.5 · 소음 60%·물통 50%</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-33" data-n="33" data-cat="deal" data-key="한일의료기 탄소열선 전기방석 14,850원~ 쿠팡 쿠팡 20호 한일의료기 탄소열선 전기방석 황토 전기매트" href="https://link.coupang.com/a/jCY7sdzHJA" target="_blank" rel="sponsored nofollow noopener" aria-label="33번 한일의료기 탄소열선 전기방석 · 14,850원~ · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">33</span>
+        <span class="nb-copy">
+          <span class="nb-name">한일의료기 탄소열선 전기방석</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 20호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">14,850원~</b><span class="nb-dot" aria-hidden="true">·</span>황토 45×45 · 쿠폰 적용가·51% 할인 · 리뷰 8,022 · 48W·타이머 없음</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-34" data-n="34" data-cat="deal" data-key="디누스 밤하늘고래 전기방석 15,190원 쿠팡 쿠팡 20호 디누스 밤하늘고래 1인용 양면 전기방석 JH1018A" href="https://link.coupang.com/a/jCY9PGEh0C" target="_blank" rel="sponsored nofollow noopener" aria-label="34번 디누스 밤하늘고래 전기방석 · 15,190원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">34</span>
+        <span class="nb-copy">
+          <span class="nb-name">디누스 밤하늘고래 전기방석</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 20호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">15,190원</b><span class="nb-dot" aria-hidden="true">·</span>JH1018A · 43% 할인 · 리뷰 6,315 · 양면·코드 약 180cm</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-35" data-n="35" data-cat="deal" data-key="제스파 전기 온열 찜질기 32,310원~ 쿠팡 쿠팡 19호 제스파 국내제조 전기 온열 찜질기 SHP6751" href="https://link.coupang.com/a/jCOZfJKuJg" target="_blank" rel="sponsored nofollow noopener" aria-label="35번 제스파 전기 온열 찜질기 · 32,310원~ · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">35</span>
+        <span class="nb-copy">
+          <span class="nb-name">제스파 전기 온열 찜질기</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 19호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">32,310원~</b><span class="nb-dot" aria-hidden="true">·</span>SHP6751 · 쿠폰 적용가·57% 할인 · 리뷰 16,497 · 60×35cm·70W</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-36" data-n="36" data-cat="deal" data-key="닥터투데이 황토 전기찜질기 41,450원 쿠팡 쿠팡 19호 닥터투데이 황토 맥반석 전기 찜질기 HAJ-300" href="https://link.coupang.com/a/jCOXSoEmvk" target="_blank" rel="sponsored nofollow noopener" aria-label="36번 닥터투데이 황토 전기찜질기 · 41,450원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">36</span>
+        <span class="nb-copy">
+          <span class="nb-name">닥터투데이 황토 전기찜질기</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 19호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">41,450원</b><span class="nb-dot" aria-hidden="true">·</span>HAJ-300 · 40% 할인 · 리뷰 6,855 · 65W·30분~8시간 타이머</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-37" data-n="37" data-cat="deal" data-key="일월 숲속애 온수매트 싱글 113,050원 쿠팡 쿠팡 18호 일월 숲속애 온수매트 싱글 100x200" href="https://link.coupang.com/a/jB6Nayt7Rc" target="_blank" rel="sponsored nofollow noopener" aria-label="37번 일월 숲속애 온수매트 싱글 · 113,050원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">37</span>
+        <span class="nb-copy">
+          <span class="nb-name">일월 숲속애 온수매트 싱글</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 18호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">113,050원</b><span class="nb-dot" aria-hidden="true">·</span>100×200cm · 42% 할인 · 리뷰 11,410 · 240W·자연순환식</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-38" data-n="38" data-cat="deal" data-key="리보아 전기 온열 담요 42,600원 쿠팡 쿠팡 17호 리보아 인조 토끼털 워셔블 전기 온열 담요" href="https://link.coupang.com/a/jBE83DVBDw" target="_blank" rel="sponsored nofollow noopener" aria-label="38번 리보아 전기 온열 담요 · 42,600원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">38</span>
+        <span class="nb-copy">
+          <span class="nb-name">리보아 전기 온열 담요</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 17호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">42,600원</b><span class="nb-dot" aria-hidden="true">·</span>인조 토끼털 1인용 150×120cm · 25% 할인 · 리뷰 581 · 세탁 OK</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-39" data-n="39" data-cat="deal" data-key="오아 글라스팀 가열식 가습기 82,000원 네이버 네이버 1호 오아 글라스팀 대용량 가열식 가습기 3.8L" href="https://naver.me/5Yo3DCIF" target="_blank" rel="sponsored nofollow noopener" aria-label="39번 오아 글라스팀 가열식 가습기 · 82,000원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">39</span>
+        <span class="nb-copy">
+          <span class="nb-name">오아 글라스팀 가열식 가습기</span>
+          <span class="nb-meta"><span class="nb-src">네이버 1호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">82,000원</b><span class="nb-dot" aria-hidden="true">·</span>3.8L · 17% 할인 · 평점 4.64 · 리뷰 1,341</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-40" data-n="40" data-cat="deal" data-key="신일 무타공 욕실 온풍기 139,000원 네이버 네이버 2호 신일 무타공 욕실 온풍기 SEH-BH18EIV" href="https://naver.me/52afXDuV" target="_blank" rel="sponsored nofollow noopener" aria-label="40번 신일 무타공 욕실 온풍기 · 139,000원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">40</span>
+        <span class="nb-copy">
+          <span class="nb-name">신일 무타공 욕실 온풍기</span>
+          <span class="nb-meta"><span class="nb-src">네이버 2호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">139,000원</b><span class="nb-dot" aria-hidden="true">·</span>SEH-BH18EIV · 30% 할인 · 평점 4.82 · IPX4 방수</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-41" data-n="41" data-cat="deal" data-key="홈플래닛 컨벡션 히터 49,990원 쿠팡 쿠팡 16호 홈플래닛 리모컨 컨벡션 히터 NDFL1709R" href="https://link.coupang.com/a/jA8p2JLw8y" target="_blank" rel="sponsored nofollow noopener" aria-label="41번 홈플래닛 컨벡션 히터 · 49,990원 · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">41</span>
+        <span class="nb-copy">
+          <span class="nb-name">홈플래닛 컨벡션 히터</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 16호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">49,990원</b><span class="nb-dot" aria-hidden="true">·</span>NDFL1709R · 66% 할인 · 리뷰 7,702 · 2,000W</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+      <a class="nb-card" id="deal-42" data-n="42" data-cat="deal" data-key="블루밍 안심세척 방수비데 146,900원~ 쿠팡 쿠팡 15호 블루밍 안심세척 방수비데 IPX500A PLUS" href="https://link.coupang.com/a/jz5UY20DDg" target="_blank" rel="sponsored nofollow noopener" aria-label="42번 블루밍 안심세척 방수비데 · 146,900원~ · 최저가 구매">
+        <span class="nb-no" aria-hidden="true">42</span>
+        <span class="nb-copy">
+          <span class="nb-name">블루밍 안심세척 방수비데</span>
+          <span class="nb-meta"><span class="nb-src">쿠팡 15호</span><span class="nb-dot" aria-hidden="true">·</span><b class="nb-price">146,900원~</b><span class="nb-dot" aria-hidden="true">·</span>IPX500A PLUS · 와우할인 · 리뷰 18,744</span>
+        </span>
+        <span class="nb-go" aria-hidden="true">최저가 구매 →</span>
+      </a>
+    </div>
+    <p class="nb-empty" id="nb-empty" hidden>찾는 번호·상품이 없어요. 번호는 01~42 — 예: 1 · 상하이 · 디즈니 · 가습기</p>
+
+    <p class="affiliate-note nb-affiliate">위 링크는 클룩(Klook) 제휴 파트너, 마이리얼트립 마케팅 파트너, 네이버 쇼핑 커넥트, 쿠팡 파트너스 활동의 일환으로 구매·예약 시 일정액의 수수료를 제공받습니다. 가격은 2026년 12월 20일 판매처 표시가 기준이며 달라질 수 있습니다.</p>
+    <a class="nb-all" href="travel-pass.html#picks">전체 번호표 보기 →</a>
+    <nav class="nb-more-links" aria-label="도구·전자책 바로가기">
+      <a href="travel-pass.html">🧮 오사카 주유패스 계산기</a><span aria-hidden="true">·</span>
+      <a href="freelance-calc.html">프리랜서 실수령 계산기</a><span aria-hidden="true">·</span>
+      <a href="#ebooks">📚 컬러링북·전자책</a>
     </nav>
-
-    <a class="pick-main" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F11366-swiss-travel-rail-pass" target="_blank" rel="sponsored nofollow noopener">
-      <span class="pm-copy">
-        <span class="pm-tag">여행 8호 · 클룩 제휴 · 지금 가장 많이 보는</span>
-        <span class="pm-title">스위스 트래블 패스</span>
-        <span class="pm-sub">기차·버스·유람선 무제한 · 박물관 500곳 무료 · 융프라우요흐 25% 할인 · 3~15일 연속/플렉시</span>
-      </span>
-      <span class="pm-side">
-        <span class="pm-price">3일 2등석<b>389,900원부터</b></span>
-        <span class="pm-go">클룩에서 최저가 확인 →</span>
-      </span>
-    </a>
-
-    <div class="pick-grid">
-      <a class="pick" id="pick-shanghai-independence" href="https://myrealt.rip/1KsFB31" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 22호 · 마이리얼트립 제휴 · 상하이 임시정부 투어</span>
-          <span class="pk-title">상하이 임시정부 독립운동 유적지탐방 지식가이드 투어 (한국어 가이드)</span>
-          <span class="pk-sub">09:30~09:50 미팅 · 09:50 출발 · 임시정부청사·영경방·흥업로·신천지거리 60분·홍구공원·만국공묘·영안백화·모이당 · 약 17:30 남경동로 해산 · 성인 85,000원 / 소아 58,000원 · 월·수 휴무 · 최소 4명 출발 · 평점 4.5 · 후기 49개</span>
-        </span>
-        <span class="pk-price"><b>성인 85,000원</b><span class="pk-go">투어 보기 →</span></span>
-      </a>
-      <a class="pick" id="pick-otaru" href="https://myrealt.rip/1KfBP7e" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 21호 · 마이리얼트립 제휴 · 삿포로 오타루</span>
-          <span class="pk-title">삿포로 & 오타루 5코스 일일 투어 (늦은출발·1명도출발)</span>
-          <span class="pk-sub">09:30 오도리역 출발 · 부처의 언덕·홋카이도 신궁·시로이 코이비토 · 오타루 자유시간 3시간 30분(14:50~18:15) · 운하 라이트업 일몰~22:30 · 성인 72,417원 / 소인 62,072원</span>
-        </span>
-        <span class="pk-price"><b>성인 72,417원</b><span class="pk-go">투어 보기 →</span></span>
-      </a>
-      <a class="pick" id="pick-sapporo" href="https://myrealt.rip/1KL5Vaa" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 20호 · 마이리얼트립 제휴 · 삿포로 비에이</span>
-          <span class="pk-title">삿포로 비에이·닝구르테라스 버스투어 (흰그림자투어)</span>
-          <span class="pk-sub">닝구르테라스 라이트업 시간대 50분 (12/1~2/28) · 준페이식당 100% 예약 · 09:30 출발 → 20:00 · 리뷰약속 할인 99,000원 / 일반 119,000원</span>
-        </span>
-        <span class="pk-price"><b>99,000원~</b><span class="pk-go">투어 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F226376-shanghai-disneyland-disney-premier-access%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 19호 · 클룩 제휴 · 상하이 디즈니 DPA</span>
-          <span class="pk-title">상하이 디즈니랜드 DPA (프리미엄 패스)</span>
-          <span class="pk-sub">DPA 3개 101,700원부터 · 6개 191,300원부터 · 주토피아는 6개 세트부터 · 취소 불가·48시간 이내 확정 · 평점 4.8</span>
-        </span>
-        <span class="pk-price"><b>101,700원~</b><span class="pk-go">패스 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F2128-disney-resort-shang-hai%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 19호 · 클룩 제휴 · 상하이 디즈니 1일 티켓</span>
-          <span class="pk-title">상하이 디즈니랜드 1일 입장권</span>
-          <span class="pk-sub">10% 할인 77,500원부터 · 무료 취소 87,100원부터 · 1일+DPA 3개 170,800원부터 · 1일+DPA 6개 249,700원부터</span>
-        </span>
-        <span class="pk-price"><b>77,500원~</b><span class="pk-go">티켓 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1659-taipei-101-taipei%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 18호 · 클룩 제휴 · 타이베이 101 전망대</span>
-          <span class="pk-title">타이베이 101 전망대 89층 티켓</span>
-          <span class="pk-sub">일반가 24,200원 → 19,800원부터 · 88층 댐퍼·89층 382m 360도 · 37초 엘리베이터 · 평점 4.7</span>
-        </span>
-        <span class="pk-price"><b>19,800원~</b><span class="pk-go">티켓 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1659-taipei-101-taipei%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 18호 · 클룩 제휴 · 스카이라인 460</span>
-          <span class="pk-title">타이베이 101 스카이라인 460</span>
-          <span class="pk-sub">121,000원 · 101층 실외 460m 360도 · 모든 전망층 입장 포함 · 89층과 차이 101,200원</span>
-        </span>
-        <span class="pk-price"><b>121,000원</b><span class="pk-go">티켓 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1329-kansai-railway-pass-lite%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 17호 · 클룩 제휴 · 간사이 레일웨이 패스</span>
-          <span class="pk-title">간사이 레일웨이 패스 라이트 (구 쓰루패스)</span>
-          <span class="pk-sub">2일 39,000원 · 3일 48,800원 (하루 16,267원) · 오사카·교토·고베·나라·히메지·와카야마 지하철·사철 무제한</span>
-        </span>
-        <span class="pk-price"><b>39,000원~</b><span class="pk-go">패스 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F3277-5-day-kansai-wide-area-jr-pass%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 17호 · 클룩 제휴 · JR 간사이 와이드 패스</span>
-          <span class="pk-title">JR 서일본 간사이 와이드 패스 5일</span>
-          <span class="pk-sub">5일 97,900원 (하루 19,580원) · JR 서일본 특급·신쾌속 무제한 · 차이 49,100원 · 평점 4.8</span>
-        </span>
-        <span class="pk-price"><b>97,900원</b><span class="pk-go">패스 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F2128-disney-resort-shang-hai%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 16호 · 클룩 제휴 · 상하이 디즈니랜드</span>
-          <span class="pk-title">상하이 디즈니랜드 1일 티켓</span>
-          <span class="pk-sub">1월 12~13일 87,500원 · 12/25 106,300원 · 12/31·1/1 130,300원 · 차이 42,800원 · 무비자 30일</span>
-        </span>
-        <span class="pk-price"><b>87,500원~</b><span class="pk-go">날짜별 가격 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F2128-disney-resort-shang-hai%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 16호 · 클룩 제휴 · 상하이 겨울 축제</span>
-          <span class="pk-title">상하이 디즈니 겨울 축제·무비자</span>
-          <span class="pk-sub">윈터 프로스티벌 11/19~2/20 · 12/31·1/1 새해 공연 · 중국 무비자 2028.12.31까지 · 평점 4.8</span>
-        </span>
-        <span class="pk-price"><b>87,500원~</b><span class="pk-go">티켓 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F3067-jr-hokkaido-rail-pass-jr-pass%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 15호 · 클룩 제휴 · 홋카이도 JR 패스</span>
-          <span class="pk-title">홋카이도 JR 패스 5일 vs 4일</span>
-          <span class="pk-sub">레일패스 5일 182,600원 · 노보리베쓰 4일 83,000원 · 차이 99,600원 · 홋카이도 전역 vs 삿포로권</span>
-        </span>
-        <span class="pk-price"><b>182,600원~</b><span class="pk-go">5일 패스 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F3067-jr-hokkaido-rail-pass-jr-pass%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 15호 · 클룩 제휴 · 삿포로 노보리베쓰</span>
-          <span class="pk-title">삿포로-노보리베쓰 패스 4일</span>
-          <span class="pk-sub">83,000원 · 공항·삿포로·오타루·노보리베쓰 · 온천 3박 4일 · 4.9점·후기 5.6K</span>
-        </span>
-        <span class="pk-price"><b>83,000원~</b><span class="pk-go">4일 패스 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F3407-universal-studios-japan-express-pass-osaka%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 14호 · 클룩 제휴 · USJ 오사카</span>
-          <span class="pk-title">USJ 익스프레스 패스 4 vs 7</span>
-          <span class="pk-sub">패스 4 122,500원 · 패스 7 180,200원 · 차이 57,700원 · 동키콩 트램카 포함 여부</span>
-        </span>
-        <span class="pk-price"><b>122,500원~</b><span class="pk-go">패스 4 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F3407-universal-studios-japan-express-pass-osaka%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 14호 · 클룩 제휴 · 슈퍼 닌텐도 월드</span>
-          <span class="pk-title">USJ 익스프레스 패스 7 트램카 &amp; 미니언</span>
-          <span class="pk-sub">180,200원부터 · 동키콩 트램카·미니언 2종 포함 7종 · 4.7점·후기 54.2K</span>
-        </span>
-        <span class="pk-price"><b>180,200원~</b><span class="pk-go">패스 7 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F25300-teamlab-planets-toyosu-tokyo-ticket%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 13호 · 클룩 제휴 · 도쿄 팀랩 비교</span>
-          <span class="pk-title">팀랩 플래닛 도쿄 vs 팀랩 보더리스</span>
-          <span class="pk-sub">팀랩 플래닛 43,200원 · 팀랩 보더리스 40,100원 · 차이 3,100원 · 취소 불가·보더리스만 변경 가능</span>
-        </span>
-        <span class="pk-price"><b>43,200원</b><span class="pk-go">팀랩 플래닛 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F20707-teamlab-borderless-admission-ticket-tokyo%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 13호 · 클룩 제휴 · 아자부다이 힐즈</span>
-          <span class="pk-title">팀랩 보더리스 입장 패스</span>
-          <span class="pk-sub">일반가 43,200원 → 40,100원 · 08:30~21:00 · 2~3시간 · 1M+ 명 선택</span>
-        </span>
-        <span class="pk-price"><b>40,100원</b><span class="pk-go">팀랩 보더리스 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F70672-shibuya-sky-tokyo%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 12호 · 클룩 제휴 · 도쿄 전망대 비교</span>
-          <span class="pk-title">시부야 스카이 vs 롯폰기 힐즈 도쿄 시티뷰</span>
-          <span class="pk-sub">시부야 스카이 22,000원 · 롯폰기 힐즈 11,800원~ · 차이 10,200원 · 일몰은 15일 전 매진 후기</span>
-        </span>
-        <span class="pk-price"><b>22,000원</b><span class="pk-go">시부야 스카이 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F15762-roppongi-hills-observatory-deck-tokyo%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 12호 · 클룩 제휴 · 도쿄 타워 정면 뷰</span>
-          <span class="pk-title">롯폰기 힐즈 도쿄 시티뷰 전망대</span>
-          <span class="pk-sub">52층 실내 전망대 · 연말 캠페인 19% 할인 · 크리스마스 패스 12,500원 · 10:00~22:00</span>
-        </span>
-        <span class="pk-price"><b>11,800원~</b><span class="pk-go">롯폰기 힐즈 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F695-tokyo-disney-resort-1-day-pass-tokyo" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 11호 · 클룩 제휴 · 날짜별 가격</span>
-          <span class="pk-title">도쿄 디즈니 1일 패스포트 (랜드·씨)</span>
-          <span class="pk-sub">12/25 103,300원 vs 1/6 74,200원 · 29,100원 차이 · 스마트폰 QR · 15일 전까지 무료 취소</span>
-        </span>
-        <span class="pk-price"><b>74,200원~</b><span class="pk-go">날짜별 가격 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F11366-swiss-travel-rail-pass" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 10호 · 클룩 제휴 · 기간별 하루당 본전</span>
-          <span class="pk-title">스위스 트래블 패스 3·4·6·8·15일 가격 비교</span>
-          <span class="pk-sub">8일 673,800원 vs 15일 765,900원 · 9일 이상이면 15일권 · 플렉시 3일 443,600원</span>
-        </span>
-        <span class="pk-price"><b>3일 389,900원~</b><span class="pk-go">기간별 가격 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;aff_adid=1677424&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F82312-amazing-pass-osaka%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 1호 · 클룩 제휴</span>
-          <span class="pk-title">오사카 주유패스</span>
-          <span class="pk-sub">지하철·버스 무제한 · 명소 약 40곳 · 후기 4.7(22.6K)</span>
-        </span>
-        <span class="pk-price"><b>1일 28,200원~</b><span class="pk-go">클룩에서 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F46604-universal-studios-japan-e-ticket-osaka-qr-code-direct-entry" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 7호 · 클룩 제휴</span>
-          <span class="pk-title">USJ 스튜디오 패스</span>
-          <span class="pk-sub">QR 바로 입장 · 후기 4.8(92.2K)</span>
-        </span>
-        <span class="pk-price"><b>1일 69,300원~</b><span class="pk-go">클룩에서 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F11328-sunset-cocktail-dinner-the-emperor-cruise-nha-trang" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 5호 · 클룩 제휴</span>
-          <span class="pk-title">나트랑 엠퍼러 선셋 디너 크루즈</span>
-          <span class="pk-sub">5코스 해산물 · 호텔 왕복 픽업 · 후기 4.7</span>
-        </span>
-        <span class="pk-price"><b>1인 107,700원</b><span class="pk-go">클룩에서 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F68512-bali-pass" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 6호 · 클룩 제휴</span>
-          <span class="pk-title">클룩 발리 패스</span>
-          <span class="pk-sub">30일 유효 · 워터봄·바투르산 일출·래프팅</span>
-        </span>
-        <span class="pk-price"><b>62,900원~</b><span class="pk-go">클룩에서 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://myrealt.rip/1H9SK35" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 4호 · 마이리얼트립 제휴</span>
-          <span class="pk-title">후쿠오카 유후인·벳푸 버스투어</span>
-          <span class="pk-sub">한국인 가이드 · 입장료 포함 · 후기 4.9</span>
-        </span>
-        <span class="pk-price"><b>52,900원~</b><span class="pk-go">마이리얼트립 보기 →</span></span>
-      </a>
-      <a class="pick" href="https://affiliate.klook.com/redirect?aid=148776&amp;_currency=KRW&amp;aff_adid=1679619&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1552-subway-ticket-tokyo%2F" target="_blank" rel="sponsored nofollow noopener">
-        <span class="pk-copy">
-          <span class="pk-tag">여행 3호 · 클룩 제휴</span>
-          <span class="pk-title">도쿄 지하철 티켓</span>
-          <span class="pk-sub">24·48·72시간 무제한 · 후기 4.8(90.5K)</span>
-        </span>
-        <span class="pk-price"><b>8,300원~</b><span class="pk-go">클룩에서 보기 →</span></span>
-      </a>
-    </div>
-
-    <div class="tp-deals" id="deals">
-      <p class="tp-deals-label">겨울 꿀템 · 네이버 쇼핑 커넥트 · 쿠팡 파트너스</p>
-      <div class="tp-deals-row">
-        <a class="deal-chip" href="https://link.coupang.com/a/jGDXR57cui" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 25호</span>제이에스티나 DOUBLE HEART 목걸이 + 쇼핑백 + 메시지카드</span>
-          <b>49,000원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jGdUHbpVhA" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 24호</span>크리스마스 트리 풀세트 (150cm·오너먼트 포함)</span>
-          <b>9,990원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jE45BgIqoS" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 23호</span>에버랜드 종일권 (~2027.1.31)</span>
-          <b>30,000원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jE44LZUscC" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 23호</span>과천 서울랜드 종일파크이용권</span>
-          <b>20,900원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jE0GtJ7cuO" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 22호</span>쿠쿠 인스퓨어 W8300 공기청정기 96.8㎡</span>
-          <b>276,000원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jE0EAxUCUS" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 22호</span>LG전자 퓨리케어 360도 Hit 공기청정기 62㎡</span>
-          <b>354,570원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jEnOwcVbcy" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 21호</span>틴도우 스마트 물걸레 로봇청소기 BR151</span>
-          <b>124,060원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jEnQqn7sWG" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 21호</span>프리티케어 로봇청소기 C2</span>
-          <b>115,800원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jCY7sdzHJA" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 20호</span>한일의료기 탄소열선 전기방석 황토 45x45</span>
-          <b>14,850원~</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jCOZfJKuJg" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 19호</span>제스파 국내제조 전기 온열 찜질기 SHP6751</span>
-          <b>32,310원~</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jB6Nayt7Rc" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 18호</span>일월 숲속애 온수매트 싱글 100x200</span>
-          <b>113,050원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jBE83DVBDw" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 17호</span>리보아 인조 토끼털 전기 온열 담요 1인용</span>
-          <b>42,600원</b>
-        </a>
-        <a class="deal-chip" href="https://naver.me/5Yo3DCIF" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">네이버 1호</span>오아 글라스팀 가열식 가습기 3.8L</span>
-          <b>82,000원</b>
-        </a>
-        <a class="deal-chip" href="https://naver.me/52afXDuV" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">네이버 2호</span>신일 무타공 욕실 온풍기</span>
-          <b>139,000원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jA8p2JLw8y" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 16호</span>홈플래닛 리모컨 컨벡션 히터</span>
-          <b>49,990원</b>
-        </a>
-        <a class="deal-chip" href="https://link.coupang.com/a/jz5UY20DDg" target="_blank" rel="sponsored nofollow noopener">
-          <span class="dc-name"><span class="dc-tag">쿠팡 15호</span>블루밍 안심세척 방수비데</span>
-          <b>146,900원~</b>
-        </a>
-      </div>
-    </div>
-
-    <p class="affiliate-note">위 링크는 클룩(Klook) 제휴 파트너, 마이리얼트립 마케팅 파트너, 네이버 쇼핑 커넥트, 쿠팡 파트너스 활동의 일환으로 구매·예약 시 일정액의 수수료를 제공받습니다. 가격은 2026년 12월 20일 판매처 표시가 기준이며 달라질 수 있습니다.</p>
   </section>
 
+  <details class="fold fold--list" id="links-fold">
+    <summary><span>📚 호수별 전체 링크·상세 설명 펼쳐보기</span><span class="fold-arrow" aria-hidden="true">▼</span></summary>
   <section class="linkhub wrap" id="links" aria-labelledby="linkhub-title">
     <div class="linkhub-head">
       <div>
@@ -773,6 +823,7 @@
     </div>
     <p class="affiliate-note" style="margin-top:16px;">이 페이지의 링크는 쿠팡 파트너스, 네이버 쇼핑 커넥트, 클룩(Klook) 제휴 파트너, 마이리얼트립 마케팅 파트너 활동의 일환으로, 구매·예약 시 일정액의 수수료를 제공받습니다. 가격은 2026년 12월 20일 기준이며 판매처 사정에 따라 달라질 수 있습니다.</p>
   </section>
+  </details>
 
   <section class="ebooks wrap" id="ebooks" aria-labelledby="ebooks-title">
     <div class="linkhub-head">
@@ -1024,5 +1075,6 @@
     </div>
   </div>
 </footer>
+<script src="assets/numberboard.js" defer></script>
 </body>
 </html>
