@@ -152,7 +152,15 @@
       }
       var card = root.querySelector(".nb-card[id='" + h + "']");
       if (card) {
-        if (state.tab !== "all" || (mode === "top5" && parseInt(card.getAttribute("data-n"), 10) > 5)) {
+        var n = parseInt(card.getAttribute("data-n"), 10);
+        if (mode === "top5" && n > 5) {
+          /* index Top 5 모드에서도 딥링크 카드는 해당 카테고리 탭으로 펼쳐 보여 준다 */
+          state.tab = card.getAttribute("data-cat") || "all";
+          state.q = "";
+          input.value = "";
+          syncTabs();
+          apply();
+        } else if (state.tab !== "all" || state.q) {
           state.tab = "all";
           state.q = "";
           input.value = "";
